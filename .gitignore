@@ -13,3 +13,6 @@ wheels/
 /notebooks
 # Clés locales
 .env
+
+# Journaux des conversations
+/logs/

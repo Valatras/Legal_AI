@@ -2,13 +2,31 @@
 
 
 def main() -> None:
+    if __package__:
+        from .session_log import open_session_log
+    else:
+        from session_log import open_session_log
+
+    with open_session_log() as log:
+        run_menu(log)
+
+
+def run_menu(log) -> None:
+    if __package__:
+        from .session_log import record
+    else:
+        from session_log import record
+
     print("1. print hello world")
     print("2. Intake Agent")
     print("3. Agents adversariaux")
     try:
-        choice = input("Choix > ").strip()
+        menu_input = input("Choix > ")
+        choice = menu_input.strip()
+        record(log, "menu", input=menu_input, choice=choice)
         if choice == "1":
             print("Hello, world!")
+            record(log, "hello_world", output="Hello, world!")
         elif choice == "2":
             if __package__:
                 from .config import INTAKE_MODEL
@@ -17,7 +35,7 @@ def main() -> None:
                 from config import INTAKE_MODEL
                 from intake import run
 
-            run(INTAKE_MODEL)
+            run(INTAKE_MODEL, log=log)
         elif choice == "3":
             if __package__:
                 from .adversarial import run
@@ -26,10 +44,12 @@ def main() -> None:
                 from adversarial import run
                 from config import INTAKE_MODEL
 
-            run(INTAKE_MODEL)
+            run(INTAKE_MODEL, log=log)
         else:
             print("Choix invalide.")
+            record(log, "menu", output="Choix invalide.")
     except (EOFError, KeyboardInterrupt):
+        record(log, "session", event="interrupted")
         print("\nSession terminée.")
 
 
