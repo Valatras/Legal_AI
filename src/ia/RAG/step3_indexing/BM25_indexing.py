@@ -17,7 +17,7 @@ ARTICLE_WEIGHT = 3
 # Keeps references whole ("37/2", "2014"); splits the rest into words.
 _TOKEN = re.compile(r"\d+(?:/\d+)*|[a-z]+")
 
-
+# transforms a passage into a string suitable for BM25 indexing: metadata header, then the passage.
 def tokenize(text: str) -> list[str]:
     """Lowercase, without accents; article numbers such as "37/2" stay whole."""
     text = unicodedata.normalize("NFKD", text.lower())
