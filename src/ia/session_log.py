@@ -24,6 +24,7 @@ def record(log, step: str, **data) -> None:
 
 
 def invoke_logged(chain, messages, log, step):
+    """Appelle la chaîne et journalise les entrées et sorties."""
     if log is None:
         return chain.invoke(messages)
     record(log, step, event="input",

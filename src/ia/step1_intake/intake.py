@@ -7,7 +7,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 if __package__:
-    from .session_log import invoke_logged, record
+    from ..session_log import invoke_logged, record
 else:
     from session_log import invoke_logged, record
 

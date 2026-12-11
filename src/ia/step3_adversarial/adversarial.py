@@ -4,8 +4,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.output_parsers import StrOutputParser
 
 if __package__:
-    from .intake import IntakeResult, prompt_request
-    from .session_log import invoke_logged, record
+    from ..step1_intake.intake import IntakeResult, prompt_request
+    from ..session_log import invoke_logged, record
 else:
     from intake import IntakeResult, prompt_request
     from session_log import invoke_logged, record

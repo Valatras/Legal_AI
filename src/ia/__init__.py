@@ -30,7 +30,7 @@ def run_menu(log) -> None:
         elif choice == "2":
             if __package__:
                 from .config import INTAKE_MODEL
-                from .intake import run
+                from .step1_intake.intake import run
             else:
                 from config import INTAKE_MODEL
                 from intake import run
@@ -38,7 +38,7 @@ def run_menu(log) -> None:
             run(INTAKE_MODEL, log=log)
         elif choice == "3":
             if __package__:
-                from .adversarial import run
+                from .step3_adversarial.adversarial import run
                 from .config import INTAKE_MODEL
             else:
                 from adversarial import run
