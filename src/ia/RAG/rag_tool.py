@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
 from langchain_mistralai import MistralAIEmbeddings
 
@@ -47,17 +48,48 @@ def search_law(question: str) -> str:
     )
 
 
+VERIFY_PROMPT = (
+    "Tu vérifies une réponse juridique. Pour chaque affirmation importante de la réponse, "
+    "indique si elle est SOUTENUE par un des passages (cite le passage) ou NON SOUTENUE. "
+    "Termine par une ligne « Verdict : fiable » ou « Verdict : à vérifier ». Sois bref."
+)
+
+
+def verify(model, answer: str, passages: list[str], *, log=None) -> str:
+    """Un second appel au modèle compare la réponse aux passages trouvés."""
+    messages = [
+        SystemMessage(VERIFY_PROMPT),
+        HumanMessage(f"Passages\n{'\n\n'.join(passages)}\n\nRéponse à vérifier\n{answer}"),
+    ]
+    verdict = model.invoke(messages).content
+    record(log, "rag.verify", output=verdict)
+    return verdict
+
+
 def invoke_with_rag(model, messages, *, log=None) -> str:
-    """Le modèle appelle search_law s'il en a besoin, puis répond."""
+    """Le modèle appelle search_law s'il en a besoin, répond, puis la réponse est vérifiée."""
     model_with_tools = model.bind_tools([search_law])
+    passages = []
     for _ in range(MAX_TOOL_ROUNDS):
         reply = model_with_tools.invoke(messages)
         if not reply.tool_calls:
-            record(log, "direct", event="output", output=reply.content)
-            return reply.content
+            answer = reply.content
+            break
         messages.append(reply)
         for call in reply.tool_calls:
-            record(log, "rag.search_law", question=call["args"].get("question"))
-            messages.append(search_law.invoke(call))  # renvoie un ToolMessage
-    # Plus de recherches autorisées : réponse finale avec ce qui a été trouvé.
-    return model.invoke(messages).content
+            result = search_law.invoke(call)  # renvoie un ToolMessage
+            messages.append(result)
+            passages.append(result.content)
+            # Affiche les passages choisis, pour voir sur quoi le modèle s'appuie.
+            question = call["args"].get("question")
+            print(f"\n--- Passages trouvés pour : {question} ---\n{result.content}\n" + "-" * 40 + "\n")
+            record(log, "rag.search_law", question=question, chunks=result.content)
+    else:
+        # Plus de recherches autorisées : réponse finale avec ce qui a été trouvé.
+        answer = model.invoke(messages).content
+    record(log, "direct", event="output", output=answer)
+
+    # Pas de recherche = rien à quoi comparer la réponse.
+    if not passages:
+        return answer
+    return f"{answer}\n\n--- Vérification ---\n{verify(model, answer, passages, log=log)}"
