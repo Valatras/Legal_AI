@@ -1,0 +1,13 @@
+services:
+  ia:
+    build: .
+    stdin_open: true
+    tty: true
+    user: "${IA_UID:-1000}:${IA_GID:-1000}"
+    env_file: .env
+    environment:
+      TZ: Europe/Brussels
+    volumes:
+      - ./src/fichier_rag:/app/src/fichier_rag:ro
+      - ./.legal_ai:/app/.legal_ai
+      - ./logs:/app/logs

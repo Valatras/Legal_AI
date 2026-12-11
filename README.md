@@ -22,9 +22,19 @@ uv sync
 uv run ia
 ```
 
+## Lancer avec Docker
+
+Avec Docker et Compose, créez votre fichier `.env` comme indiqué plus haut, puis lancez le menu depuis la racine du projet.
+
+```bash
+mkdir -p .legal_ai logs
+IA_UID="$(id -u)" IA_GID="$(id -g)" docker compose run --build --rm ia
+```
+
+Le corpus `src/fichier_rag` est monté en lecture seule. L’index et les journaux sont conservés dans `.legal_ai/` et `logs/` sur votre machine. Si l’index manque ou que le corpus change, utilisez l’option **4. Indexer les documents du RAG**. La clé Mistral est chargée au lancement depuis `.env`.
+
 à faire pour plus tard :
 
-- Dockeriser le projet
 - Interface web
 - Historique
 - Rag
