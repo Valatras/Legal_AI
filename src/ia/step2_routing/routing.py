@@ -1,0 +1,48 @@
+"""Choisit entre une réponse directe et un échange entre deux agents."""
+
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.output_parsers import StrOutputParser
+from langchain_mistralai import ChatMistralAI
+
+from ..config import DIRECT_MODEL, INTAKE_MODEL, PROPOSE_MODEL, REVIEW_MODEL
+from ..session_log import invoke_logged, record
+from ..step1_intake.intake import prompt_request
+from ..step3_adversarial.adversarial import answer_request
+
+
+def run(*, log=None) -> None:
+    intake = prompt_request(INTAKE_MODEL, log=log)
+    if intake is None:
+        return
+
+    # On choisit la route en fonction de la difficulté de la demande.
+    difficulty = intake.request_difficulty
+
+
+    if difficulty == "easy":
+        # Pour les logs
+        record(log, "routing", difficulty=difficulty, route="direct", model=DIRECT_MODEL)
+
+        # Dans le fichier config.py
+        model = ChatMistralAI(model=DIRECT_MODEL, temperature=0)
+
+        # On construit les messages pour l'appel direct
+        messages = [
+            SystemMessage("Réponds directement à la demande dans la langue de l’utilisateur."),
+            HumanMessage(intake.user_request),
+        ]
+        answer = invoke_logged(model | StrOutputParser(), messages, log, "direct")
+
+    # Sinon on passe par les agents adversaires
+    else:
+        record(log, "routing", difficulty=difficulty, route="adversarial",
+               proposer_model=PROPOSE_MODEL, reviewer_model=REVIEW_MODEL)
+        proposer = ChatMistralAI(model=PROPOSE_MODEL, temperature=0)
+        reviewer = ChatMistralAI(model=REVIEW_MODEL, temperature=0)
+        answer = answer_request(proposer, reviewer, intake, log=log)
+
+    # print de la réponse
+    print(answer)
+
+    # ajout du log
+    record(log, step="answer", output=answer)

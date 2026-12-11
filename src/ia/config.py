@@ -7,6 +7,9 @@ LARGE = "mistral-large-latest"
 # Intake agent
 INTAKE_MODEL = SMALL
 
+# Réponse directe
+DIRECT_MODEL = SMALL
+
 # Adversarial agents
 REVIEW_MODEL = SMALL
 PROPOSE_MODEL = SMALL
