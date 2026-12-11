@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+.DS
 
 # Virtual environments
 .venv
@@ -17,3 +18,4 @@ wheels/
 
 # Journaux des conversations
 /logs/
+.DS_Store
