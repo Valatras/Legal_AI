@@ -14,6 +14,7 @@ def run_menu(log) -> None:
     print("1. print hello world")
     print("2. Intake Agent")
     print("3. Répondre à une demande")
+    print("4. Indexer les documents du RAG")
     try:
         menu_input = input("Choix > ")
         choice = menu_input.strip()
@@ -30,6 +31,14 @@ def run_menu(log) -> None:
             from .step2_routing.routing import run
 
             run(log=log)
+        elif choice == "4":
+            from dotenv import load_dotenv
+
+            from .RAG.rag_tool import index_documents
+
+            load_dotenv()
+            index_documents()
+            record(log, "rag", event="indexed")
         else:
             print("Choix invalide.")
             record(log, "menu", output="Choix invalide.")

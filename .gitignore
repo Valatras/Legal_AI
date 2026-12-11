@@ -19,3 +19,4 @@ wheels/
 # Journaux des conversations
 /logs/
 .DS_Store
+.legal_ai/

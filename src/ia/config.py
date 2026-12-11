@@ -13,3 +13,11 @@ DIRECT_MODEL = SMALL
 # Adversarial agents
 REVIEW_MODEL = SMALL
 PROPOSE_MODEL = SMALL
+
+# RAG
+EMBED_MODEL = "mistral-embed"
+RAG_DOCS = "src/fichier_rag"  # dossier des documents (avec metadata.json)
+RAG_INDEX = ".legal_ai/chroma"  # où Chroma enregistre l'index
+CHUNK_SIZE = 1500
+CHUNK_OVERLAP = 200
+RAG_TOP_K = 5  # nombre de passages renvoyés par le tool

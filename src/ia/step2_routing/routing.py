@@ -1,11 +1,11 @@
 """Choisit entre une réponse directe et un échange entre deux agents."""
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_core.output_parsers import StrOutputParser
 from langchain_mistralai import ChatMistralAI
 
 from ..config import DIRECT_MODEL, INTAKE_MODEL, PROPOSE_MODEL, REVIEW_MODEL
-from ..session_log import invoke_logged, record
+from ..RAG.rag_tool import invoke_with_rag
+from ..session_log import record
 from ..step1_intake.intake import prompt_request
 from ..step3_adversarial.adversarial import answer_request
 
@@ -28,10 +28,13 @@ def run(*, log=None) -> None:
 
         # On construit les messages pour l'appel direct
         messages = [
-            SystemMessage("Réponds directement à la demande dans la langue de l’utilisateur."),
+            SystemMessage(
+                "Réponds directement à la demande dans la langue de l’utilisateur. "
+                "Pour une question juridique, utilise le tool search_law et cite tes sources."
+            ),
             HumanMessage(intake.user_request),
         ]
-        answer = invoke_logged(model | StrOutputParser(), messages, log, "direct")
+        answer = invoke_with_rag(model, messages, log=log)
 
     # Sinon on passe par les agents adversaires
     else:
