@@ -48,6 +48,7 @@ def answer_request(model, intake: IntakeResult, *, log=None) -> str:
                 HumanMessage(f"Demande Intake\n{request_json}\n\nAvis précédents\n{previous}"),
             ]
             reply = invoke_logged(answer_chain, messages, log, f"{name}.turn_{round_number}")
+            # plus tard, stocker l'historique dans une base de données ou un fichier.
             history.append(f"{label}, tour {round_number}\n{reply}")
     return reply
 
