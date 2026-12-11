@@ -1,4 +1,4 @@
-"""Le RAG exposé comme un tool que le modèle peut appeler."""
+"""The RAG exposed as a tool the model can call (search_law), plus answer verification."""
 
 from pathlib import Path
 
@@ -19,35 +19,43 @@ from ia.RAG.step3_indexing.dense_indexing import build_index, load_index
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
 from ia.session_log import record
 
-MAX_TOOL_ROUNDS = 3  # le modèle peut chercher au plus 3 fois avant de répondre
+MAX_TOOL_ROUNDS = 3  # the model may search at most 3 times before answering
 
 
 def embed(texts: list[str]) -> list[list[float]]:
+    # Turns each text into a vector (embedding) with Mistral.
+    # Used for indexing and for searching: both must use the same model.
     return MistralAIEmbeddings(model=EMBED_MODEL).embed_documents(texts)
 
 
 def index_documents() -> None:
-    """Découpe les documents et les met dans l'index (à lancer une fois, puis à chaque ajout)."""
+    """Splits the documents and puts them in the index (run once, then after adding documents)."""
     chunks, issues = load_chunks(Path(RAG_DOCS), CHUNK_SIZE, CHUNK_OVERLAP)
+    # Skipped files or pages without text (scanned PDF, unsupported format…).
     for issue in issues:
         print(issue)
     build_index(Path(RAG_INDEX), chunks, embed)
     print(f"{len(chunks)} passages indexés.")
 
 
+# @tool turns the function into a tool: the model sees its name, its argument
+# and its docstring, which tells it when to use it. Keep the docstring clear.
 @tool
 def search_law(question: str) -> str:
-    """Cherche dans les textes juridiques belges et européens indexés (droit du travail,
-    chômage, discrimination) les passages utiles pour répondre à la question."""
+    """Searches the indexed Belgian and European legal texts (labour law, unemployment,
+    discrimination) for the passages that help answer the question."""
+    # Hybrid search: keywords (BM25) + meaning (vectors), merged by RRF.
     matches = hybrid_retrieve(load_index(Path(RAG_INDEX)), question, RAG_TOP_K, embed)
     if not matches:
         return "Aucun passage trouvé."
+    # Each passage starts with its source, so the model can cite it.
     return "\n\n".join(
         f"[{m.chunk.titre or m.chunk.source}, art. {m.chunk.article or '-'}, p. {m.chunk.page}]\n{m.chunk.text}"
         for m in matches
     )
 
 
+# Prompt of the verification call (in French, like the answers).
 VERIFY_PROMPT = (
     "Tu vérifies une réponse juridique. Pour chaque affirmation importante de la réponse, "
     "indique si elle est SOUTENUE par un des passages (cite le passage) ou NON SOUTENUE. "
@@ -56,7 +64,7 @@ VERIFY_PROMPT = (
 
 
 def verify(model, answer: str, passages: list[str], *, log=None) -> str:
-    """Un second appel au modèle compare la réponse aux passages trouvés."""
+    """A second model call checks the answer against the passages that were found."""
     messages = [
         SystemMessage(VERIFY_PROMPT),
         HumanMessage(f"Passages\n{'\n\n'.join(passages)}\n\nRéponse à vérifier\n{answer}"),
@@ -67,29 +75,32 @@ def verify(model, answer: str, passages: list[str], *, log=None) -> str:
 
 
 def invoke_with_rag(model, messages, *, log=None) -> str:
-    """Le modèle appelle search_law s'il en a besoin, répond, puis la réponse est vérifiée."""
+    """The model calls search_law if it needs to, answers, then the answer is verified."""
+    # bind_tools lets the model call search_law.
     model_with_tools = model.bind_tools([search_law])
-    passages = []
+    passages = []  # every passage found, kept for the verification
     for _ in range(MAX_TOOL_ROUNDS):
         reply = model_with_tools.invoke(messages)
+        # No tool call: the model is done, this is its answer.
         if not reply.tool_calls:
             answer = reply.content
             break
+        # Otherwise run each requested search and send the result back to the model.
         messages.append(reply)
         for call in reply.tool_calls:
-            result = search_law.invoke(call)  # renvoie un ToolMessage
+            result = search_law.invoke(call)  # returns a ToolMessage
             messages.append(result)
             passages.append(result.content)
-            # Affiche les passages choisis, pour voir sur quoi le modèle s'appuie.
+            # Shows the selected passages, to see what the model relies on.
             question = call["args"].get("question")
             print(f"\n--- Passages trouvés pour : {question} ---\n{result.content}\n" + "-" * 40 + "\n")
             record(log, "rag.search_law", question=question, chunks=result.content)
-    else:
-        # Plus de recherches autorisées : réponse finale avec ce qui a été trouvé.
+    else:  # runs only if the loop ended without a break
+        # No searches left: final answer with what was found.
         answer = model.invoke(messages).content
     record(log, "direct", event="output", output=answer)
 
-    # Pas de recherche = rien à quoi comparer la réponse.
+    # No search = nothing to check the answer against.
     if not passages:
         return answer
     return f"{answer}\n\n--- Vérification ---\n{verify(model, answer, passages, log=log)}"

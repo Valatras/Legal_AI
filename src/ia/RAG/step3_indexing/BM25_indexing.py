@@ -1,3 +1,5 @@
+"""Step 3b - Lexical indexing: BM25 keyword search over the passages stored in Chroma."""
+
 from __future__ import annotations
 
 import re
@@ -10,7 +12,8 @@ from rank_bm25 import BM25Okapi
 from ia.RAG.step2_chuncking.chuncking import Chunk
 from ia.RAG.step3_indexing.dense_indexing import Match, _chunk
 
-ARTICLE_WEIGHT = 3  # Weight of article numbers in BM25 indexing.
+# "article N" is repeated this many times so that a question naming an article finds it.
+ARTICLE_WEIGHT = 3
 # Keeps references whole ("37/2", "2014"); splits the rest into words.
 _TOKEN = re.compile(r"\d+(?:/\d+)*|[a-z]+")
 
@@ -38,6 +41,7 @@ def matches_where(metadata: dict, where: dict | None) -> bool:
         return all(matches_where(metadata, w) for w in where["$and"])
     if "$or" in where:
         return any(matches_where(metadata, w) for w in where["$or"])
+    # Otherwise the filter is a single condition: {field: value} or {field: {operator: value}}.
     [(field, condition)] = where.items()
     value = metadata.get(field)
     if not isinstance(condition, dict):
@@ -58,23 +62,28 @@ class LexicalIndex:
     """BM25 index of the passages of a Chroma collection."""
 
     def __init__(self, ids: Sequence[str], metadatas: Sequence[dict], documents: Sequence[str]):
+        # Passages and their metadata, in the same order as the BM25 corpus.
         self.chunks = [_chunk(i, m, d) for i, m, d in zip(ids, metadatas, documents, strict=True)]
         self.metadatas = list(metadatas)
+        # One list of tokens per passage.
         corpus = [tokenize(bm25_text(chunk)) for chunk in self.chunks]
         # BM25Okapi rejects an empty corpus.
         self.bm25 = BM25Okapi(corpus) if corpus else None
 
     @classmethod
     def from_collection(cls, collection: Collection) -> LexicalIndex:
+        """Builds the index from every passage of the Chroma collection."""
         data = collection.get(include=["documents", "metadatas"])
         return cls(data["ids"], data["metadatas"], data["documents"])
-    
+
     def search(self, question: str, n: int, where: dict | None = None) -> list[Match]:
         """The n passages with the best BM25 score among those that pass the filter."""
         tokens = tokenize(question)
         if self.bm25 is None or not tokens:
             return []
+        # One score per passage; 0 means no word in common with the question.
         scores = self.bm25.get_scores(tokens)
+        # Keeps the passages that share a word and pass the filter, best score first.
         ranked = sorted(
             (i for i, metadata in enumerate(self.metadatas)
              if scores[i] > 0 and matches_where(metadata, where)),
@@ -83,6 +92,7 @@ class LexicalIndex:
         return [Match(self.chunks[i], float(scores[i])) for i in ranked[:n]]
 
 
+# Building the BM25 index reads every passage: it is kept in memory and reused.
 _CACHE: dict[tuple[str, int], LexicalIndex] = {}
 
 
