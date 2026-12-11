@@ -15,13 +15,11 @@ def run(*, log=None) -> None:
     if intake is None:
         return
 
-    # On choisit la route en fonction de la difficulté de la demande.
-    difficulty = intake.request_difficulty
-
-
-    if difficulty == "easy":
+    # On choisit la route en fonction du type de demande.
+    request_type = intake.request_type
+    if request_type == "informatif":
         # Pour les logs
-        record(log, "routing", difficulty=difficulty, route="direct", model=DIRECT_MODEL)
+        record(log, "routing", request_type=request_type, route="direct", model=DIRECT_MODEL)
 
         # Dans le fichier config.py
         model = ChatMistralAI(model=DIRECT_MODEL, temperature=0)
@@ -34,11 +32,12 @@ def run(*, log=None) -> None:
             ),
             HumanMessage(intake.user_request),
         ]
+        # invoke_with_rag contient le tool search_law, donc si la demande est juridique, il l'utilisera.
         answer = invoke_with_rag(model, messages, log=log)
 
     # Sinon on passe par les agents adversaires
     else:
-        record(log, "routing", difficulty=difficulty, route="adversarial",
+        record(log, "routing", request_type=request_type, route="adversarial",
                proposer_model=PROPOSE_MODEL, reviewer_model=REVIEW_MODEL)
         proposer = ChatMistralAI(model=PROPOSE_MODEL, temperature=0)
         reviewer = ChatMistralAI(model=REVIEW_MODEL, temperature=0)
