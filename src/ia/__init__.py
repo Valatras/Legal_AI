@@ -2,24 +2,18 @@
 
 
 def main() -> None:
-    if __package__:
-        from .session_log import open_session_log
-    else:
-        from session_log import open_session_log
+    from .session_log import open_session_log
 
     with open_session_log() as log:
         run_menu(log)
 
 
 def run_menu(log) -> None:
-    if __package__:
-        from .session_log import record
-    else:
-        from session_log import record
+    from .session_log import record
 
     print("1. print hello world")
     print("2. Intake Agent")
-    print("3. Agents adversariaux")
+    print("3. Répondre à une demande")
     try:
         menu_input = input("Choix > ")
         choice = menu_input.strip()
@@ -28,23 +22,14 @@ def run_menu(log) -> None:
             print("Hello, world!")
             record(log, "hello_world", output="Hello, world!")
         elif choice == "2":
-            if __package__:
-                from .config import INTAKE_MODEL
-                from .step1_intake.intake import run
-            else:
-                from config import INTAKE_MODEL
-                from intake import run
+            from .config import INTAKE_MODEL
+            from .step1_intake.intake import run
 
             run(INTAKE_MODEL, log=log)
         elif choice == "3":
-            if __package__:
-                from .step3_adversarial.adversarial import run
-                from .config import INTAKE_MODEL
-            else:
-                from adversarial import run
-                from config import INTAKE_MODEL
+            from .step2_routing.routing import run
 
-            run(INTAKE_MODEL, log=log)
+            run(log=log)
         else:
             print("Choix invalide.")
             record(log, "menu", output="Choix invalide.")
@@ -54,4 +39,11 @@ def run_menu(log) -> None:
 
 
 if __name__ == "__main__":
+    # import sys
+    # from pathlib import Path
+
+    # sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    # from ia import main as package_main
+
+    # package_
     main()
