@@ -74,8 +74,12 @@ def verify(model, answer: str, passages: list[str], *, log=None) -> str:
     return verdict
 
 
-def invoke_with_rag(model, messages, *, log=None) -> str:
-    """The model calls search_law if it needs to, answers, then the answer is verified."""
+def invoke_with_rag(
+    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True
+) -> str:
+    """The model can call search_law before answering, with optional verification."""
+    record(log, step, event="input",
+           messages=[{"role": message.type, "content": message.content} for message in messages])
     # bind_tools lets the model call search_law.
     model_with_tools = model.bind_tools([search_law])
     passages = []  # every passage found, kept for the verification
@@ -93,14 +97,15 @@ def invoke_with_rag(model, messages, *, log=None) -> str:
             passages.append(result.content)
             # Shows the selected passages, to see what the model relies on.
             question = call["args"].get("question")
-            print(f"\n--- Passages trouvés pour : {question} ---\n{result.content}\n" + "-" * 40 + "\n")
-            record(log, "rag.search_law", question=question, chunks=result.content)
+            if show_passages:
+                print(f"\n--- Passages trouvés pour : {question} ---\n{result.content}\n" + "-" * 40 + "\n")
+            record(log, "rag.search_law", caller=step, question=question, chunks=result.content)
     else:  # runs only if the loop ended without a break
         # No searches left: final answer with what was found.
         answer = model.invoke(messages).content
-    record(log, "direct", event="output", output=answer)
+    record(log, step, event="output", output=answer)
 
     # No search = nothing to check the answer against.
-    if not passages:
+    if not verify_answer or not passages:
         return answer
     return f"{answer}\n\n--- Vérification ---\n{verify(model, answer, passages, log=log)}"
