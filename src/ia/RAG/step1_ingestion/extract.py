@@ -1,18 +1,9 @@
-
-import hashlib
-import json
 import re
 import subprocess
-import unicodedata
-from bisect import bisect_right
 from collections import Counter
-from collections.abc import Iterator
-from dataclasses import dataclass
-from itertools import pairwise
 from pathlib import Path
 
-SupportedExtensions = [".pdf", ".txt", ".md"] # Extententions of files that can be processed        
-
+SupportedExtensions = [".pdf", ".txt", ".md"]  # Extensions of files that can be processed
 
 
 def read_pages(path: Path) -> list[tuple[int | None, str]]:

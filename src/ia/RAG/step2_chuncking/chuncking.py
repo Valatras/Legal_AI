@@ -9,7 +9,12 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
-from src.ia.RAG.step1_ingestion.extract import SupportedExtensions, read_pages, strip_repeated_edges
+
+from ia.RAG.step1_ingestion.extract import (
+    SupportedExtensions,
+    read_pages,
+    strip_repeated_edges,
+)
 
 SUFFIXES = r"bis|ter|quater|quinquies|sexies|septies|octies|novies|decies" # Suffixes for article numbers
 # Regex pattern to match article numbers in legal documents, including optional suffixes and ranges

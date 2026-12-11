@@ -3,9 +3,9 @@ from collections.abc import Sequence
 
 from chromadb.api.models.Collection import Collection
 
-from src.ia.RAG.step2_chuncking.chuncking import Chunk
-from src.ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
-from src.ia.RAG.step3_indexing.dense_indexing import Embed, Match, retrieve
+from ia.RAG.step2_chuncking.chuncking import Chunk
+from ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
+from ia.RAG.step3_indexing.dense_indexing import Embed, Match, retrieve
 
 RRF_K = 60
 CANDIDATES = 20

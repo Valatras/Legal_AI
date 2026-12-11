@@ -5,7 +5,7 @@ from typing import NamedTuple
 import chromadb
 from chromadb.api.models.Collection import Collection
 
-from src.ia.RAG.step2_chuncking.chuncking import Chunk
+from ia.RAG.step2_chuncking.chuncking import Chunk
 
 Embed = Callable[[list[str]], list[list[float]]]
 DEFAULT_INDEX = Path(".legal_ai/chroma")
@@ -63,7 +63,7 @@ def build_index(path: Path, chunks: list[Chunk], embed: Embed) -> None:
             metadatas=[_metadata(chunk) for chunk in batch],
         )
     # Imported here: BM25_indexing imports this module.
-    from src.ia.RAG.step3_indexing.BM25_indexing import clear_cache
+    from ia.RAG.step3_indexing.BM25_indexing import clear_cache
     clear_cache()
 
 

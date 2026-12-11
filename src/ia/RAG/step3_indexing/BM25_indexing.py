@@ -7,8 +7,8 @@ from collections.abc import Sequence
 from chromadb.api.models.Collection import Collection
 from rank_bm25 import BM25Okapi
 
-from src.ia.RAG.step2_chuncking.chuncking import Chunk
-from src.ia.RAG.step3_indexing.dense_indexing import Match, _chunk
+from ia.RAG.step2_chuncking.chuncking import Chunk
+from ia.RAG.step3_indexing.dense_indexing import Match, _chunk
 
 ARTICLE_WEIGHT = 3  # Weight of article numbers in BM25 indexing.
 # Keeps references whole ("37/2", "2014"); splits the rest into words.
