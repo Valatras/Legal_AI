@@ -9,3 +9,22 @@ Le modèle par défaut est Mistral Small. Modifiez `INTAKE_MODEL` dans [config.p
 Choisissez **Répondre à une demande** pour lancer l’Intake puis obtenir une réponse. Une demande `easy` reçoit une réponse en un seul appel à `DIRECT_MODEL` après l’Intake. Pour `complicated` ou `hard`, `PROPOSE_MODEL` et `REVIEW_MODEL` alternent deux fois, puis le reviewer formule la réponse finale. Le journal indique la branche et les modèles choisis.
 
 Chaque lancement du menu crée un fichier daté dans `logs/`, dans le dossier courant. Chaque ligne JSON indique l’heure et l’étape. Le journal contient le choix du menu, les messages envoyés aux agents, leurs réponses, les clarifications et la réponse finale. Le dossier est ignoré par Git, car il contient le texte des conversations.
+
+Le programme fonctionne avec un menu simple :
+- print hello world (juste pour tester)
+- Intake agent
+- Répondre à une demande
+
+## Quickstart avec uv :
+
+```bash
+uv sync
+uv run ia
+```
+
+à faire pour plus tard :
+
+- Dockeriser le projet
+- Interface web
+- Historique
+- Rag
