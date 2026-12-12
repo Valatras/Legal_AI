@@ -76,10 +76,17 @@ def verify(model, answer: str, passages: list[str], *, log=None) -> str:
     return verdict
 
 
-def invoke_with_rag(
+def answer_with_rag(
     model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True
-) -> str:
-    """The model can call search_law before answering, with optional verification."""
+) -> tuple[str, str | None]:
+    """Fonction principal pour générer une réponse avec accès à search_law et renvoie (texte, verdict).
+
+    La route directe transmet les deux valeurs (answer, verdict) au relecteur. Le verdict vaut
+    None si aucune vérification des passages récupérés n’a été effectuée.
+
+    Texte est la réponse de l'agent, verdict est le résultat de la vérification (si verify_answer est True et que des passages ont été trouvés).
+    Cette séparation est utile pour l'agent de review qui traite la réponse et le verdict séparément, afin de produire une synthèse claire pour l'utilisateur.
+    """
     record(log, step, event="input",
            messages=[{"role": message.type, "content": message.content} for message in messages])
     # bind_tools lets the model call search_law.
@@ -109,5 +116,24 @@ def invoke_with_rag(
 
     # No search = nothing to check the answer against.
     if not verify_answer or not passages:
+        return answer, None
+    return answer, verify(model, answer, passages, log=log)
+
+
+def invoke_with_rag(
+    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True
+) -> str:
+    """
+    Wrapper de answer_with_rag qui fusionne answer et verify en un gros string de réponse que les agents adversariaux peuvent utiliser pour prouver leur point. Le verdict est inclus si verify_answer est True.
+
+    Il appelle answer_with_rag et renvoie le texte avec le verdict s’il existe.
+
+    Les camps adversariaux désactivent la vérification pour récupérer
+    uniquement leur intervention, tout en gardant accès à search_law.
+    """
+    answer, verdict = answer_with_rag(
+        model, messages, log=log, step=step, verify_answer=verify_answer, show_passages=show_passages
+    )
+    if verdict is None:
         return answer
-    return f"{answer}\n\n--- Vérification ---\n{verify(model, answer, passages, log=log)}"
+    return f"{answer}\n\n--- Vérification ---\n{verdict}"

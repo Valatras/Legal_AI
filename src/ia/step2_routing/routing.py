@@ -9,12 +9,14 @@ from ..config import (
     INTAKE_MODEL,
     JUDGE_MODEL,
     OPPOSING_MODEL,
+    REVIEW_MODEL,
 )
 from ..impact import TRACKER
-from ..RAG.rag_tool import invoke_with_rag
+from ..RAG.rag_tool import answer_with_rag
 from ..session_log import record
 from ..step1_intake.intake import prompt_request
 from ..step3_adversarial.adversarial import answer_request
+from ..step4_review.review import review_answer
 
 
 def run(*, log=None) -> None:
@@ -24,6 +26,7 @@ def run(*, log=None) -> None:
 
     # On choisit la route en fonction du type de demande.
     request_type = intake.request_type
+    verdict = None
     if request_type == "informatif":
         # Pour les logs
         record(log, "routing", request_type=request_type, route="direct", model=DIRECT_MODEL)
@@ -39,8 +42,7 @@ def run(*, log=None) -> None:
             ),
             HumanMessage(intake.user_request),
         ]
-        # invoke_with_rag contient le tool search_law, donc si la demande est juridique, il l'utilisera.
-        answer = invoke_with_rag(model, messages, log=log)
+        answer, verdict = answer_with_rag(model, messages, log=log)
 
     # Sinon on passe par les agents adversaires
     else:
@@ -51,8 +53,9 @@ def run(*, log=None) -> None:
         judge = ChatMistralAI(model=JUDGE_MODEL, temperature=0, callbacks=[TRACKER], tags=["judge"])
         answer = answer_request(defense, opposing, judge, intake, log=log)
 
-    # print de la réponse
-    print(answer)
+    reviewer = ChatMistralAI(model=REVIEW_MODEL, temperature=0, callbacks=[TRACKER], tags=["review"])
+    final_answer = review_answer(reviewer, intake.user_request, answer, verdict=verdict, log=log)
+    print(final_answer)
 
     # ajout du log
-    record(log, step="answer", output=answer)
+    record(log, step="answer", output=final_answer)

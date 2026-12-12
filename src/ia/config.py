@@ -15,6 +15,9 @@ DEFENSE_MODEL = SMALL
 OPPOSING_MODEL = SMALL
 JUDGE_MODEL = SMALL
 
+# Relecture finale
+REVIEW_MODEL = SMALL
+
 # RAG
 EMBED_MODEL = "mistral-embed"
 RAG_DOCS = "src/fichier_rag"  # dossier des documents (avec metadata.json)
