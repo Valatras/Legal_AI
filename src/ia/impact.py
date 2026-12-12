@@ -49,6 +49,7 @@ class ImpactTracker(BaseCallbackHandler):
         self.rows = []  # one row per call
 
     def add(self, agent: str, kind: str, model: str, input_tokens: int, output_tokens: int) -> None:
+        """Adds one row to the CSV, with EcoLogits impact estimates."""
         # EcoLogits only covers text generation: embeddings (mistral-embed) count as 0.
         # Their impact is very small anyway: they read a few words and generate nothing.
         impacts = text_impacts(f"mistralai/{model}", input_tokens, output_tokens, provider="mistralai")
