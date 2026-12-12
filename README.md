@@ -8,6 +8,8 @@ Le modèle par défaut est Mistral Small. Modifiez `INTAKE_MODEL` dans [config.p
 
 Choisissez **Répondre à une demande** pour lancer l’Intake puis obtenir une réponse. Une demande `informatif` passe par `DIRECT_MODEL` avec le RAG. Pour une demande `actionnable`, les camps `DEFENSE_MODEL` et `OPPOSING_MODEL` prennent chacun la parole deux fois et peuvent consulter `search_law`. Ensuite, `JUDGE_MODEL` synthétise le débat en une réponse à l’utilisateur. Le journal indique la branche et les modèles choisis.
 
+Avant l’affichage, le Review Agent relit la réponse directe ou la synthèse du juge. Il s’appuie sur la demande reformulée et sur le verdict RAG lorsqu’il est disponible. Il améliore la clarté dans la langue de l’utilisateur, conserve les références et distingue les éléments étayés des points à vérifier. Son modèle se règle avec `REVIEW_MODEL` dans `config.py`.
+
 Chaque lancement du menu crée un fichier daté dans `logs/`, dans le dossier courant. Chaque ligne JSON indique l’heure et l’étape. Le journal contient le choix du menu, les messages envoyés aux agents, leurs réponses, les clarifications et la réponse finale. Le dossier est ignoré par Git, car il contient le texte des conversations.
 
 Le programme fonctionne avec un menu simple :
