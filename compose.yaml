@@ -11,3 +11,4 @@ services:
       - ./src/fichier_rag:/app/src/fichier_rag:ro
       - ./.legal_ai:/app/.legal_ai
       - ./logs:/app/logs
+      - ./src/ecotrackeur:/app/src/ecotrackeur

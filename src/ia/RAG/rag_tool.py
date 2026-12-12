@@ -14,6 +14,7 @@ from ia.config import (
     RAG_INDEX,
     RAG_TOP_K,
 )
+from ia.impact import TRACKER
 from ia.RAG.step2_chuncking.chuncking import load_chunks
 from ia.RAG.step3_indexing.dense_indexing import build_index, load_index
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
@@ -25,6 +26,7 @@ MAX_TOOL_ROUNDS = 3  # the model may search at most 3 times before answering
 def embed(texts: list[str]) -> list[list[float]]:
     # Turns each text into a vector (embedding) with Mistral.
     # Used for indexing and for searching: both must use the same model.
+    TRACKER.add_embedding(EMBED_MODEL, texts)  # environmental impact tracking
     return MistralAIEmbeddings(model=EMBED_MODEL).embed_documents(texts)
 
 

@@ -93,6 +93,8 @@ def prompt_request(model_name: str, *, log=None) -> IntakeResult | None:
     from dotenv import load_dotenv
     from langchain_mistralai import ChatMistralAI
 
+    from ..impact import TRACKER
+
     # get the model's API key from the .env file
     load_dotenv()
     if not os.getenv("MISTRAL_API_KEY"):
@@ -109,7 +111,7 @@ def prompt_request(model_name: str, *, log=None) -> IntakeResult | None:
         return
 
     # Model à utiliser pour l'intake
-    model = ChatMistralAI(model=model_name, temperature=0)
+    model = ChatMistralAI(model=model_name, temperature=0, callbacks=[TRACKER], tags=["intake"])
 
     # On appelle collect_request pour traiter la demande "request" et obtenir le résultat final.
     return collect_request(model, username, request, log=log)

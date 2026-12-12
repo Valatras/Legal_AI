@@ -2,10 +2,20 @@
 
 
 def main() -> None:
+    from pathlib import Path
+
+    from .impact import TRACKER
     from .session_log import open_session_log
 
     with open_session_log() as log:
         run_menu(log)
+    # Impact of every call of the session, next to the JSON log (same name, .impact.csv).
+    TRACKER.write_csv(Path(log.name).with_suffix(".impact.csv"))
+    # One row per run in a single file, updated at every use: src/ecotrackeur/impact_global.csv
+    # (relative to the folder the program is started from, like logs/).
+    ecotrackeur = Path("src") / "ecotrackeur"
+    ecotrackeur.mkdir(parents=True, exist_ok=True)
+    TRACKER.append_global(ecotrackeur / "impact_global.csv")
 
 
 def run_menu(log) -> None:
