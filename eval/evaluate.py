@@ -1,0 +1,258 @@
+import argparse
+import builtins
+import contextlib
+import csv
+import io
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+from dotenv import load_dotenv
+from langchain_mistralai import ChatMistralAI
+
+from ia.config import INTAKE_MODEL, RAG_INDEX, RAG_TOP_K, REVIEW_MODEL
+from ia.impact import TRACKER
+from ia.Memory_and_context.short_term import ShortTermMemory
+from ia.RAG.rag_tool import embed, verify
+from ia.RAG.step3_indexing.BM25_indexing import lexical_index
+from ia.RAG.step3_indexing.dense_indexing import load_index
+from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
+from ia.step1_intake.intake import IntakeResult, collect_request
+from ia.step2_routing.routing import respond
+
+DATA = Path("eval/data")  # benchmark written by build_benchmark.py: data/dev/*.json, data/test/*.json
+RESULTS = Path("eval/results.csv")  # one row per metric and per run, kept to compare runs
+RUNS = Path("eval/runs")  # details of every question, to read the errors (ignored by git)
+RESULT_COLUMNS = ["timestamp", "label", "split", "part", "metric", "value", "n", "co2_g_per_item"]
+WORKERS = 4  # questions answered in parallel (Mistral rate limits: keep it small)
+
+# Phrases that show the assistant says the corpus has no answer (checked on unanswerable questions).
+# A heuristic: read the answers in eval/runs/ to check it.
+ABSTAIN = re.compile(
+    r"ne (permet|contient|couvre|mentionne|précise|traite) pas|n'(est|existe) pas (dans|couvert|prévu)"
+    r"|pas (trouvé|d'information|de (passage|disposition|réponse)|dans (le|les) (corpus|textes|documents|passages))"
+    r"|aucun(e)? (passage|information|disposition|élément|source)|hors (du )?(champ|corpus|périmètre)"
+    r"|je ne (peux|dispose|suis) pas|ne relève pas|n'aborde pas|ne figure pas"
+)
+
+
+def as_text(content) -> str:
+    """A model's content as text: Mistral sometimes returns a list of parts instead of a string."""
+    if isinstance(content, list):
+        return "".join(part.get("text", "") if isinstance(part, dict) else str(part) for part in content)
+    return content or ""
+
+
+def flat(text) -> str:
+    """Lowercase text on one line, same normalisation as build_benchmark.py, so anchors match."""
+    return re.sub(r"\s+", " ", as_text(text)).lower().replace("’", "'")
+
+
+def load(name: str, split: str) -> list[dict]:
+    """Items of eval/data/<split>/<name>."""
+    return json.loads((DATA / split / name).read_text(encoding="utf-8"))
+
+
+def co2_since(start: int) -> float:
+    """gCO2e of the calls tracked since TRACKER.rows[start]."""
+    return sum(row["co2_g"] for row in TRACKER.rows[start:])
+
+
+# ---------------------------------------------------------------------------
+# Retrieval: is a passage with the expected anchors among the k passages found?
+# ---------------------------------------------------------------------------
+def relevant(chunk, item) -> bool:
+    """A passage is relevant if it comes from the expected document and contains every anchor.
+
+    This does not use chunk ids, so it still works when the chunking changes (ablations).
+    """
+    return chunk.source_id == item["source_id"] and all(a in flat(chunk.text) for a in item["anchors"])
+
+
+def eval_retrieval(items: list[dict], search=None, k: int = RAG_TOP_K) -> tuple[dict, list[dict]]:
+    """search(question, k) -> list of Match. Default: the hybrid search of the assistant."""
+    if search is None:
+        collection = load_index(Path(RAG_INDEX))
+        search = lambda question, k: hybrid_retrieve(collection, question, k, embed)  # noqa: E731
+    hits, reciprocal, details = [], [], []
+    for item in items:
+        # Ranks (1 = first) of the relevant passages among the k returned.
+        ranks = [r for r, match in enumerate(search(item["question"], k), 1) if relevant(match.chunk, item)]
+        hits.append(bool(ranks))  # hit@k: at least one relevant passage was found
+        reciprocal.append(1 / ranks[0] if ranks else 0.0)  # MRR: 1 if first, 1/2 if second, 0 if missing
+        details.append({"id": item["id"], "rank": ranks[0] if ranks else None, "question": item["question"]})
+    return {f"hit@{k}": sum(hits) / len(items), "mrr": sum(reciprocal) / len(items)}, details
+
+
+# ---------------------------------------------------------------------------
+# Intake: is the request_type right?
+# ---------------------------------------------------------------------------
+def macro_f1(truth: list, predictions: list) -> float:
+    """Mean of the F1 of each class: a rare class counts as much as a frequent one."""
+    f1s = []
+    for label in sorted(set(truth)):
+        tp = sum(t == label and p == label for t, p in zip(truth, predictions))
+        fp = sum(t != label and p == label for t, p in zip(truth, predictions))
+        fn = sum(t == label and p != label for t, p in zip(truth, predictions))
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        f1s.append(2 * precision * recall / (precision + recall) if precision + recall else 0.0)
+    return sum(f1s) / len(f1s)
+
+
+def eval_intake(items: list[dict]) -> tuple[dict, list[dict]]:
+    """Runs the Intake on each request and compares its request_type with the expected label."""
+    model = ChatMistralAI(model=INTAKE_MODEL, temperature=0, callbacks=[TRACKER], tags=["intake"])
+    builtins.input = lambda prompt="": ""  # a clarification question gets no answer, as with Enter
+    predictions, details = [], []
+    for item in items:
+        try:
+            predicted = collect_request(model, "eval", item["request"]).request_type
+        except Exception as error:  # an invalid output counts as wrong
+            predicted = f"error: {type(error).__name__}"
+        predictions.append(predicted)
+        details.append({"id": item["id"], "expected": item["request_type"], "predicted": predicted,
+                        "request": item["request"]})
+    truth = [item["request_type"] for item in items]
+    # accuracy: share of right labels.
+    accuracy = sum(p == t for p, t in zip(predictions, truth)) / len(items)
+    return {"accuracy": accuracy, "macro_f1": macro_f1(truth, predictions)}, details
+
+
+# ---------------------------------------------------------------------------
+# Answers: the whole assistant (direct route + RAG + verification + review).
+# ---------------------------------------------------------------------------
+def full_assistant(question: str, log) -> str:
+    """The assistant as it runs for a user, on the direct route (informative questions)."""
+    intake = IntakeResult(username="eval", user_request=question, request_type="informatif")
+    return respond(intake, ShortTermMemory(), log=log)
+
+
+def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[dict]]:
+    """answer(question, log) -> str. search_law calls are read from the log of each question."""
+    lexical_index(load_index(Path(RAG_INDEX)))  # builds the BM25 cache once, before the threads
+
+    def run(item):
+        # Each question gets its own log in memory: the RAG writes a "rag.search_law" line in it
+        # for every search. (The impact tracker cannot be used: it is shared by the threads.)
+        log = io.StringIO()
+        try:
+            text = as_text(answer(item["question"], log))
+        except Exception as error:  # a failed call counts as a wrong answer
+            text = f"(error: {type(error).__name__}: {error})"
+        searched = '"rag.search_law"' in log.getvalue()
+        if item["answerable"]:
+            # Right if one of the accepted ways of writing the key fact is in the answer.
+            correct = any(flat(fact) in flat(text) for fact in item["facts"])
+        else:
+            # No answer in the corpus: right if the assistant says so.
+            correct = bool(ABSTAIN.search(flat(text)))
+        return {"id": item["id"], "answerable": item["answerable"], "correct": correct, "searched": searched,
+                "question": item["question"], "expected": item["facts"], "answer": text}
+
+    # The RAG prints the passages it finds: hidden here.
+    with contextlib.redirect_stdout(io.StringIO()), ThreadPoolExecutor(WORKERS) as pool:
+        details = list(pool.map(run, items))  # keeps the order of the items
+    # fact_in_answer and search_law_called are measured on answerable questions,
+    # abstention on the others.
+    answerable = [d for d in details if d["answerable"]]
+    unanswerable = [d for d in details if not d["answerable"]]
+    scores = {"fact_in_answer": sum(d["correct"] for d in answerable) / len(answerable),
+              "search_law_called": sum(d["searched"] for d in answerable) / len(answerable)}
+    if unanswerable:
+        scores["abstention"] = sum(d["correct"] for d in unanswerable) / len(unanswerable)
+    return scores, details
+
+
+# ---------------------------------------------------------------------------
+# Judge: does the RAG verification find the answers we degraded on purpose?
+# ---------------------------------------------------------------------------
+def cohen_kappa(a: list, b: list) -> float:
+    """Agreement corrected for chance: (observed - expected) / (1 - expected).
+
+    1 = perfect agreement, 0 = no better than chance. A judge that always said "wrong" would
+    agree 2 times out of 3 here, but its kappa would be 0.
+    """
+    n = len(a)
+    observed = sum(x == y for x, y in zip(a, b)) / n
+    expected = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a) | set(b))
+    return (observed - expected) / (1 - expected) if expected < 1 else 1.0
+
+
+def eval_judge(items: list[dict]) -> tuple[dict, list[dict]]:
+    """Asks the RAG verification (verify) to grade answers whose grade is known by construction."""
+    model = ChatMistralAI(model=REVIEW_MODEL, temperature=0, callbacks=[TRACKER], tags=["judge-eval"])
+
+    def run(item):
+        text = verify(model, item["answer"], [item["passage"]])
+        # verify() ends with "Verdict : fiable" or "Verdict : à vérifier" (bold stars removed).
+        verdict = int("verdict : fiable" in flat(text).replace("*", ""))
+        return {"id": item["id"], "kind": item["kind"], "label": item["label"], "verdict": verdict,
+                "answer": item["answer"], "judge": text}
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        details = list(pool.map(run, items))
+    # label = the right grade (1 faithful, 0 altered or off-topic); verdict = the judge's grade.
+    labels = [d["label"] for d in details]
+    verdicts = [d["verdict"] for d in details]
+    return {"agreement": sum(v == l for v, l in zip(verdicts, labels)) / len(items),
+            "kappa": cohen_kappa(labels, verdicts)}, details
+
+
+# part -> (file, evaluation, which items). Retrieval only makes sense on answerable questions.
+PARTS = {
+    "retrieval": ("rag_qa.json", eval_retrieval, lambda item: item["answerable"]),
+    "intake": ("intake.json", eval_intake, lambda item: True),
+    "answers": ("rag_qa.json", eval_answers, lambda item: True),
+    "judge": ("judge_calibration.json", eval_judge, lambda item: True),
+}
+
+
+def save_run(label: str, split: str, part: str, scores: dict, details: list[dict], n: int, co2: float) -> None:
+    """Appends the scores to eval/results.csv and the details to eval/runs/."""
+    stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    new_file = not RESULTS.exists()
+    with open(RESULTS, "a", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=RESULT_COLUMNS)
+        if new_file:
+            writer.writeheader()
+        for metric, value in scores.items():
+            writer.writerow({"timestamp": stamp, "label": label, "split": split, "part": part, "metric": metric,
+                             "value": round(value, 4), "n": n, "co2_g_per_item": co2})
+    # Details of each question, one file per run, named after the date, configuration, part and split.
+    RUNS.mkdir(parents=True, exist_ok=True)
+    safe_label = re.sub(r"[^\w-]+", "_", label).strip("_")  # "header/footer" is not a file name
+    run_file = RUNS / f"{stamp[:19].replace(':', '-')}_{safe_label}_{part}_{split}.json"
+    run_file.write_text(json.dumps(details, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def run_part(part: str, split: str, label: str, **options) -> dict:
+    """Evaluates one part on one split, saves and prints it; returns the scores with the gCO2e."""
+    name, evaluate, keep = PARTS[part]
+    items = [item for item in load(name, split) if keep(item)]
+    start = len(TRACKER.rows)  # the impact tracker sees every Mistral call: count those of this part
+    scores, details = evaluate(items, **options)  # options: search= or answer= (used by ablations.py)
+    co2 = round(co2_since(start) / len(items), 6)
+    save_run(label, split, part, scores, details, len(items), co2)
+    print(f"{label:24} {part:9} n={len(items):3}  " + "  ".join(f"{m}={v:.2f}" for m, v in scores.items())
+          + f"  gCO2e/item={co2:.4f}")
+    return {**scores, "co2_g_per_item": co2, "n": len(items)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--part", choices=["all", *PARTS], default="all")
+    parser.add_argument("--label", default="baseline", help="name of this configuration")
+    args = parser.parse_args()
+    if args.split == "test":
+        print("Split test: use it once, for the numbers you report. Tune on dev.")
+    load_dotenv()  # MISTRAL_API_KEY from .env
+    for part in PARTS if args.part == "all" else [args.part]:
+        run_part(part, args.split, args.label)
+
+
+if __name__ == "__main__":
+    main()

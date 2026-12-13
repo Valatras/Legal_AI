@@ -21,3 +21,6 @@ wheels/
 /logs/
 .DS_Store
 .legal_ai/
+
+# Évaluation : détails de chaque lancement (réponses générées)
+/eval/runs/

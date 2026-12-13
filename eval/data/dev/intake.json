@@ -1,0 +1,37 @@
+[
+  {
+    "id": "intake-00",
+    "request": "Quel est le délai de préavis pour un employé avec deux ans d'ancienneté ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-03",
+    "request": "Que prévoit la CCT 38 sur le recrutement ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-06",
+    "request": "Qu'est-ce que le reclassement professionnel ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-09",
+    "request": "Qu'est-ce qu'un motif grave en droit du travail belge ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-12",
+    "request": "J'ai été licencié après 8 mois et je n'ai reçu qu'une semaine de préavis, est-ce normal et que faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-15",
+    "request": "Je suis délégué syndical et mon employeur veut me licencier, comment me défendre ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-18",
+    "request": "Je pense avoir été écarté d'un recrutement à cause de mon âge, dois-je porter plainte ?",
+    "request_type": "actionnable"
+  }
+]

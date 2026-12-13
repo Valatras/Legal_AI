@@ -1,0 +1,62 @@
+timestamp,label,split,part,metric,value,n,co2_g_per_item
+2026-12-13T14:31:22+01:00,ablation full assistant (baseline),dev,retrieval,hit@5,0.84,25,0.0
+2026-12-13T14:31:22+01:00,ablation full assistant (baseline),dev,retrieval,mrr,0.6113,25,0.0
+2026-12-13T14:31:32+01:00,ablation - BM25 (dense only),dev,retrieval,hit@5,0.76,25,0.0
+2026-12-13T14:31:32+01:00,ablation - BM25 (dense only),dev,retrieval,mrr,0.484,25,0.0
+2026-12-13T14:31:32+01:00,ablation - embeddings (BM25 only),dev,retrieval,hit@5,0.8,25,0.0
+2026-12-13T14:31:32+01:00,ablation - embeddings (BM25 only),dev,retrieval,mrr,0.584,25,0.0
+2026-12-13T14:31:54+01:00,ablation - article weight in BM25,dev,retrieval,hit@5,0.84,25,0.0
+2026-12-13T14:31:54+01:00,ablation - article weight in BM25,dev,retrieval,mrr,0.6113,25,0.0
+2026-12-13T14:32:05+01:00,ablation - article-aware chunking,dev,retrieval,hit@5,0.96,25,0.0
+2026-12-13T14:32:05+01:00,ablation - article-aware chunking,dev,retrieval,mrr,0.6413,25,0.0
+2026-12-13T14:32:16+01:00,ablation - header/footer removal,dev,retrieval,hit@5,0.88,25,0.0
+2026-12-13T14:32:16+01:00,ablation - header/footer removal,dev,retrieval,mrr,0.5847,25,0.0
+2026-12-13T14:33:26+01:00,ablation full assistant (baseline),dev,answers,fact_in_answer,0.88,29,0.036751
+2026-12-13T14:33:26+01:00,ablation full assistant (baseline),dev,answers,search_law_called,0.88,29,0.036751
+2026-12-13T14:33:26+01:00,ablation full assistant (baseline),dev,answers,abstention,0.0,29,0.036751
+2026-12-13T14:34:10+01:00,ablation - RAG (no search_law),dev,answers,fact_in_answer,0.2,29,0.028809
+2026-12-13T14:34:10+01:00,ablation - RAG (no search_law),dev,answers,search_law_called,0.0,29,0.028809
+2026-12-13T14:34:10+01:00,ablation - RAG (no search_law),dev,answers,abstention,0.0,29,0.028809
+2026-12-13T14:34:57+01:00,ablation - verification,dev,answers,fact_in_answer,0.88,29,0.027758
+2026-12-13T14:34:57+01:00,ablation - verification,dev,answers,search_law_called,0.92,29,0.027758
+2026-12-13T14:34:57+01:00,ablation - verification,dev,answers,abstention,0.0,29,0.027758
+2026-12-13T14:36:25+01:00,ablation full assistant (baseline),dev,answers,fact_in_answer,0.92,29,0.0388
+2026-12-13T14:36:25+01:00,ablation full assistant (baseline),dev,answers,search_law_called,0.96,29,0.0388
+2026-12-13T14:36:25+01:00,ablation full assistant (baseline),dev,answers,abstention,0.0,29,0.0388
+2026-12-13T14:37:05+01:00,ablation - RAG (no search_law),dev,answers,fact_in_answer,0.36,29,0.026182
+2026-12-13T14:37:05+01:00,ablation - RAG (no search_law),dev,answers,search_law_called,0.0,29,0.026182
+2026-12-13T14:37:05+01:00,ablation - RAG (no search_law),dev,answers,abstention,0.0,29,0.026182
+2026-12-13T14:37:52+01:00,ablation - verification,dev,answers,fact_in_answer,0.84,29,0.029177
+2026-12-13T14:37:52+01:00,ablation - verification,dev,answers,search_law_called,0.92,29,0.029177
+2026-12-13T14:37:52+01:00,ablation - verification,dev,answers,abstention,0.0,29,0.029177
+2026-12-13T14:38:34+01:00,ablation - final review,dev,answers,fact_in_answer,0.88,29,0.02573
+2026-12-13T14:38:34+01:00,ablation - final review,dev,answers,search_law_called,0.92,29,0.02573
+2026-12-13T14:38:34+01:00,ablation - final review,dev,answers,abstention,0.0,29,0.02573
+2026-12-13T14:39:06+01:00,ablation full assistant (baseline),test,retrieval,hit@5,0.8125,48,0.0
+2026-12-13T14:39:06+01:00,ablation full assistant (baseline),test,retrieval,mrr,0.6396,48,0.0
+2026-12-13T14:39:26+01:00,ablation - BM25 (dense only),test,retrieval,hit@5,0.6458,48,0.0
+2026-12-13T14:39:26+01:00,ablation - BM25 (dense only),test,retrieval,mrr,0.4913,48,0.0
+2026-12-13T14:39:27+01:00,ablation - embeddings (BM25 only),test,retrieval,hit@5,0.8958,48,0.0
+2026-12-13T14:39:27+01:00,ablation - embeddings (BM25 only),test,retrieval,mrr,0.6653,48,0.0
+2026-12-13T14:40:05+01:00,ablation - article weight in BM25,test,retrieval,hit@5,0.7917,48,0.0
+2026-12-13T14:40:05+01:00,ablation - article weight in BM25,test,retrieval,mrr,0.6354,48,0.0
+2026-12-13T14:40:27+01:00,ablation - article-aware chunking,test,retrieval,hit@5,0.7292,48,0.0
+2026-12-13T14:40:27+01:00,ablation - article-aware chunking,test,retrieval,mrr,0.5503,48,0.0
+2026-12-13T14:40:59+01:00,ablation - header/footer removal,test,retrieval,hit@5,0.8542,48,0.0
+2026-12-13T14:40:59+01:00,ablation - header/footer removal,test,retrieval,mrr,0.6462,48,0.0
+2026-12-13T14:42:40+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.8958,56,0.036096
+2026-12-13T14:42:40+01:00,ablation full assistant (baseline),test,answers,search_law_called,0.9583,56,0.036096
+2026-12-13T14:42:40+01:00,ablation full assistant (baseline),test,answers,abstention,0.125,56,0.036096
+2026-12-13T14:43:55+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.3542,56,0.028748
+2026-12-13T14:43:55+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0,56,0.028748
+2026-12-13T14:43:55+01:00,ablation - RAG (no search_law),test,answers,abstention,0.0,56,0.028748
+2026-12-13T14:45:11+01:00,ablation - verification,test,answers,fact_in_answer,0.7917,56,0.025361
+2026-12-13T14:45:11+01:00,ablation - verification,test,answers,search_law_called,0.9375,56,0.025361
+2026-12-13T14:45:11+01:00,ablation - verification,test,answers,abstention,0.0,56,0.025361
+2026-12-13T14:46:20+01:00,ablation - final review,test,answers,fact_in_answer,0.875,56,0.023247
+2026-12-13T14:46:20+01:00,ablation - final review,test,answers,search_law_called,0.9375,56,0.023247
+2026-12-13T14:46:20+01:00,ablation - final review,test,answers,abstention,0.25,56,0.023247
+2026-12-13T14:46:33+01:00,baseline,test,intake,accuracy,0.8462,13,0.002727
+2026-12-13T14:46:33+01:00,baseline,test,intake,macro_f1,0.8452,13,0.002727
+2026-12-13T14:47:02+01:00,baseline,test,judge,agreement,0.9444,144,0.003633
+2026-12-13T14:47:02+01:00,baseline,test,judge,kappa,0.8763,144,0.003633

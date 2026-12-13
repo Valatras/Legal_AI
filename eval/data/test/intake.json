@@ -1,0 +1,67 @@
+[
+  {
+    "id": "intake-01",
+    "request": "Qu'est-ce qu'un licenciement manifestement déraisonnable ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-02",
+    "request": "Quels sont les critères protégés par la loi antidiscrimination de 2007 ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-04",
+    "request": "Combien de temps dure la période de base des allocations de chômage ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-05",
+    "request": "Que dit le RGPD sur les données des candidats à un emploi ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-07",
+    "request": "Wat zegt het decreet over evenredige participatie op de arbeidsmarkt?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-08",
+    "request": "Quelles sont les règles de la période d'essai pour un étudiant ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-10",
+    "request": "Mon employeur m'a licencié sans me donner de raison, que puis-je faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-11",
+    "request": "On m'a demandé si j'étais enceinte pendant un entretien d'embauche, quels sont mes recours ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-13",
+    "request": "Mon patron refuse de me rembourser les tests de sélection que j'ai passés, comment réagir ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-14",
+    "request": "J'ai 47 ans et je viens d'être licencié, ai-je droit à un accompagnement et comment le demander ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-16",
+    "request": "Mes allocations de chômage vont être limitées dans le temps, quelles options ai-je ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-17",
+    "request": "Mijn werkgever weigert mij aan te nemen vanwege mijn afkomst, wat kan ik doen?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-19",
+    "request": "Mon employeur m'a licencié pour motif grave deux semaines après les faits, puis-je contester ?",
+    "request_type": "actionnable"
+  }
+]

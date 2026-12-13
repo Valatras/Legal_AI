@@ -20,6 +20,13 @@ from ..step3_adversarial.adversarial import answer_request
 from ..step4_review.review import review_answer
 
 
+# Prompt de l'agent direct (aussi utilisé par eval/ablations.py).
+DIRECT_PROMPT = (
+    "Réponds directement à la demande dans la langue de l’utilisateur. "
+    "Pour une question juridique, utilise le tool search_law et cite tes sources."
+)
+
+
 def run(*, log=None) -> None:
     """Conserve les échanges en mémoire jusqu’à la fin de la conversation."""
     memory = ShortTermMemory()
@@ -51,13 +58,7 @@ def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None) -> str:
         model = ChatMistralAI(model=DIRECT_MODEL, temperature=0, callbacks=[TRACKER], tags=["direct"])
 
         # On construit les messages pour l'appel direct
-        messages = [
-            SystemMessage(
-                "Réponds directement à la demande dans la langue de l’utilisateur. "
-                "Pour une question juridique, utilise le tool search_law et cite tes sources."
-            ),
-            HumanMessage(intake.user_request),
-        ]
+        messages = [SystemMessage(DIRECT_PROMPT), HumanMessage(intake.user_request)]
         answer, verdict = answer_with_rag(model, messages, log=log)
 
     # Sinon on passe par les agents adversaires
