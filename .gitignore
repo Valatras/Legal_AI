@@ -12,6 +12,7 @@ wheels/
 
 # théorie
 /notebooks
+/.notebook
 /cheatsheets
 # Clés locales
 .env
