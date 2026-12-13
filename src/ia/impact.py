@@ -24,10 +24,13 @@ IMPACTS = {
 }
 
 # Parts of the agent listed in the global CSV, with "oui" / "non" for each run.
-PARTS = ["intake", "direct", "defense", "opposing", "judge", "rag"]
+# A model without one of these tags is counted in "other" (e.g. a new agent not added here yet).
+PARTS = ["intake", "direct", "defense", "opposing", "judge", "review", "rag", "other"]
 TOTALS = ["input_tokens", "output_tokens", *IMPACTS]
 # "run" is the number of the run (1, 2, 3...): the request itself is not stored, to keep users anonymous.
 GLOBAL_COLUMNS = ["run", "timestamp", *PARTS, "calls", *TOTALS]
+# One file for every run, relative to the folder the program is started from (like logs/).
+GLOBAL_CSV = Path("src") / "ecotrackeur" / "impact_global.csv"
 
 COLUMNS = ["timestamp", "agent", "type", "model", *TOTALS]
 
@@ -47,6 +50,7 @@ class ImpactTracker(BaseCallbackHandler):
 
     def __init__(self):
         self.rows = []  # one row per call
+        self.saved = 0  # rows already summed in the global CSV
 
     def add(self, agent: str, kind: str, model: str, input_tokens: int, output_tokens: int) -> None:
         """Adds one row to the CSV, with EcoLogits impact estimates."""
@@ -88,14 +92,18 @@ class ImpactTracker(BaseCallbackHandler):
             writer.writeheader()
             writer.writerows([*self.rows, total])
 
-    def append_global(self, path) -> None:
+    def append_global(self, path=GLOBAL_CSV) -> None:
         """Adds one row for this run to the global CSV: its number, which parts were used, totals.
 
-        The file is created with its header the first time, then only appended to.
+        Called after each answer: the run is every call since the previous one. The file is
+        created with its header the first time, then only appended to.
         """
-        if not self.rows:
+        rows = self.rows[self.saved:]
+        if not rows:
             return
+        self.saved = len(self.rows)
         path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
         is_new = not path.exists()
         # Run number = rows already in the file (header excluded) + 1.
         if is_new:
@@ -103,13 +111,13 @@ class ImpactTracker(BaseCallbackHandler):
         else:
             with open(path, newline="", encoding="utf-8") as file:
                 run = sum(1 for _ in csv.reader(file))  # header + rows = rows + 1
-        used = {row["agent"] for row in self.rows}
+        used = {row["agent"] if row["agent"] in PARTS else "other" for row in rows}
         row = {
             "run": run,
-            "timestamp": self.rows[0]["timestamp"],
+            "timestamp": rows[0]["timestamp"],
             **{part: "oui" if part in used else "non" for part in PARTS},
-            "calls": len(self.rows),
-            **{column: round(sum(r[column] for r in self.rows), 6) for column in TOTALS},
+            "calls": len(rows),
+            **{column: round(sum(r[column] for r in rows), 6) for column in TOTALS},
         }
         with open(path, "a", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=GLOBAL_COLUMNS)

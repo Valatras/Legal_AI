@@ -34,6 +34,8 @@ def run(*, log=None) -> None:
         print(answer)
         memory.add_assistant(answer)
         record(log, step="answer", output=answer)
+        # One row per question in the global impact CSV.
+        TRACKER.append_global()
 
 
 def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None) -> str:
