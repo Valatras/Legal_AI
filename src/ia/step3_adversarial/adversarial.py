@@ -5,7 +5,6 @@ from langchain_core.output_parsers import StrOutputParser
 
 from ..RAG.rag_tool import invoke_with_rag
 from ..session_log import invoke_logged
-from ..step1_intake.intake import IntakeResult
 
 DEFENSE_PROMPT = (
     "Tu représentes la défense. Présente les arguments les plus solides en faveur "
@@ -31,9 +30,8 @@ COMMON_PROMPT = (
 )
 
 
-def answer_request(defense_model, opposing_model, judge_model, intake: IntakeResult, *, log=None) -> str:
-    """Fait intervenir chaque camp deux fois avant la synthèse du juge."""
-    request_json = intake.model_dump_json(indent=2)
+def answer_request(defense_model, opposing_model, judge_model, request: str, *, log=None) -> str:
+    """Organise deux tours de débat sur la demande reformulée avant la synthèse du juge."""
     history = []
     camps = [
         ("defense", DEFENSE_PROMPT, defense_model),
@@ -45,7 +43,7 @@ def answer_request(defense_model, opposing_model, judge_model, intake: IntakeRes
             previous = "\n\n".join(history)
             messages = [
                 SystemMessage(f"{prompt}\n{DEBATE_PROMPT}\n{COMMON_PROMPT}"),
-                HumanMessage(f"Demande Intake\n{request_json}\n\nDébat\n{previous}"),
+                HumanMessage(f"Demande Intake\n{request}\n\nDébat\n{previous}"),
             ]
             step = f"{name}.turn_{round_number}"
             reply = invoke_with_rag(
@@ -56,6 +54,6 @@ def answer_request(defense_model, opposing_model, judge_model, intake: IntakeRes
     debate = "\n\n".join(history)
     messages = [
         SystemMessage(f"{JUDGE_PROMPT}\n{COMMON_PROMPT}"),
-        HumanMessage(f"Demande Intake\n{request_json}\n\nDébat\n{debate}"),
+        HumanMessage(f"Demande Intake\n{request}\n\nDébat\n{debate}"),
     ]
     return invoke_logged(judge_model | StrOutputParser(), messages, log, "judge")

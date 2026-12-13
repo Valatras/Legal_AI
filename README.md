@@ -43,3 +43,11 @@ Le corpus `src/fichier_rag` est monté en lecture seule. L’index et les journa
 - Permettre aux adversarials de reposer des questions à l'user.
 - tracker
 - guardrails
+- Mémoire court terme : Relire les messages de la conversation
+- Mémoire long terme : Relire les conversations passées, enregistrer des informations sur l'utilisateur, etc.
+- Contexte rot : 
+    - Compaction : Compacter les messages de la conversation pour ne garder que l'essentiel. (Haystack)
+    - Sliding context window : Garder seulement les derniers messages de la conversation pour limiter les tokens.
+      Attention à utiliser la mémoire long terme pour ne pas perdre d'informations importantes.
+- Front de pareto, comparer les modèles avec un benchmark ou laisser l'utilisateur choisir le modèle à utiliser ?
+-

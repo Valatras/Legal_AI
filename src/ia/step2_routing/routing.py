@@ -12,18 +12,32 @@ from ..config import (
     REVIEW_MODEL,
 )
 from ..impact import TRACKER
+from ..Memory_and_context.short_term import ShortTermMemory
 from ..RAG.rag_tool import answer_with_rag
 from ..session_log import record
-from ..step1_intake.intake import prompt_request
+from ..step1_intake.intake import IntakeResult, prompt_request
 from ..step3_adversarial.adversarial import answer_request
 from ..step4_review.review import review_answer
 
 
 def run(*, log=None) -> None:
-    intake = prompt_request(INTAKE_MODEL, log=log)
-    if intake is None:
-        return
+    """Conserve les échanges en mémoire jusqu’à la fin de la conversation."""
+    memory = ShortTermMemory()
+    username = None
+    print("Tapez /quit à la place d’une demande pour terminer la conversation.")
+    while True:
+        intake = prompt_request(INTAKE_MODEL, username=username, memory=memory, log=log)
+        if intake is None:
+            return
+        username = intake.username
+        answer = respond(intake, memory, log=log)
+        print(answer)
+        memory.add_assistant(answer)
+        record(log, step="answer", output=answer)
 
+
+def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None) -> str:
+    """Choisit la route puis transmet le brouillon et la mémoire au relecteur."""
     # On choisit la route en fonction du type de demande.
     request_type = intake.request_type
     verdict = None
@@ -51,11 +65,7 @@ def run(*, log=None) -> None:
         defense = ChatMistralAI(model=DEFENSE_MODEL, temperature=0, callbacks=[TRACKER], tags=["defense"])
         opposing = ChatMistralAI(model=OPPOSING_MODEL, temperature=0, callbacks=[TRACKER], tags=["opposing"])
         judge = ChatMistralAI(model=JUDGE_MODEL, temperature=0, callbacks=[TRACKER], tags=["judge"])
-        answer = answer_request(defense, opposing, judge, intake, log=log)
+        answer = answer_request(defense, opposing, judge, intake.user_request, log=log)
 
     reviewer = ChatMistralAI(model=REVIEW_MODEL, temperature=0, callbacks=[TRACKER], tags=["review"])
-    final_answer = review_answer(reviewer, intake.user_request, answer, verdict=verdict, log=log)
-    print(final_answer)
-
-    # ajout du log
-    record(log, step="answer", output=final_answer)
+    return review_answer(reviewer, intake, answer, memory=memory, verdict=verdict, log=log)
