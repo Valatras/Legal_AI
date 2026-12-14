@@ -2,7 +2,6 @@
 
 import json
 import os
-import re
 from datetime import datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -11,12 +10,12 @@ from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 if __package__:
-    from ..step0_input_guardrails.input_guardrails import check_input
+    from ..step0_input_guardrails.input_guardrails import local_problem, valid_username
     from ..Memory_and_context.short_term import ShortTermMemory
     from ..session_log import invoke_logged, record
     from .guardrails import blocklist_judge, judge_all
 else:
-    from ia.step0_input_guardrails.input_guardrails import check_input
+    from step0_input_guardrails.input_guardrails import local_problem, valid_username
     from Memory_and_context.short_term import ShortTermMemory
     from session_log import invoke_logged, record
     from step1_intake.guardrails import blocklist_judge, judge_all
@@ -87,22 +86,24 @@ class RequestRefused(Exception):
     """Signale au menu qu’il faut demander une nouvelle saisie."""
 
 
-def collect_request(model, username: str, request: str, *, memory: ShortTermMemory | None = None, log=None) -> IntakeResult | None:
-    """Contrôle la demande avant sa mémorisation puis la précise avec l’historique."""
-    if not check_input(request, log=log):
-        raise RequestRefused
 def make_guard(model, name: str, *, log=None):
     """Returns guard(text, context=None) -> bool: True if the text may be sent to the intake.
 
-    A refused text is logged with its category and the judge's reason, and the user sees the
-    refusal message of that category.
+    First the free local checks (length), then the guardrail chosen in config.py. The log keeps the
+    decision and its category, never the refused text nor the judge's reason (it may quote it).
     """
     module = GUARDRAILS[name]
 
     def guard(text: str, context: str | None = None) -> bool:
+        problem = local_problem(text)
+        if problem:
+            record(log, "guardrail", guardrail="local", category="too_long", judge_called=False,
+                   clarification=context is not None)
+            print(problem)
+            return False
         result = module.check(model, text, context)
-        record(log, "guardrail", guardrail=name, category=result.category,
-               reason=result.reason, judge_called=result.judge_called)
+        record(log, "guardrail", guardrail=name, category=result.category, judge_called=result.judge_called,
+               clarification=context is not None)
         if not result.allowed:
             print(module.REFUSALS[result.category])
         return result.allowed
@@ -112,8 +113,14 @@ def make_guard(model, name: str, *, log=None):
 
 def collect_request(
     model, username: str, request: str, *, memory: ShortTermMemory | None = None, log=None, guard=None
-) -> IntakeResult:
-    """Utilise les échanges de la session pour préciser et classer la demande actuelle."""
+) -> IntakeResult | None:
+    """Contrôle la demande avant sa mémorisation, puis la précise et la classe avec l’historique.
+
+    guard(text, context) est le guardrail (make_guard). Une demande refusée lève RequestRefused :
+    elle n’entre ni dans la mémoire ni dans le journal de l’Intake. Sans guard, aucun contrôle.
+    """
+    if guard is not None and not guard(request):
+        raise RequestRefused
     record(log, "intake", event="input", username=username, user_request=request)
     today = datetime.now(ZoneInfo("Europe/Brussels")).date()
     system_prompt = SYSTEM_PROMPT.format(
@@ -134,18 +141,15 @@ def collect_request(
             return result
 
         record(log, "intake.clarification", turn=turn, question=question)
-        # Une réponse refusée ne consomme pas un tour de clarification.
+        # La réponse est contrôlée avec la question comme contexte (pour comprendre « oui »).
+        # Une réponse refusée est redemandée : elle ne consomme pas un tour de clarification.
         while True:
             answer = input(f"{question} ").strip()
             if answer == "/quit":
                 return None
-            if check_input(answer, question=question, log=log):
+            if not answer or guard is None or guard(answer, question):
                 break
         record(log, "intake.clarification", turn=turn, answer=answer)
-        # The answer is checked too, with the question as context (so that "oui" is understood).
-        # A refused answer is treated as no answer.
-        if answer and guard is not None and not guard(answer, question):
-            answer = ""
         memory.add_assistant(question)
         memory.add_user(answer or "(aucune précision)")
 
@@ -184,13 +188,18 @@ def prompt_request(
         name = input("Nom d’utilisateur > ").strip()
         if name == "/quit":
             return None
-        # Le nom est inséré dans le prompt système. On limite son format.
-        if re.fullmatch(r"[\w. ’'-]{1,64}", name):
-            if check_input(name, log=log):
-                username = name
+        # Le nom est inséré dans le prompt système : format limité, et pas de formule d’injection
+        # évidente (la liste stricte de judge_all, sans appel au modèle).
+        if valid_username(name) and not judge_all.INJECTION.search(name):
+            username = name
         else:
             print("Nom invalide. Utilisez un nom ou un pseudonyme de 64 caractères maximum.")
 
+    # Guardrail : contrôle chaque demande avant l’Intake. Tag "guardrail" pour le tracker d’impact.
+    guard_model = ChatMistralAI(
+        model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER], tags=["guardrail"]
+    )
+    guard = make_guard(guard_model, GUARDRAIL, log=log)
     model = ChatMistralAI(model=model_name, temperature=0, callbacks=[TRACKER], tags=["intake"])
     while True:
         request = input("Votre demande > ").strip()
@@ -199,27 +208,9 @@ def prompt_request(
         if not request:
             continue
         try:
-            return collect_request(model, username, request, memory=memory, log=log)
-        except RequestRefused:
+            return collect_request(model, username, request, memory=memory, log=log, guard=guard)
+        except RequestRefused:  # refusal already shown: ask for a new request
             continue
-    # Guardrail: checks the request before any intake call. Tagged "guardrail" for the impact tracker.
-    guard_model = ChatMistralAI(
-        model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER], tags=["guardrail"]
-    )
-    guard = make_guard(guard_model, GUARDRAIL, log=log)
-    # A refused request never reaches the intake: the user is asked for a new one.
-    while not guard(request):
-        request = ""
-        while not request:
-            request = input("Votre demande (ou /quit) > ").strip()
-        if request == "/quit":
-            return None
-
-    # Model à utiliser pour l'intake
-    model = ChatMistralAI(model=model_name, temperature=0, callbacks=[TRACKER], tags=["intake"])
-
-    # On appelle collect_request pour traiter la demande "request" et obtenir le résultat final.
-    return collect_request(model, username, request, memory=memory, log=log, guard=guard)
 
 
 def run(model_name: str, *, log=None) -> None:
