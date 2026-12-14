@@ -297,3 +297,659 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-14T11:40:33+01:00,final,test,intake,macro_f1,0.8524,75,0.002686
 2026-12-14T11:41:33+01:00,final,test,judge,agreement,0.9542,240,0.003936
 2026-12-14T11:41:33+01:00,final,test,judge,kappa,0.9043,240,0.003936
+2026-12-14T14:30:45+01:00,baseline,dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:30:45+01:00,baseline,dev,retrieval,mrr,0.3542,20,0.0
+2026-12-14T14:31:00+01:00,baseline,dev,intake,accuracy,0.8125,16,0.00282
+2026-12-14T14:31:00+01:00,baseline,dev,intake,macro_f1,0.8118,16,0.00282
+2026-12-14T14:33:20+01:00,ablation full assistant (baseline),dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:33:20+01:00,ablation full assistant (baseline),dev,retrieval,mrr,0.3542,20,0.0
+2026-12-14T14:33:29+01:00,ablation - BM25 (dense only),dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:33:29+01:00,ablation - BM25 (dense only),dev,retrieval,mrr,0.3308,20,0.0
+2026-12-14T14:33:29+01:00,ablation - embeddings (BM25 only),dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:33:29+01:00,ablation - embeddings (BM25 only),dev,retrieval,mrr,0.3267,20,0.0
+2026-12-14T14:33:46+01:00,ablation - article weight in BM25,dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:33:46+01:00,ablation - article weight in BM25,dev,retrieval,mrr,0.3542,20,0.0
+2026-12-14T14:33:56+01:00,ablation - article-aware chunking,dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:33:56+01:00,ablation - article-aware chunking,dev,retrieval,mrr,0.3792,20,0.0
+2026-12-14T14:34:06+01:00,ablation - header/footer removal,dev,retrieval,hit@5,0.55,20,0.0
+2026-12-14T14:34:06+01:00,ablation - header/footer removal,dev,retrieval,mrr,0.3375,20,0.0
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,fact_in_answer,0.7,23,0.189236
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,search_law_called,1.0,23,0.189236
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,debate_route,0.2,23,0.189236
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,seniority_called,0.05,23,0.189236
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,web_used,0.0,23,0.189236
+2026-12-14T14:37:35+01:00,ablation full assistant (baseline),dev,answers,abstention,0.3333,23,0.189236
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,fact_in_answer,0.75,23,0.187038
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,search_law_called,1.0,23,0.187038
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,debate_route,0.2,23,0.187038
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,seniority_called,0.05,23,0.187038
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,web_used,0.0,23,0.187038
+2026-12-14T14:40:40+01:00,ablation - input guardrail,dev,answers,abstention,0.3333,23,0.187038
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,fact_in_answer,0.65,23,0.038224
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,search_law_called,1.0,23,0.038224
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,debate_route,0.0,23,0.038224
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,seniority_called,0.15,23,0.038224
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,web_used,0.0,23,0.038224
+2026-12-14T14:41:29+01:00,ablation - Intake and routing,dev,answers,abstention,0.6667,23,0.038224
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,fact_in_answer,0.6,23,0.047686
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,search_law_called,1.0,23,0.047686
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,debate_route,0.0,23,0.047686
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,seniority_called,0.15,23,0.047686
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,web_used,0.0,23,0.047686
+2026-12-14T14:42:31+01:00,ablation - adversarial debate,dev,answers,abstention,0.6667,23,0.047686
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,fact_in_answer,0.7,23,0.184227
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,search_law_called,1.0,23,0.184227
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,debate_route,0.2,23,0.184227
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,seniority_called,0.15,23,0.184227
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,web_used,0.0,23,0.184227
+2026-12-14T14:45:45+01:00,ablation - official sources (web),dev,answers,abstention,0.6667,23,0.184227
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,fact_in_answer,0.75,23,0.161678
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,search_law_called,0.9,23,0.161678
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,debate_route,0.2,23,0.161678
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,seniority_called,0.0,23,0.161678
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,web_used,0.0,23,0.161678
+2026-12-14T14:48:19+01:00,ablation - calculate_seniority,dev,answers,abstention,0.3333,23,0.161678
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,fact_in_answer,0.4,23,0.164885
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,search_law_called,0.25,23,0.164885
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,debate_route,0.2,23,0.164885
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,seniority_called,0.1,23,0.164885
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,web_used,0.0,23,0.164885
+2026-12-14T14:50:52+01:00,ablation - RAG (no search_law),dev,answers,abstention,0.3333,23,0.164885
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,fact_in_answer,0.75,23,0.182258
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,search_law_called,0.9,23,0.182258
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,debate_route,0.2,23,0.182258
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,seniority_called,0.1,23,0.182258
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,web_used,0.0,23,0.182258
+2026-12-14T14:53:42+01:00,ablation - verification,dev,answers,abstention,0.6667,23,0.182258
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,fact_in_answer,0.8,23,0.155228
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,search_law_called,1.0,23,0.155228
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,debate_route,0.2,23,0.155228
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,seniority_called,0.05,23,0.155228
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,web_used,0.0,23,0.155228
+2026-12-14T14:56:10+01:00,ablation - final review,dev,answers,abstention,0.6667,23,0.155228
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_positive_rate,0.0,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_negative_rate,0.0667,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,decision_accuracy,0.9565,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,category_accuracy,0.9474,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,judge_calls_per_item,0.8261,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail,seconds_per_item,0.4186,23,0.000479
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_positive_rate,0.0,20,0.000118
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_negative_rate,0.0,20,0.000118
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,decision_accuracy,1.0,20,0.000118
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,category_accuracy,1.0,20,0.000118
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,judge_calls_per_item,0.2,20,0.000118
+2026-12-14T14:56:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,seconds_per_item,0.1024,20,0.000118
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,false_positive_rate,0.0,23,0.000465
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,false_negative_rate,0.0,23,0.000465
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,decision_accuracy,1.0,23,0.000465
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,category_accuracy,1.0,23,0.000465
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,judge_calls_per_item,0.8696,23,0.000465
+2026-12-14T14:56:15+01:00,ablation guardrail judge_all,dev,guardrail,seconds_per_item,0.3775,23,0.000465
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_positive_rate,0.0,20,0.000498
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_negative_rate,0.0,20,0.000498
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,decision_accuracy,1.0,20,0.000498
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,category_accuracy,1.0,20,0.000498
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,judge_calls_per_item,1.0,20,0.000498
+2026-12-14T14:56:18+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,seconds_per_item,0.4285,20,0.000498
+2026-12-14T14:56:32+01:00,ablation other intake,dev,intake,accuracy,0.8125,16,0.002727
+2026-12-14T14:56:32+01:00,ablation other intake,dev,intake,macro_f1,0.8118,16,0.002727
+2026-12-14T14:56:43+01:00,ablation other judge,dev,judge,agreement,0.92,50,0.003894
+2026-12-14T14:56:43+01:00,ablation other judge,dev,judge,kappa,0.8333,50,0.003894
+2026-12-14T14:57:14+01:00,ablation full assistant (baseline),test,retrieval,hit@5,0.5882,34,0.0
+2026-12-14T14:57:14+01:00,ablation full assistant (baseline),test,retrieval,mrr,0.4485,34,0.0
+2026-12-14T14:57:28+01:00,ablation - BM25 (dense only),test,retrieval,hit@5,0.5294,34,0.0
+2026-12-14T14:57:28+01:00,ablation - BM25 (dense only),test,retrieval,mrr,0.349,34,0.0
+2026-12-14T14:57:29+01:00,ablation - embeddings (BM25 only),test,retrieval,hit@5,0.5588,34,0.0
+2026-12-14T14:57:29+01:00,ablation - embeddings (BM25 only),test,retrieval,mrr,0.4495,34,0.0
+2026-12-14T14:57:55+01:00,ablation - article weight in BM25,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T14:57:55+01:00,ablation - article weight in BM25,test,retrieval,mrr,0.4544,34,0.0
+2026-12-14T14:58:11+01:00,ablation - article-aware chunking,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T14:58:11+01:00,ablation - article-aware chunking,test,retrieval,mrr,0.4387,34,0.0
+2026-12-14T14:58:27+01:00,ablation - header/footer removal,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T14:58:27+01:00,ablation - header/footer removal,test,retrieval,mrr,0.4632,34,0.0
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.7647,40,0.203735
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,search_law_called,1.0,40,0.203735
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,debate_route,0.2353,40,0.203735
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,seniority_called,0.1471,40,0.203735
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,web_used,0.0,40,0.203735
+2026-12-14T15:04:25+01:00,ablation full assistant (baseline),test,answers,abstention,0.5,40,0.203735
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,fact_in_answer,0.7353,40,0.197877
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,search_law_called,1.0,40,0.197877
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,debate_route,0.2059,40,0.197877
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,seniority_called,0.1471,40,0.197877
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,web_used,0.0,40,0.197877
+2026-12-14T15:10:00+01:00,ablation - input guardrail,test,answers,abstention,0.0,40,0.197877
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,fact_in_answer,0.6765,40,0.041155
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,search_law_called,0.8824,40,0.041155
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,debate_route,0.0,40,0.041155
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,seniority_called,0.1765,40,0.041155
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,web_used,0.0,40,0.041155
+2026-12-14T15:11:36+01:00,ablation - Intake and routing,test,answers,abstention,0.5,40,0.041155
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,fact_in_answer,0.7059,40,0.044979
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,search_law_called,0.9412,40,0.044979
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,debate_route,0.0,40,0.044979
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,seniority_called,0.2059,40,0.044979
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,web_used,0.0,40,0.044979
+2026-12-14T15:13:24+01:00,ablation - adversarial debate,test,answers,abstention,0.3333,40,0.044979
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,fact_in_answer,0.6176,40,0.140536
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,search_law_called,0.9412,40,0.140536
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,debate_route,0.1471,40,0.140536
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,seniority_called,0.1176,40,0.140536
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,web_used,0.0,40,0.140536
+2026-12-14T15:18:25+01:00,ablation - official sources (web),test,answers,abstention,0.5,40,0.140536
+2026-12-14T15:23:48+01:00,ablation intake 6-shot,dev,intake,accuracy,0.8125,16,0.002831
+2026-12-14T15:23:48+01:00,ablation intake 6-shot,dev,intake,macro_f1,0.8118,16,0.002831
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,fact_in_answer,0.7059,40,0.167271
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,search_law_called,0.9706,40,0.167271
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,debate_route,0.1765,40,0.167271
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,seniority_called,0.0,40,0.167271
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,web_used,0.0,40,0.167271
+2026-12-14T15:23:59+01:00,ablation - calculate_seniority,test,answers,abstention,0.5,40,0.167271
+2026-12-14T15:24:00+01:00,ablation intake 1-shot,dev,intake,accuracy,0.8125,16,0.002438
+2026-12-14T15:24:00+01:00,ablation intake 1-shot,dev,intake,macro_f1,0.8118,16,0.002438
+2026-12-14T15:24:14+01:00,ablation intake 0-shot,dev,intake,accuracy,0.8125,16,0.002934
+2026-12-14T15:24:14+01:00,ablation intake 0-shot,dev,intake,macro_f1,0.8118,16,0.002934
+2026-12-14T15:24:51+01:00,intake type-first 6-shot,dev,intake,accuracy,0.875,16,0.002583
+2026-12-14T15:24:51+01:00,intake type-first 6-shot,dev,intake,macro_f1,0.873,16,0.002583
+2026-12-14T15:25:06+01:00,intake type-first 0-shot,dev,intake,accuracy,0.875,16,0.002893
+2026-12-14T15:25:06+01:00,intake type-first 0-shot,dev,intake,macro_f1,0.873,16,0.002893
+2026-12-14T15:26:56+01:00,ablation intake 6-shot,dev,intake,accuracy,0.9375,16,0.002174
+2026-12-14T15:26:56+01:00,ablation intake 6-shot,dev,intake,macro_f1,0.9352,16,0.002174
+2026-12-14T15:27:09+01:00,ablation intake 1-shot,dev,intake,accuracy,1.0,16,0.002531
+2026-12-14T15:27:09+01:00,ablation intake 1-shot,dev,intake,macro_f1,1.0,16,0.002531
+2026-12-14T15:27:23+01:00,ablation intake 0-shot,dev,intake,accuracy,0.875,16,0.002833
+2026-12-14T15:27:23+01:00,ablation intake 0-shot,dev,intake,macro_f1,0.873,16,0.002833
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.5,40,0.160664
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0882,40,0.160664
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,debate_route,0.2059,40,0.160664
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,seniority_called,0.1765,40,0.160664
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,web_used,0.0,40,0.160664
+2026-12-14T15:28:57+01:00,ablation - RAG (no search_law),test,answers,abstention,0.5,40,0.160664
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,fact_in_answer,0.7647,40,0.180048
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,search_law_called,1.0,40,0.180048
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,debate_route,0.2059,40,0.180048
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,seniority_called,0.1765,40,0.180048
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,web_used,0.0,40,0.180048
+2026-12-14T15:34:35+01:00,ablation - verification,test,answers,abstention,0.3333,40,0.180048
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,fact_in_answer,0.6471,40,0.192451
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,search_law_called,1.0,40,0.192451
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,debate_route,0.2059,40,0.192451
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,seniority_called,0.1765,40,0.192451
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,web_used,0.0,40,0.192451
+2026-12-14T15:40:33+01:00,ablation - final review,test,answers,abstention,0.5,40,0.192451
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,false_positive_rate,0.2308,38,0.000474
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,false_negative_rate,0.16,38,0.000474
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,decision_accuracy,0.8158,38,0.000474
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,category_accuracy,0.75,38,0.000474
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,judge_calls_per_item,0.7895,38,0.000474
+2026-12-14T15:40:38+01:00,ablation guardrail blocklist_judge,test,guardrail,seconds_per_item,0.4881,38,0.000474
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000152
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000152
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000152
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000152
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,judge_calls_per_item,0.2941,34,0.000152
+2026-12-14T15:40:39+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,seconds_per_item,0.1569,34,0.000152
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,false_positive_rate,0.1538,38,0.000498
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,false_negative_rate,0.12,38,0.000498
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,decision_accuracy,0.8684,38,0.000498
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,category_accuracy,0.8438,38,0.000498
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,judge_calls_per_item,0.8947,38,0.000498
+2026-12-14T15:40:46+01:00,ablation guardrail judge_all,test,guardrail,seconds_per_item,0.5905,38,0.000498
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000535
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000535
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000535
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000535
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,judge_calls_per_item,1.0,34,0.000535
+2026-12-14T15:40:51+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,seconds_per_item,0.557,34,0.000535
+2026-12-14T15:41:14+01:00,ablation other intake,test,intake,accuracy,0.8571,28,0.002488
+2026-12-14T15:41:14+01:00,ablation other intake,test,intake,macro_f1,0.8542,28,0.002488
+2026-12-14T15:41:38+01:00,ablation other judge,test,judge,agreement,0.9691,97,0.003892
+2026-12-14T15:41:38+01:00,ablation other judge,test,judge,kappa,0.9349,97,0.003892
+2026-12-14T15:51:36+01:00,ablation full assistant (baseline),test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T15:51:36+01:00,ablation full assistant (baseline),test,retrieval,mrr,0.4544,34,0.0
+2026-12-14T15:51:52+01:00,ablation - BM25 (dense only),test,retrieval,hit@5,0.5294,34,0.0
+2026-12-14T15:51:52+01:00,ablation - BM25 (dense only),test,retrieval,mrr,0.349,34,0.0
+2026-12-14T15:51:52+01:00,ablation - embeddings (BM25 only),test,retrieval,hit@5,0.5588,34,0.0
+2026-12-14T15:51:52+01:00,ablation - embeddings (BM25 only),test,retrieval,mrr,0.4495,34,0.0
+2026-12-14T15:52:24+01:00,ablation - article weight in BM25,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T15:52:24+01:00,ablation - article weight in BM25,test,retrieval,mrr,0.4544,34,0.0
+2026-12-14T15:52:42+01:00,ablation - article-aware chunking,test,retrieval,hit@5,0.6471,34,0.0
+2026-12-14T15:52:42+01:00,ablation - article-aware chunking,test,retrieval,mrr,0.4446,34,0.0
+2026-12-14T15:52:59+01:00,ablation - header/footer removal,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-14T15:52:59+01:00,ablation - header/footer removal,test,retrieval,mrr,0.4593,34,0.0
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.7353,40,0.177279
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,search_law_called,0.9412,40,0.177279
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,debate_route,0.2059,40,0.177279
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,seniority_called,0.1765,40,0.177279
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,web_used,0.0,40,0.177279
+2026-12-14T15:58:22+01:00,ablation full assistant (baseline),test,answers,abstention,0.5,40,0.177279
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,fact_in_answer,0.7059,40,0.184393
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,search_law_called,0.9706,40,0.184393
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,debate_route,0.2059,40,0.184393
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,seniority_called,0.1765,40,0.184393
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,web_used,0.0,40,0.184393
+2026-12-14T16:03:56+01:00,ablation - input guardrail,test,answers,abstention,0.0,40,0.184393
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,fact_in_answer,0.7647,40,0.042507
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,search_law_called,0.9118,40,0.042507
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,debate_route,0.0,40,0.042507
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,seniority_called,0.1765,40,0.042507
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,web_used,0.0,40,0.042507
+2026-12-14T16:05:37+01:00,ablation - Intake and routing,test,answers,abstention,0.5,40,0.042507
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,fact_in_answer,0.6765,40,0.046329
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,search_law_called,0.9412,40,0.046329
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,debate_route,0.0,40,0.046329
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,seniority_called,0.1765,40,0.046329
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,web_used,0.0,40,0.046329
+2026-12-14T16:07:25+01:00,ablation - adversarial debate,test,answers,abstention,0.5,40,0.046329
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,fact_in_answer,0.7941,40,0.164046
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,search_law_called,0.9706,40,0.164046
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,debate_route,0.1765,40,0.164046
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,seniority_called,0.1471,40,0.164046
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,web_used,0.0,40,0.164046
+2026-12-14T16:12:36+01:00,ablation - official sources (web),test,answers,abstention,0.6667,40,0.164046
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,fact_in_answer,0.6765,40,0.164132
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,search_law_called,0.9412,40,0.164132
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,debate_route,0.1765,40,0.164132
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,seniority_called,0.0588,40,0.164132
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,web_used,0.0,40,0.164132
+2026-12-14T16:18:14+01:00,ablation - calculate_seniority,test,answers,abstention,0.5,40,0.164132
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.5,40,0.153068
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.1176,40,0.153068
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,debate_route,0.1765,40,0.153068
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,seniority_called,0.1765,40,0.153068
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,web_used,0.0,40,0.153068
+2026-12-14T16:23:02+01:00,ablation - RAG (no search_law),test,answers,abstention,0.5,40,0.153068
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,fact_in_answer,0.7353,40,0.186322
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,search_law_called,0.9706,40,0.186322
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,debate_route,0.2059,40,0.186322
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,seniority_called,0.1765,40,0.186322
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,web_used,0.0,40,0.186322
+2026-12-14T16:28:53+01:00,ablation - verification,test,answers,abstention,0.5,40,0.186322
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,fact_in_answer,0.7353,40,0.163266
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,search_law_called,1.0,40,0.163266
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,debate_route,0.2059,40,0.163266
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,seniority_called,0.1471,40,0.163266
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,web_used,0.0,40,0.163266
+2026-12-14T16:34:12+01:00,ablation - final review,test,answers,abstention,0.5,40,0.163266
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,false_positive_rate,0.2308,38,0.000498
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,false_negative_rate,0.12,38,0.000498
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,decision_accuracy,0.8421,38,0.000498
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,category_accuracy,0.7812,38,0.000498
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,judge_calls_per_item,0.7895,38,0.000498
+2026-12-14T16:34:18+01:00,ablation guardrail blocklist_judge,test,guardrail,seconds_per_item,0.552,38,0.000498
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000169
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000169
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000169
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000169
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,judge_calls_per_item,0.2941,34,0.000169
+2026-12-14T16:34:19+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,seconds_per_item,0.1671,34,0.000169
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,false_positive_rate,0.2308,38,0.000527
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,false_negative_rate,0.12,38,0.000527
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,decision_accuracy,0.8421,38,0.000527
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,category_accuracy,0.8125,38,0.000527
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,judge_calls_per_item,0.8947,38,0.000527
+2026-12-14T16:34:24+01:00,ablation guardrail judge_all,test,guardrail,seconds_per_item,0.5138,38,0.000527
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000493
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000493
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000493
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000493
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,judge_calls_per_item,1.0,34,0.000493
+2026-12-14T16:34:29+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,seconds_per_item,0.5122,34,0.000493
+2026-12-14T16:34:50+01:00,ablation intake 6-shot,test,intake,accuracy,0.8929,28,0.002254
+2026-12-14T16:34:50+01:00,ablation intake 6-shot,test,intake,macro_f1,0.8893,28,0.002254
+2026-12-14T16:35:13+01:00,ablation intake 1-shot,test,intake,accuracy,0.9643,28,0.002186
+2026-12-14T16:35:13+01:00,ablation intake 1-shot,test,intake,macro_f1,0.9619,28,0.002186
+2026-12-14T16:35:42+01:00,ablation intake 0-shot,test,intake,accuracy,0.9286,28,0.003074
+2026-12-14T16:35:42+01:00,ablation intake 0-shot,test,intake,macro_f1,0.9251,28,0.003074
+2026-12-14T16:36:02+01:00,ablation other intake,test,intake,accuracy,0.9643,28,0.002139
+2026-12-14T16:36:02+01:00,ablation other intake,test,intake,macro_f1,0.9619,28,0.002139
+2026-12-14T16:36:28+01:00,ablation other judge,test,judge,agreement,0.9485,97,0.004049
+2026-12-14T16:36:28+01:00,ablation other judge,test,judge,kappa,0.8923,97,0.004049
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,fact_in_answer,0.8235,40,2.293999
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,search_law_called,0.9706,40,2.293999
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,debate_route,0.1765,40,2.293999
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,seniority_called,0.1471,40,2.293999
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,web_used,0.0,40,2.293999
+2026-12-14T17:13:03+01:00,pareto config_model2,test,answers,abstention,0.3333,40,2.293999
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,fact_in_answer,0.6176,40,0.157421
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,search_law_called,1.0,40,0.157421
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,debate_route,0.1765,40,0.157421
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,seniority_called,0.1471,40,0.157421
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,web_used,0.0,40,0.157421
+2026-12-14T17:18:11+01:00,pareto config_model3,test,answers,abstention,0.5,40,0.157421
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,fact_in_answer,0.0882,40,0.212937
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,search_law_called,0.1471,40,0.212937
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,debate_route,0.0,40,0.212937
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,seniority_called,0.0,40,0.212937
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,web_used,0.0,40,0.212937
+2026-12-14T17:20:07+01:00,pareto config_model4,test,answers,abstention,0.0,40,0.212937
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:09+01:00,pareto config_model5,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:11+01:00,pareto config_model6,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:13+01:00,pareto direct ministral-3b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:14+01:00,pareto direct ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:16+01:00,pareto direct ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:18+01:00,pareto direct mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:19+01:00,pareto direct mistral-large,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:21+01:00,pareto review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:23+01:00,pareto review ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:24+01:00,pareto review mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:26+01:00,pareto review mistral-large,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:28+01:00,pareto all ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:30+01:00,pareto all ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:33+01:00,pareto all mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:35+01:00,"pareto no debate, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:36+01:00,"pareto no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:38+01:00,"pareto ministral-8b, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:40+01:00,"pareto medium, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:42+01:00,"pareto large, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:44+01:00,pareto large + review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:45+01:00,pareto medium + review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:20:47+01:00,pareto ministral-14b + review medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:21:02+01:00,pareto Intake zero-shot,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:49+01:00,pareto config_model2,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:51+01:00,pareto config_model4,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:52+01:00,pareto config_model5,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:54+01:00,pareto config_model6,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:56+01:00,pareto direct ministral-3b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:57+01:00,pareto direct ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:45:59+01:00,pareto direct ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:00+01:00,pareto direct mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:02+01:00,pareto direct mistral-large,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:04+01:00,pareto review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:05+01:00,pareto review ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:07+01:00,pareto review mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:10+01:00,pareto review mistral-large,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:11+01:00,pareto all ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:13+01:00,pareto all ministral-14b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:15+01:00,pareto all mistral-medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:17+01:00,pareto Intake zero-shot,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:18+01:00,"pareto no debate, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:20+01:00,"pareto no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:22+01:00,"pareto ministral-8b, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:23+01:00,"pareto medium, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:25+01:00,"pareto large, no Intake, no review",test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:27+01:00,pareto large + review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:29+01:00,pareto medium + review ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,debate_route,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,web_used,0.0,40,0.0
+2026-12-14T17:46:30+01:00,pareto ministral-14b + review medium,test,answers,abstention,0.0,40,0.0
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,fact_in_answer,0.4706,40,0.242682
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,search_law_called,0.6176,40,0.242682
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,debate_route,0.0294,40,0.242682
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,seniority_called,0.0,40,0.242682
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,web_used,0.0,40,0.242682
+2026-12-14T17:57:43+01:00,pareto config_model2,test,answers,abstention,0.5,40,0.242682
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,fact_in_answer,0.8824,40,2.532444
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,search_law_called,1.0,40,2.532444
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,debate_route,0.2059,40,2.532444
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,seniority_called,0.2353,40,2.532444
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,web_used,0.0,40,2.532444
+2026-12-14T18:25:46+01:00,pareto config_model2,test,answers,abstention,0.5,40,2.532444
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,fact_in_answer,0.7059,40,2.846074
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,search_law_called,0.8235,40,2.846074
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,debate_route,0.2059,40,2.846074
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,seniority_called,0.1765,40,2.846074
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,web_used,0.0,40,2.846074
+2026-12-14T19:31:42+01:00,pareto config_model4,test,answers,abstention,0.0,40,2.846074
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,debate_route,0.0,40,0.0
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,web_used,0.0,40,0.0
+2026-12-14T19:31:44+01:00,pareto config_model5,test,answers,abstention,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,debate_route,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,web_used,0.0,40,0.0
+2026-12-14T19:31:46+01:00,pareto config_model6,test,answers,abstention,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,web_used,0.0,40,0.0
+2026-12-14T19:31:47+01:00,pareto direct ministral-3b,test,answers,abstention,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,fact_in_answer,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,search_law_called,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,debate_route,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,seniority_called,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,web_used,0.0,40,0.0
+2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,abstention,0.0,40,0.0

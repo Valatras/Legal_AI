@@ -1,0 +1,12 @@
+front,name,group,co2_g_per_question,fact_in_answer,abstention,overall
+False,baseline (config.py) = config_baseline,ablations,0.177279,0.7353,0.5,0.700005
+False,- input guardrail,ablations,0.184393,0.7059,0.0,0.600015
+True,- Intake and routing,ablations,0.042507,0.7647,0.5,0.7249950000000001
+False,- adversarial debate,ablations,0.046329,0.6765,0.5,0.6500250000000001
+True,- official sources (web),ablations,0.164046,0.7941,0.6667,0.7749900000000001
+False,- calculate_seniority,ablations,0.164132,0.6765,0.5,0.6500250000000001
+False,- RAG,ablations,0.153068,0.5,0.5,0.5
+False,- verification,ablations,0.186322,0.7353,0.5,0.700005
+False,- final review,ablations,0.163266,0.7353,0.5,0.700005
+False,config_model3,config files,0.157421,0.6176470588235294,0.5,0.6
+True,config_model2,config files,2.532444,0.8823529411764706,0.5,0.825

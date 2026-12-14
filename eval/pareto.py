@@ -1,25 +1,38 @@
+"""Pareto front: answer quality vs gCO2e per question, for the whole assistant under several configurations.
+
+Every configuration runs the assistant as in the menu (guardrail, Intake, routing, direct route or debate,
+review: ablations.app), with some models or techniques changed for the time of the run, on the same
+questions of rag_qa.json. A configuration is on the front when no other is at least as good AND at most
+as costly. Nothing calls the API without --run. Results are cached in eval/pareto_results.json.
+"""
 import argparse
+import builtins
 import csv
+import importlib.util
 import json
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
-from ablations import intake_for, messages_for
+import ablations
+from ablations import app, forcing, patched
 from evaluate import RESULTS, co2_since, eval_guardrail, load, run_part
-from langchain_mistralai import ChatMistralAI
 
-from ia.config import DIRECT_MODEL, GUARDRAIL, GUARDRAIL_MODEL, REVIEW_MODEL
+from ia.config import (
+    DEFENSE_MODEL, DIRECT_MODEL, GUARDRAIL, GUARDRAIL_MODEL, INTAKE_MODEL, INTAKE_SHOTS, JUDGE_MODEL,
+    OPPOSING_MODEL, REVIEW_MODEL,
+)
 from ia.impact import TRACKER
-from ia.Memory_and_context.short_term import ShortTermMemory
 from ia.RAG import rag_tool
-from ia.step1_intake.intake import GUARDRAILS
-from ia.step4_review.review import review_answer
+from ia.step1_intake import intake as intake_module
+from ia.step2_routing import routing
+from ia.step3_adversarial import adversarial
 
 CACHE = Path("eval/pareto_results.json")
 TABLE = Path("eval/pareto.md")
 POINTS = Path("eval/pareto.csv")
 FIGURE = Path("eval/pareto.png")
+CONFIG_FILES = Path("eval/config_test_pareto")  # whole config.py variants written by hand
 
 M3, M8, M14 = "ministral-3b-latest", "ministral-8b-latest", "ministral-14b-latest"
 SMALL, MEDIUM, LARGE = "mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"
@@ -30,116 +43,150 @@ SMALL, MEDIUM, LARGE = "mistral-small-latest", "mistral-medium-latest", "mistral
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Config:
-    """One way to run the direct route. The RAG verification uses the direct model (as in the app)."""
+    """The models of each step and the techniques kept. Defaults = config.py (the app today)."""
     name: str
     group: str
-    direct: str = DIRECT_MODEL
-    review: str | None = REVIEW_MODEL  # None = the draft is shown as it is
-    rag: bool = True
-    verify: bool = True  # only meaningful with rag
     guardrail: str | None = GUARDRAIL  # None = no input check
     guard_model: str = GUARDRAIL_MODEL
+    intake: str | None = INTAKE_MODEL  # None = no Intake: every question on the direct route
+    shots: int = INTAKE_SHOTS  # examples shown to the Intake (0 = zero-shot)
+    direct: str = DIRECT_MODEL  # also does the RAG verification (as in the app)
+    defense: str | None = DEFENSE_MODEL  # None = no debate: actionnable requests on the direct route too
+    opposing: str = OPPOSING_MODEL
+    judge: str = JUDGE_MODEL
+    review: str | None = REVIEW_MODEL  # None = the draft is shown as it is
+    rag: bool = True
+    verify: bool = True
+    seniority: bool = True
+    web: bool = True
 
 
 def short(model: str | None) -> str:
     return "-" if model is None else model.replace("-latest", "")
 
 
-# The baseline follows config.py, so the front stays right when the models of the app change.
+def everywhere(model: str) -> dict:
+    """The same model for the Intake, the direct route, the debate and the review (not the guardrail)."""
+    return dict(intake=model, direct=model, defense=model, opposing=model, judge=model, review=model)
+
+
+def from_file(path: Path) -> Config:
+    """A Config from a config.py variant of eval/config_test_pareto (only the model settings are read)."""
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return Config(path.stem, "config files", guardrail=module.GUARDRAIL, guard_model=module.GUARDRAIL_MODEL,
+                  intake=module.INTAKE_MODEL, direct=module.DIRECT_MODEL, defense=module.DEFENSE_MODEL,
+                  opposing=module.OPPOSING_MODEL, judge=module.JUDGE_MODEL, review=module.REVIEW_MODEL)
+
+
+# The ablations are the rows of eval/ablation_table.md: with --reuse-ablations they are copied from its
+# last run, without any call. The baseline follows config.py.
+ABLATIONS = [
+    (Config("baseline (config.py)", "ablations"), "ablation full assistant (baseline)"),
+    (Config("- input guardrail", "ablations", guardrail=None), "ablation - input guardrail"),
+    (Config("- Intake and routing", "ablations", intake=None), "ablation - Intake and routing"),
+    (Config("- adversarial debate", "ablations", defense=None), "ablation - adversarial debate"),
+    (Config("- official sources (web)", "ablations", web=False), "ablation - official sources (web)"),
+    (Config("- calculate_seniority", "ablations", seniority=False), "ablation - calculate_seniority"),
+    (Config("- RAG", "ablations", rag=False), "ablation - RAG (no search_law)"),
+    (Config("- verification", "ablations", verify=False), "ablation - verification"),
+    (Config("- final review", "ablations", review=None), "ablation - final review"),
+]
+ABLATION_LABELS = {config.name: label for config, label in ABLATIONS}
+
 CONFIGS = [
-    # 1. The ablations of ablations.py: the app minus one technique.
-    Config("baseline (config.py)", "ablations"),
-    Config("- input guardrail", "ablations", guardrail=None),
-    Config("- RAG", "ablations", rag=False),
-    Config("- verification", "ablations", verify=False),
-    Config("- final review", "ablations", review=None),
-    # 2. Another direct model (it also does the verification), the rest of the app unchanged.
+    *[config for config, _ in ABLATIONS],
+    # 1. Another direct model (it also verifies), the rest of the app unchanged.
     *[Config(f"direct {short(m)}", "models", direct=m) for m in (M3, M8, M14, MEDIUM, LARGE)],
-    # 3. Another reviewer, the direct agent unchanged.
+    # 2. Another reviewer.
     *[Config(f"review {short(m)}", "models", review=m) for m in (M8, M14, MEDIUM, LARGE)],
-    # 4. One model for the whole route (direct, verification, review); the guardrail stays tiny.
-    *[Config(f"all {short(m)}", "single model", direct=m, review=m) for m in (M8, M14, MEDIUM, LARGE)],
-    # 5. Sober combinations: drop the steps that cost most for what they bring (see ablation_table.md).
-    Config("small, no review, no verification", "sober", direct=SMALL, review=None, verify=False),
-    Config("ministral-14b, no review", "sober", direct=M14, review=None),
-    Config("ministral-8b, no review", "sober", direct=M8, review=None),
-    Config("ministral-8b, no review, no verification", "sober", direct=M8, review=None, verify=False),
-    Config("medium, no review", "sober", direct=MEDIUM, review=None),
-    Config("large, no review", "sober", direct=LARGE, review=None),
-    # 6. Strong drafter, cheap reviewer and the reverse.
+    # 3. One model for every step but the guardrail (3b and large: config_model6 and config_model4).
+    *[Config(f"all {short(m)}", "single model", **everywhere(m)) for m in (M8, M14, MEDIUM)],
+    # 4. Sober: drop what costs most for what it brings (see ablation_table.md).
+    Config("Intake zero-shot", "intake", shots=0),
+    Config("no debate, no review", "sober", defense=None, review=None),
+    Config("no Intake, no review", "sober", intake=None, review=None),
+    Config("ministral-8b, no Intake, no review", "sober", intake=None, direct=M8, review=None),
+    Config("medium, no Intake, no review", "sober", intake=None, direct=MEDIUM, review=None),
+    Config("large, no Intake, no review", "sober", intake=None, direct=LARGE, review=None),
+    # 5. Strong drafter, cheap reviewer and the reverse.
     Config("large + review ministral-8b", "mixed", direct=LARGE, review=M8),
     Config("medium + review ministral-8b", "mixed", direct=MEDIUM, review=M8),
     Config("ministral-14b + review medium", "mixed", direct=M14, review=MEDIUM),
 ]
+
+
+def signature(config: Config) -> dict:
+    """What defines a configuration: a cached result is reused only if it is unchanged.
+
+    shots is left out when it is the setting of config.py, so results measured before it existed stay valid.
+    """
+    return {key: value for key, value in asdict(config).items()
+            if key not in ("name", "group") and not (key == "shots" and value == INTAKE_SHOTS)}
+
+
+# The config files: one that is the same as a configuration above is not run twice, it names it.
+ALIASES = {}  # name of the configuration above -> file names that are the same
+FILE_CONFIGS = []
+for path in sorted(CONFIG_FILES.glob("*.py")) if CONFIG_FILES.exists() else []:
+    candidate = from_file(path)
+    same = next((c for c in CONFIGS if signature(c) == signature(candidate)), None)
+    if same:
+        ALIASES.setdefault(same.name, []).append(candidate.name)
+    else:
+        FILE_CONFIGS.append(candidate)
+CONFIGS[len(ABLATIONS):len(ABLATIONS)] = FILE_CONFIGS  # right after the ablations: run first
 GROUPS = sorted({config.group for config in CONFIGS}, key=[c.group for c in CONFIGS].index)
 
 # Separate front for the input guardrail (guardrail.json + real questions of rag_qa.json).
 GUARD_CONFIGS = [(strategy, model) for strategy in ("blocklist_judge", "judge_all") for model in (M3, M8, M14, SMALL)]
 
-# Labels of ablations.py in eval/results.csv, to reuse runs already paid for (--reuse-ablations).
-ABLATION_LABELS = {
-    "baseline (config.py)": "ablation full assistant (baseline)",
-    "- input guardrail": "ablation - input guardrail",
-    "- RAG": "ablation - RAG (no search_law)",
-    "- verification": "ablation - verification",
-    "- final review": "ablation - final review",
-}
+
+def label(config: Config) -> str:
+    """Name shown in the table, with the config files that are the same configuration."""
+    return config.name + (f" = {', '.join(ALIASES[config.name])}" if config.name in ALIASES else "")
 
 
-def signature(config: Config) -> dict:
-    """What defines a configuration: a cached result is reused only if it is unchanged."""
-    return {key: value for key, value in asdict(config).items() if key not in ("name", "group")}
-
-
-# ---------------------------------------------------------------------------
-# Rough estimate (plan only): stages measured on the test split with mistral-small, scaled by the
-# EcoLogits ratio of each model to mistral-small (gCO2e for 1000 input / 500 output tokens).
-# EcoLogits counts output tokens only, and bigger models may write longer answers: an order of size.
-# ---------------------------------------------------------------------------
-STAGE_SMALL = {"direct": 0.0166, "direct_no_rag": 0.0167, "verify": 0.0085, "review": 0.0130}
-GUARD_3B = 0.0004
-RATIO = {M3: 0.23, M8: 0.25, M14: 0.27, SMALL: 1.0, MEDIUM: 2.28, LARGE: 5.48}
-
-
-def estimate(config: Config) -> float:
-    ratio = lambda model: RATIO.get(model, 1.0)  # noqa: E731
-    co2 = ratio(config.direct) * STAGE_SMALL["direct" if config.rag else "direct_no_rag"]
-    if config.rag and config.verify:
-        co2 += ratio(config.direct) * STAGE_SMALL["verify"]
-    if config.review:
-        co2 += ratio(config.review) * STAGE_SMALL["review"]
-    if config.guardrail:
-        co2 += GUARD_3B * ratio(config.guard_model) / RATIO[M3]
-    return co2
+def describe(config: Config) -> str:
+    """One line: the models of each step and the techniques removed."""
+    if config.defense is None:
+        debate = "-"
+    elif config.defense == config.opposing == config.judge:
+        debate = short(config.defense)
+    else:
+        debate = "/".join(short(m) for m in (config.defense, config.opposing, config.judge))
+    off = [name for name, kept in (("rag", config.rag), ("verify", config.verify),
+                                   ("seniority", config.seniority), ("web", config.web)) if not kept]
+    guard = f"{config.guardrail}/{short(config.guard_model)}" if config.guardrail else "-"
+    shots = f" ({config.shots}-shot)" if config.intake and config.shots != INTAKE_SHOTS else ""
+    return (f"guard {guard} | intake {short(config.intake)}{shots} | direct {short(config.direct)} | debate {debate} | "
+            f"review {short(config.review)}" + (f" | without {', '.join(off)}" if off else ""))
 
 
 # ---------------------------------------------------------------------------
 # Running one configuration
 # ---------------------------------------------------------------------------
-def make_answer(config: Config):
-    """answer(question, log) -> str for eval_answers, built from the configuration."""
-    module = GUARDRAILS[config.guardrail] if config.guardrail else None
-
-    def answer(question, log):
-        if module is not None:
-            guard = ChatMistralAI(model=config.guard_model, temperature=0, max_tokens=300, callbacks=[TRACKER],
-                                  tags=["guardrail"])
-            result = module.check(guard, question)
-            if not result.allowed:
-                return module.REFUSALS[result.category]
-        direct = ChatMistralAI(model=config.direct, temperature=0, callbacks=[TRACKER], tags=["direct"])
-        if config.rag:
-            draft, verdict = rag_tool.answer_with_rag(direct, messages_for(question), log=log,
-                                                      verify_answer=config.verify)
-        else:
-            draft, verdict = direct.invoke(messages_for(question)).content, None
-        if config.review is None:
-            return draft
-        reviewer = ChatMistralAI(model=config.review, temperature=0, callbacks=[TRACKER], tags=["review"])
-        return review_answer(reviewer, intake_for(question), draft, memory=ShortTermMemory(), verdict=verdict,
-                             log=log)
-
-    return answer
+def changes(config: Config) -> list:
+    """The module attributes to replace for the time of the run (see ablations.patched)."""
+    tools = [t for t in rag_tool.TOOLS
+             if (config.rag or t is not rag_tool.search_law)
+             and (config.seniority or t.name != "calculate_seniority")]
+    result = [
+        (ablations, "GUARDRAIL", config.guardrail or GUARDRAIL), (ablations, "GUARDRAIL_MODEL", config.guard_model),
+        (ablations, "INTAKE_MODEL", config.intake or INTAKE_MODEL), (intake_module, "INTAKE_SHOTS", config.shots),
+        (routing, "DIRECT_MODEL", config.direct), (routing, "DEFENSE_MODEL", config.defense or DEFENSE_MODEL),
+        (routing, "OPPOSING_MODEL", config.opposing), (routing, "JUDGE_MODEL", config.judge),
+        (routing, "REVIEW_MODEL", config.review or REVIEW_MODEL),
+        (rag_tool, "TOOLS", tools),
+    ]
+    if not config.verify:
+        result.append((routing, "answer_with_rag", forcing(rag_tool.answer_with_rag, verify_answer=False)))
+    if config.review is None:
+        result.append((routing, "review_answer", lambda model, intake, draft, **kwargs: draft))
+    if not config.web:
+        result.append((adversarial, "invoke_with_rag", forcing(rag_tool.invoke_with_rag, allow_web=False)))
+    return result
 
 
 def overall(scores: dict, split: str) -> float:
@@ -149,14 +196,58 @@ def overall(scores: dict, split: str) -> float:
     return (scores["fact_in_answer"] * yes + scores.get("abstention", 0.0) * (len(items) - yes)) / len(items)
 
 
-def measure(config: Config, split: str) -> dict:
-    scores = run_part("answers", split, f"pareto {config.name}", answer=make_answer(config))
+def wait_on_rate_limit() -> None:
+    """Mistral answers 429 when the subscription allows fewer requests per second than the app sends;
+    langchain_mistralai does not retry those. Retry the same call after a pause: a refused call
+    produces no tokens, so the gCO2e count stays right."""
+    import time
+
+    from langchain_mistralai import chat_models
+
+    original = chat_models.ChatMistralAI.completion_with_retry
+    if getattr(original, "waits_on_rate_limit", False):
+        return
+
+    def completion(self, *args, **kwargs):
+        for attempt in range(8):
+            try:
+                return original(self, *args, **kwargs)
+            except chat_models.MistralAIRateLimitError:
+                if attempt == 7:
+                    raise
+                time.sleep(min(60, 2 * 2 ** attempt))
+
+    completion.waits_on_rate_limit = True
+    chat_models.ChatMistralAI.completion_with_retry = completion
+
+
+def measure(config: Config, split: str) -> dict | None:
+    """Scores of one configuration, or None if some calls failed (API error, budget...): a run with
+    failed calls would count them as wrong answers, so it is not kept and the configuration stays to do."""
+    run = app(guardrail=config.guardrail is not None, intake=config.intake is not None,
+              debate=config.defense is not None)
+    failures = []
+
+    def answer(question, log):
+        try:
+            return run(question, log)
+        except Exception as error:
+            failures.append(f"{type(error).__name__}: {str(error)[:120]}")
+            raise
+
+    builtins.input = lambda prompt="": ""  # a clarification question of the Intake gets no answer
+    wait_on_rate_limit()
+    with patched(changes(config)):
+        scores = run_part("answers", split, f"pareto {config.name}", answer=answer)
+    if failures:
+        print(f"NOT KEPT: {len(failures)} failed question(s) in '{config.name}', e.g. {failures[0]}")
+        return None
     return {**scores, "overall": overall(scores, split)}
 
 
 def reuse_ablations(cache: dict, split: str) -> None:
-    """Copies the last ablations.py runs of this split into the cache (only if the config is unchanged:
-    ablations.py uses config.py, like the ablation group here)."""
+    """Copies the last ablations.py runs of this split into the cache, if they were made on the same
+    questions (same number). ablations.py runs the same assistant with the same changes."""
     if not RESULTS.exists():
         return
     latest = {}
@@ -170,10 +261,10 @@ def reuse_ablations(cache: dict, split: str) -> None:
                 if run["timestamp"] == row["timestamp"]:
                     run[row["metric"]] = float(row["value"])
                     run["co2_g_per_item"], run["n"] = float(row["co2_g_per_item"]), int(row["n"])
-    for config in CONFIGS:
-        run = latest.get(ABLATION_LABELS.get(config.name))
-        # A run on an older version of the benchmark (another number of questions) is not reused.
-        if run and run["n"] == len(load("rag_qa.json", split)) and config.name not in cache.setdefault(split, {}):
+    questions = len(load("rag_qa.json", split))
+    for config, ablation_label in ABLATIONS:
+        run = latest.get(ablation_label)
+        if run and run["n"] == questions and config.name not in cache.setdefault(split, {}):
             scores = {key: value for key, value in run.items() if key != "timestamp"}
             cache[split][config.name] = {"signature": signature(config), "scores": {**scores,
                                          "overall": overall(scores, split)}, "source": f"ablations.py {run['timestamp']}"}
@@ -207,26 +298,108 @@ def write_outputs(points: list[dict], quality: str, title: str, columns: list[st
     return "\n".join(lines)
 
 
+def short_label(name: str) -> str:
+    """Short names for the figure: the table keeps the full ones."""
+    return "baseline" if name.startswith("baseline") else name.replace("- ", "− ", 1)
+
+
+def place_labels(figure, axis, points: list[dict], quality: str, bold: set[str],
+                 on_front: set[str]) -> None:
+    """Put each name next to its point, on the first side that overlaps nothing already drawn."""
+    renderer = figure.canvas.get_renderer()
+    taken = [axis.transData.transform((p["co2"], p[quality])) for p in points]
+    taken = [(x - 6, y - 6, x + 6, y + 6) for x, y in taken]
+    frame = axis.get_window_extent(renderer)
+    sides = [(7, 0, "left", "center"), (-7, 0, "right", "center"), (0, 9, "center", "bottom"),
+             (0, -9, "center", "top"), (7, 9, "left", "bottom"), (7, -9, "left", "top"),
+             (-7, 9, "right", "bottom"), (-7, -9, "right", "top"), (7, 20, "left", "bottom"),
+             (7, -20, "left", "top"), (-7, 20, "right", "bottom"), (-7, -20, "right", "top")]
+
+    def free(box) -> bool:
+        inside = box.x0 >= frame.x0 and box.x1 <= frame.x1 and box.y0 >= frame.y0 and box.y1 <= frame.y1
+        return inside and not any(box.x0 < b[2] and box.x1 > b[0] and box.y0 < b[3] and box.y1 > b[1]
+                                  for b in taken)
+
+    for p in sorted(points, key=lambda p: (p["name"] not in bold, -p[quality])):
+        above = [side for side in sides if side[1] > 0]  # the front line runs right of its points
+        for dx, dy, ha, va in (above if p["name"] in on_front else sides):
+            text = axis.annotate(short_label(p["name"]), (p["co2"], p[quality]), xytext=(dx, dy),
+                                 textcoords="offset points", ha=ha, va=va, fontsize=8.5, color="#191919",
+                                 fontweight="bold" if p["name"] in bold else "normal")
+            box = text.get_window_extent(renderer).expanded(1.04, 1.15)
+            if free(box):
+                break
+            text.remove()
+        else:  # no free side: keep the first one, with a thin leader line
+            text = axis.annotate(short_label(p["name"]), (p["co2"], p[quality]), xytext=(10, 22),
+                                 textcoords="offset points", fontsize=8.5, color="#191919",
+                                 arrowprops={"arrowstyle": "-", "color": "#9c9c9c", "lw": 0.8})
+            box = text.get_window_extent(renderer)
+        taken.append((box.x0, box.y0, box.x1, box.y1))
+
+
 def plot(points: list[dict], quality: str, path: Path, xlabel: str) -> None:
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
     except ModuleNotFoundError:
         print(f"matplotlib is not installed: no {path.name} (eval/pareto.csv can be plotted elsewhere)")
         return
-    front = sorted((p for p in points if p["name"] in pareto(points, quality)), key=lambda p: p["co2"])
-    figure, axis = plt.subplots(figsize=(9, 6))
-    axis.scatter([p["co2"] for p in points], [p[quality] for p in points], color="#9aa3ad")
-    axis.plot([p["co2"] for p in front], [p[quality] for p in front], "o-", color="#2f6fb3")
-    for p in points:
-        axis.annotate(p["name"], (p["co2"], p[quality]), fontsize=7, xytext=(4, 3), textcoords="offset points")
+    blue, grey, ink, muted = "#257de0", "#a3a9b0", "#191919", "#666666"
+    names = pareto(points, quality)
+    front = sorted((p for p in points if p["name"] in names), key=lambda p: p["co2"])
+    others = [p for p in points if p["name"] not in names]
+    baseline = [p for p in points if p["name"].startswith("baseline")]
+
+    figure, axis = plt.subplots(figsize=(10, 6.2))
+    xs = [p["co2"] for p in points]
+    ys = [p[quality] for p in points]
+    left, right = min(xs) / 1.25, max(xs) * 1.25
+    bottom, top = min(ys) - 0.05, min(1.0, max(ys) + 0.05)
+
+    # Front as a staircase: everything under and to the right of it is dominated.
+    step_x = [p["co2"] for p in front] + [right]
+    step_y = [p[quality] for p in front] + [front[-1][quality]]
+    axis.fill_between(step_x, step_y, bottom, step="post", color=blue, alpha=0.06, lw=0)
+    axis.step(step_x, step_y, where="post", color=blue, lw=2, zorder=2, label="Pareto front")
+
+    axis.scatter([p["co2"] for p in others], [p[quality] for p in others], s=46, color=grey,
+                 edgecolor="white", linewidth=1.5, zorder=3, label="dominated configuration")
+    axis.scatter([p["co2"] for p in front], [p[quality] for p in front], s=70, color=blue,
+                 edgecolor="white", linewidth=1.5, zorder=4, label="on the front (★)")
+    if baseline:
+        axis.scatter([p["co2"] for p in baseline], [p[quality] for p in baseline], s=150, facecolor="none",
+                     edgecolor=ink, linewidth=1.5, zorder=5, label="baseline (config.py)")
+
     axis.set_xscale("log")
-    axis.set_xlabel(xlabel)
-    axis.set_ylabel(quality)
-    axis.grid(alpha=0.3)
+    axis.set_xlim(left, right)
+    axis.set_ylim(bottom, top)
+    axis.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 3, 5)))
+    axis.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axis.xaxis.set_minor_formatter(NullFormatter())
+    axis.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+    axis.set_xlabel(xlabel, color=muted)
+    axis.set_ylabel(f"{quality} (higher is better)", color=muted)
+    axis.set_title(f"{quality} vs carbon impact: {len(points)} configurations", loc="left",
+                   fontsize=12, color=ink, pad=12)
+    axis.grid(axis="both", color="#e6e6e6", lw=0.8)
+    axis.set_axisbelow(True)
+    for side in ("top", "right"):
+        axis.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        axis.spines[side].set_color("#bfbfbf")
+    axis.tick_params(colors=muted, labelsize=9)
+    axis.legend(loc="lower left", frameon=False, fontsize=8.5)
+    axis.annotate("← less CO2, better ↑", xy=(0.99, 0.98), xycoords="axes fraction", ha="right", va="top",
+                  fontsize=8.5, color=muted)
+
     figure.tight_layout()
-    figure.savefig(path, dpi=150)
+    figure.canvas.draw()
+    place_labels(figure, axis, points, quality, {p["name"] for p in front + baseline}, names)
+    figure.savefig(path, dpi=160, facecolor="white")
+    plt.close(figure)
     print(f"Figure written to {path}")
 
 
@@ -260,7 +433,8 @@ def main() -> None:
     parser.add_argument("--reuse-ablations", action="store_true",
                         help="take the ablation group from the last ablations.py runs (no API call)")
     parser.add_argument("--guardrails", action="store_true", help="also the input guardrail front")
-    parser.add_argument("--quality", choices=["fact_in_answer", "overall"], default="fact_in_answer")
+    parser.add_argument("--quality", choices=["fact_in_answer", "overall"], default="overall",
+                        help="overall = facts found AND abstention when the corpus has no answer (default)")
     args = parser.parse_args()
 
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
@@ -276,19 +450,13 @@ def main() -> None:
         entry = done.get(config.name)
         return bool(entry) and entry["signature"] == signature(config) and not args.force
 
-    # Plan: what would run, and roughly what it would emit.
+    # Plan: what would run.
     questions = len(load("rag_qa.json", args.split))
     todo = [c for c in selected if not cached(c)]
-    print(f"\nSplit {args.split}: {questions} questions per configuration\n")
-    print(f"{'':3}{'configuration':44}{'direct':15}{'review':15}{'rag':5}{'verif':6}{'guard':31}{'≈gCO2e/q':>9}")
+    print(f"\nSplit {args.split}: {questions} questions per configuration (ok = already measured)\n")
     for c in selected:
-        state = "ok " if cached(c) else "-- "
-        guard = f"{c.guardrail}/{short(c.guard_model)}" if c.guardrail else "-"
-        print(f"{state}{c.name:44}{short(c.direct):15}{short(c.review):15}{'yes' if c.rag else 'no':5}"
-              f"{'yes' if c.rag and c.verify else 'no':6}{guard:31}{estimate(c):9.4f}")
-    total = sum(estimate(c) for c in todo) * questions
-    print(f"\n{len(todo)} configuration(s) to measure = {len(todo) * questions} assistant runs, "
-          f"≈ {total:.1f} gCO2e in total (rough estimate)")
+        print(f"{'ok ' if cached(c) else '-- '}{label(c):46} {describe(c)}")
+    print(f"\n{len(todo)} configuration(s) to measure = {len(todo) * questions} runs of the whole assistant")
     guard_todo = []
     if args.guardrails:
         guard_done = cache.setdefault(f"guardrail_{args.split}", {})
@@ -299,7 +467,10 @@ def main() -> None:
         from dotenv import load_dotenv
         load_dotenv()  # MISTRAL_API_KEY from .env
         for config in todo:
-            done[config.name] = {"signature": signature(config), "scores": measure(config, args.split),
+            scores = measure(config, args.split)
+            if scores is None:
+                continue  # failed calls: measured again at the next --run
+            done[config.name] = {"signature": signature(config), "scores": scores,
                                  "source": datetime.now().astimezone().isoformat(timespec="seconds")}
             CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")  # resumable
         for strategy, model in guard_todo:
@@ -313,18 +484,21 @@ def main() -> None:
 
     # Outputs, from every configuration measured on this split (whatever the filters).
     by_name = {c.name: c for c in CONFIGS}
-    points = [{"name": name, "group": by_name[name].group, "co2": entry["scores"]["co2_g_per_item"],
+    points = [{"name": label(by_name[name]), "group": by_name[name].group, "co2": entry["scores"]["co2_g_per_item"],
                **entry["scores"]}
               for name, entry in done.items() if name in by_name and entry["signature"] == signature(by_name[name])]
     if not points:
         print("Nothing measured yet on this split: no table written.")
         return
-    n_yes = sum(item["answerable"] for item in load("rag_qa.json", args.split))
+    items = load("rag_qa.json", args.split)
+    n_yes, n_all = sum(item["answerable"] for item in items), len(items)
     sections = [write_outputs(
         points, args.quality, f"Answers: {args.quality} vs gCO2e ({len(points)} configurations)",
         ["group", "fact_in_answer", "abstention", "overall", "search_law_called"],
-        f"{n_yes} answerable questions (one = {100 / n_yes:.1f} points): differences of 1-3 points are noise. "
-        "★ = on the Pareto front.")]
+        (f"overall: all {n_all} questions, one = {100 / n_all:.1f} points ({n_yes} answerable: facts found; "
+         f"{n_all - n_yes} without an answer in the corpus: abstention)" if args.quality == "overall" else
+         f"{n_yes} answerable questions, one = {100 / n_yes:.1f} points")
+        + ". Differences of a few points are noise (about ±6 between two runs). ★ = on the Pareto front.")]
     guard_points = [{"name": name, "co2": s["co2_g_per_item"], **s}
                     for name, s in cache.get(f"guardrail_{args.split}", {}).items()]
     if guard_points:

@@ -23,6 +23,7 @@ from ia.RAG.step3_indexing import BM25_indexing
 from ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
 from ia.RAG.step3_indexing.dense_indexing import build_index, load_index, retrieve
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
+from ia.step1_intake import intake as intake_module
 from ia.step1_intake.intake import GUARDRAILS, IntakeResult, collect_request
 from ia.step2_routing import routing
 from ia.step2_routing.routing import DIRECT_PROMPT
@@ -246,6 +247,22 @@ def memory_section() -> str | None:
     return "\n".join(lines)
 
 
+def intake_section(split: str) -> str:
+    """Classification of the Intake with all its examples (few-shot), one example, or none."""
+    shots = intake_module.INTAKE_SHOTS  # the setting of config.py: the baseline
+    configs = [(shots, f"full assistant ({shots}-shot)", "-"), (1, "one-shot", "examples 2 to 6"),
+               (0, "zero-shot", "every example")]
+    rows = []
+    for n_shots, name, removed in configs:
+        if name != configs[0][1] and n_shots == shots:
+            continue  # same as the baseline
+        with patched([(intake_module, "INTAKE_SHOTS", n_shots)]):
+            rows.append((name, removed, run_part("intake", split, f"ablation intake {n_shots}-shot")))
+    n = rows[0][2]["n"]
+    return markdown("Intake prompting", rows, ["accuracy", "macro_f1"], "accuracy",
+                    f"intake.json: {n} requests, one = {100 / n:.1f} points")
+
+
 def other_metrics(split: str) -> str:
     """Intake classification and RAG-verification judge, measured with evaluate.py's functions."""
     intake = run_part("intake", split, "ablation other intake")
@@ -312,7 +329,7 @@ def markdown(title: str, rows: list[tuple], metrics: list[str], main: str, count
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail", "memory", "other"])
+    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail", "intake", "memory", "other"])
     args = parser.parse_args()
     load_dotenv()  # MISTRAL_API_KEY from .env
     sections = []  # one Markdown table per part
@@ -358,6 +375,9 @@ def main() -> None:
             f"guardrail.json: {n} requests, one = {100 / n:.1f} points; "
             f"real_questions_refused: {real} answerable questions of rag_qa.json"))
 
+    if args.only in (None, "intake"):
+        sections.append(intake_section(args.split))
+
     if args.only in (None, "memory"):
         section = memory_section()  # no API call: read from eval/memory_eval/results.csv
         if section:
@@ -392,7 +412,8 @@ def replace_section(text: str, section: str) -> str:
     if start is not None:
         end = next((i for i in headings if i > start), len(lines))
     else:
-        ablations = ("### Retrieval", "### Answers", "### Input guardrail", "### Conversation memory")
+        ablations = ("### Retrieval", "### Answers", "### Input guardrail", "### Intake prompting",
+                     "### Conversation memory")
         start = end = next((i for i in headings if not lines[i].startswith(ablations)), len(lines))
     block = section.split("\n") + [""]
     return "\n".join(lines[:start] + block + lines[end:]).rstrip("\n") + "\n"
