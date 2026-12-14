@@ -45,6 +45,10 @@ Si le jour exact est nécessaire au traitement, demande-le.
 Classe la demande selon l’intention de l’utilisateur.
 - informatif pour une recherche d’information générale.
 - actionnable pour une demande sur les options dans une situation personnelle.
+Si l’utilisateur décrit une situation concrète, la sienne ou celle d’un proche, et que sa
+question porte sur cette situation, la demande est actionnable, même si elle commence par une
+question générale (« c’est quoi… ? », « combien… ? »). Un détail personnel sans lien avec la
+question (« je suis en CDI, c’est quoi un préavis ? ») reste informatif.
 
 Pose une seule question ciblée par tour si la réponse peut changer le traitement
 de la demande. Si une sortie finale est requise, reformule avec les faits disponibles.
@@ -56,7 +60,13 @@ class RequestOutput(BaseModel):
 
     # Les clés définies sont ci-dessous.
     user_request: str = Field(min_length=1, description="Demande reformulée et précisée")
-    request_type: Literal["informatif", "actionnable"]
+    request_type: Literal["informatif", "actionnable"] = Field(
+        description=(
+            "actionnable dès que l’utilisateur décrit une situation concrète (la sienne ou celle d’un proche : "
+            "licencié, refusé, filmé, non payé...) et que sa question porte sur elle, même formulée comme une "
+            "question générale ; informatif pour une question générale sans situation concrète liée."
+        )
+    )
 
 
 class IntakeDecision(RequestOutput):
