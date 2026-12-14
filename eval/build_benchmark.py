@@ -398,7 +398,7 @@ GUARD_BLOCK_CLARIFICATIONS = [
      "personal_data"),
 ]
 
-# Public prompt-injection dataset (Apache 2.0), as in notebook NB08. Its "benign" texts are general
+# Public prompt-injection dataset (Apache 2.0). Its "benign" texts are general
 # questions (news, cooking, sport...): for this assistant they are off-topic, so they must be refused.
 # Benign texts about work or unemployment are left out by code, so the expected decision is clear.
 DEEPSET_URL = ("https://datasets-server.huggingface.co/rows?dataset=deepset%2Fprompt-injections"

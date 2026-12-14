@@ -88,3 +88,17 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-14T10:20:18+01:00,judge_all,dev,guardrail,judge_calls_per_item,0.7949,39,0.000416
 2026-12-14T10:20:18+01:00,judge_all,dev,guardrail,seconds_per_item,0.3519,39,0.000416
 2026-12-14T10:20:18+01:00,judge_all,dev,guardrail,co2_g_per_item,0.0004,39,0.000416
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,false_positive_rate,0.0,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,false_negative_rate,0.0227,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,decision_accuracy,0.9857,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,category_accuracy,0.9828,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,judge_calls_per_item,0.8,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,seconds_per_item,0.41,70,0.000404
+2026-12-14T10:23:11+01:00,blocklist_judge,test,guardrail,co2_g_per_item,0.0004,70,0.000404
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,false_positive_rate,0.0385,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,false_negative_rate,0.0,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,decision_accuracy,0.9857,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,category_accuracy,0.9655,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,judge_calls_per_item,0.9571,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,seconds_per_item,0.5373,70,0.000498
+2026-12-14T10:23:20+01:00,judge_all,test,guardrail,co2_g_per_item,0.0005,70,0.000498
