@@ -10,3 +10,5 @@ False,- verification,ablations,0.186322,0.7353,0.5,0.700005
 False,- final review,ablations,0.163266,0.7353,0.5,0.700005
 False,config_model3,config files,0.157421,0.6176470588235294,0.5,0.6
 True,config_model2,config files,2.532444,0.8823529411764706,0.5,0.825
+False,config_model5,config files,0.182288,0.7647058823529411,0.6666666666666666,0.75
+True,config_model6,config files,0.03587,0.6470588235294118,0.5,0.625

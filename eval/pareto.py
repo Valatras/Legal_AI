@@ -322,7 +322,8 @@ def place_labels(figure, axis, points: list[dict], quality: str, bold: set[str],
 
     for p in sorted(points, key=lambda p: (p["name"] not in bold, -p[quality])):
         above = [side for side in sides if side[1] > 0]  # the front line runs right of its points
-        for dx, dy, ha, va in (above if p["name"] in on_front else sides):
+        below = [side for side in sides if side[1] < 0 or side[0] < 0]  # never on the line, right
+        for dx, dy, ha, va in (above + below if p["name"] in on_front else sides):
             text = axis.annotate(short_label(p["name"]), (p["co2"], p[quality]), xytext=(dx, dy),
                                  textcoords="offset points", ha=ha, va=va, fontsize=8.5, color="#191919",
                                  fontweight="bold" if p["name"] in bold else "normal")

@@ -953,3 +953,15 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,seniority_called,0.0,40,0.0
 2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,web_used,0.0,40,0.0
 2026-12-14T19:31:49+01:00,pareto direct ministral-8b,test,answers,abstention,0.0,40,0.0
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,fact_in_answer,0.7647,40,0.182288
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,search_law_called,1.0,40,0.182288
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,debate_route,0.2059,40,0.182288
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,seniority_called,0.1176,40,0.182288
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,web_used,0.0,40,0.182288
+2026-12-14T20:01:07+01:00,pareto config_model5,test,answers,abstention,0.6667,40,0.182288
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,fact_in_answer,0.6471,40,0.03587
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,search_law_called,1.0,40,0.03587
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,debate_route,0.2059,40,0.03587
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,seniority_called,0.2353,40,0.03587
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,web_used,0.0,40,0.03587
+2026-12-14T20:04:50+01:00,pareto config_model6,test,answers,abstention,0.5,40,0.03587

@@ -307,6 +307,62 @@
         "overall": 0.825
       },
       "source": "2026-12-14T18:25:46+01:00"
+    },
+    "config_model5": {
+      "signature": {
+        "guardrail": "blocklist_judge",
+        "guard_model": "ministral-3b-latest",
+        "intake": "ministral-3b-latest",
+        "direct": "ministral-3b-latest",
+        "defense": "mistral-small-latest",
+        "opposing": "mistral-small-latest",
+        "judge": "mistral-small-latest",
+        "review": "mistral-small-latest",
+        "rag": true,
+        "verify": true,
+        "seniority": true,
+        "web": true
+      },
+      "scores": {
+        "fact_in_answer": 0.7647058823529411,
+        "search_law_called": 1.0,
+        "debate_route": 0.20588235294117646,
+        "seniority_called": 0.11764705882352941,
+        "web_used": 0.0,
+        "abstention": 0.6666666666666666,
+        "co2_g_per_item": 0.182288,
+        "n": 40,
+        "overall": 0.75
+      },
+      "source": "2026-12-14T20:01:07+01:00"
+    },
+    "config_model6": {
+      "signature": {
+        "guardrail": "blocklist_judge",
+        "guard_model": "ministral-3b-latest",
+        "intake": "ministral-3b-latest",
+        "direct": "ministral-3b-latest",
+        "defense": "ministral-3b-latest",
+        "opposing": "ministral-3b-latest",
+        "judge": "ministral-3b-latest",
+        "review": "ministral-3b-latest",
+        "rag": true,
+        "verify": true,
+        "seniority": true,
+        "web": true
+      },
+      "scores": {
+        "fact_in_answer": 0.6470588235294118,
+        "search_law_called": 1.0,
+        "debate_route": 0.20588235294117646,
+        "seniority_called": 0.23529411764705882,
+        "web_used": 0.0,
+        "abstention": 0.5,
+        "co2_g_per_item": 0.03587,
+        "n": 40,
+        "overall": 0.625
+      },
+      "source": "2026-12-14T20:04:50+01:00"
     }
   }
 }
