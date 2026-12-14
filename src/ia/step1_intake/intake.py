@@ -10,11 +10,13 @@ from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 if __package__:
+    from ..config import INTAKE_SHOTS
     from ..step0_input_guardrails.input_guardrails import local_problem, valid_username
     from ..Memory_and_context.short_term import ShortTermMemory
     from ..session_log import invoke_logged, record
     from .guardrails import blocklist_judge, judge_all
 else:
+    from config import INTAKE_SHOTS
     from step0_input_guardrails.input_guardrails import local_problem, valid_username
     from Memory_and_context.short_term import ShortTermMemory
     from session_log import invoke_logged, record
@@ -56,12 +58,39 @@ Pose une seule question ciblée par tour si la réponse peut changer le traiteme
 de la demande. Si une sortie finale est requise, reformule avec les faits disponibles.
 """
 
+# Exemples de classement (few-shot), écrits à la main par paires contrastées : une même question
+# devient actionnable quand elle porte sur une situation concrète. Aucun ne vient du benchmark
+# (eval/data), sinon le score serait faussé. Le premier sert seul en one-shot : c'est le cas le plus
+# difficile (question générale, puis la situation de l'utilisateur).
+EXAMPLES = [
+    ("C'est quoi un congé pour raisons impérieuses ? Mon fils est hospitalisé demain et mon chef refuse "
+     "que je m'absente.", "actionnable", "la question porte sur sa situation, même si elle commence de façon générale"),
+    ("Je suis en CDI depuis trois ans. C'est quoi exactement une clause de non-concurrence ?", "informatif",
+     "le CDI est un détail sans lien avec la question, qui reste générale"),
+    ("Mon employeur veut ajouter une clause de non-concurrence à mon contrat par avenant, dois-je signer ?",
+     "actionnable", "options dans sa propre situation"),
+    ("Ma sœur s'est vu refuser son congé parental par son patron, que peut-elle faire ?", "actionnable",
+     "situation concrète d'un proche"),
+    ("Combien de jours de petit chômage accorde-t-on pour le mariage d'un enfant ?", "informatif",
+     "information générale"),
+    ("J'ai 30 ans et je travaille à Namur : comment fonctionne le crédit-temps en général ?", "informatif",
+     "détails personnels, mais la question demande une explication générale"),
+]
+
+
+def examples_text(shots: int) -> str:
+    """Les `shots` premiers exemples, à ajouter au prompt système (vide en zero-shot)."""
+    if shots <= 0:
+        return ""
+    lines = [f"- « {request} » → {label} ({reason})" for request, label, reason in EXAMPLES[:shots]]
+    return "\nExemples de classement (la reformulation n'est pas montrée) :\n" + "\n".join(lines) + "\n"
+
+
 class RequestOutput(BaseModel):
     # Le schéma pydantic de sortie est strict : seules les clés définies sont autorisées. C'est configdict qui permet de définir ce comportement.
     model_config = ConfigDict(extra="forbid")
 
     # Les clés définies sont ci-dessous.
-    user_request: str = Field(min_length=1, description="Demande reformulée et précisée")
     request_type: Literal["informatif", "actionnable"] = Field(
         description=(
             "actionnable dès que l’utilisateur décrit une situation concrète (la sienne ou celle d’un proche : "
@@ -69,6 +98,9 @@ class RequestOutput(BaseModel):
             "question générale ; informatif pour une question générale sans situation concrète liée."
         )
     )
+    # Après le type : le modèle classe la demande telle que l'utilisateur l'a écrite. Avant, il classait
+    # sa propre reformulation, souvent plus générale (« ma sœur a raté... » → « comment justifier... »).
+    user_request: str = Field(min_length=1, description="Demande reformulée et précisée")
 
 
 class IntakeDecision(RequestOutput):
@@ -125,7 +157,7 @@ def collect_request(
     today = datetime.now(ZoneInfo("Europe/Brussels")).date()
     system_prompt = SYSTEM_PROMPT.format(
         today=today.isoformat(), username=json.dumps(username, ensure_ascii=False)
-    )
+    ) + examples_text(INTAKE_SHOTS)
     if memory is None:
         memory = ShortTermMemory()
     memory.start_request(request)
