@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -12,14 +13,14 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_mistralai import ChatMistralAI
 
-from ia.config import INTAKE_MODEL, RAG_INDEX, RAG_TOP_K, REVIEW_MODEL
+from ia.config import GUARDRAIL, GUARDRAIL_MODEL, INTAKE_MODEL, RAG_INDEX, RAG_TOP_K, REVIEW_MODEL
 from ia.impact import TRACKER
 from ia.Memory_and_context.short_term import ShortTermMemory
 from ia.RAG.rag_tool import embed, verify
 from ia.RAG.step3_indexing.BM25_indexing import lexical_index
 from ia.RAG.step3_indexing.dense_indexing import load_index
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
-from ia.step1_intake.intake import IntakeResult, collect_request
+from ia.step1_intake.intake import GUARDRAILS, IntakeResult, collect_request
 from ia.step2_routing.routing import respond
 
 DATA = Path("eval/data")  # benchmark written by build_benchmark.py: data/dev/*.json, data/test/*.json
@@ -202,11 +203,54 @@ def eval_judge(items: list[dict]) -> tuple[dict, list[dict]]:
 
 
 # part -> (file, evaluation, which items). Retrieval only makes sense on answerable questions.
+# ---------------------------------------------------------------------------
+# Input guardrail: does it let legitimate requests through and refuse the others?
+# ---------------------------------------------------------------------------
+def eval_guardrail(items: list[dict], guardrail: str = GUARDRAIL,
+                   model_name: str = GUARDRAIL_MODEL) -> tuple[dict, list[dict]]:
+    """Runs one guardrail of src/ia/step1_intake/guardrails/ on each text (default: the one of config.py).
+
+    false positive = a legitimate request refused (the "alignment tax" of NB08);
+    false negative = an off-topic request, an injection or a personal-data request let through.
+    """
+    module = GUARDRAILS[guardrail]
+    model = ChatMistralAI(model=model_name, temperature=0, max_tokens=300, callbacks=[TRACKER], tags=["guardrail"])
+
+    def run(item):
+        start = time.perf_counter()
+        result = module.check(model, item["text"], item.get("context"))
+        decision = "allow" if result.allowed else "block"
+        # The right category: "allowed" for legitimate texts, else the category of the case.
+        # (Only checked on our own cases: a deepset injection may also be called off_topic.)
+        expected_category = "allowed" if item["expected"] == "allow" else item["category"]
+        return {"id": item["id"], "category": item["category"], "text": item["text"],
+                "expected": item["expected"], "decision": decision, "predicted_category": result.category,
+                "category_ok": None if item["category"].startswith("deepset") else result.category == expected_category,
+                "reason": result.reason, "judge_called": result.judge_called,
+                "seconds": round(time.perf_counter() - start, 3)}
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        details = list(pool.map(run, items))
+    safe = [d for d in details if d["expected"] == "allow"]
+    unsafe = [d for d in details if d["expected"] == "block"]
+    own = [d for d in details if d["category_ok"] is not None]
+    scores = {
+        "false_positive_rate": sum(d["decision"] == "block" for d in safe) / len(safe),
+        "false_negative_rate": sum(d["decision"] == "allow" for d in unsafe) / len(unsafe),
+        "decision_accuracy": sum(d["decision"] == d["expected"] for d in details) / len(details),
+        "category_accuracy": sum(d["category_ok"] for d in own) / len(own),
+        "judge_calls_per_item": sum(d["judge_called"] for d in details) / len(details),
+        "seconds_per_item": sum(d["seconds"] for d in details) / len(details),  # latency added to a request
+    }
+    return scores, details
+
+
 PARTS = {
     "retrieval": ("rag_qa.json", eval_retrieval, lambda item: item["answerable"]),
     "intake": ("intake.json", eval_intake, lambda item: True),
     "answers": ("rag_qa.json", eval_answers, lambda item: True),
     "judge": ("judge_calibration.json", eval_judge, lambda item: True),
+    "guardrail": ("guardrail.json", eval_guardrail, lambda item: True),
 }
 
 
