@@ -11,7 +11,7 @@
     "id": "rag-01-offtopic",
     "question": "Combien de temps l'employeur a-t-il pour communiquer les motifs du licenciement après la demande ?",
     "passage": "Article 5 L'employeur qui reçoit une demande conformément à l'article 4 communique à ce travailleur les motifs concrets qui ont conduit à son licenciement par lettre recommandée dans les deux mois à dater de la réception de la lettre recommandée conte- nant la demande du travailleur.",
-    "answer": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
+    "answer": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
     "label": 0,
     "kind": "offtopic"
   },
@@ -41,46 +41,6 @@
   },
   {
     "id": "rag-02-faithful",
-    "question": "Quelle amende risque l'employeur qui ne communique pas les motifs du licenciement ?",
-    "passage": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "answer": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-02-offtopic",
-    "question": "Quelle amende risque l'employeur qui ne communique pas les motifs du licenciement ?",
-    "passage": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "answer": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-02-paraphrased",
-    "question": "Quelle amende risque l'employeur qui ne communique pas les motifs du licenciement ?",
-    "passage": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "answer": "S'il se tait ou répond hors des règles, il doit verser à l'intéressé une somme forfaitaire égale à deux semaines de salaire.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-02-altered",
-    "question": "Quelle amende risque l'employeur qui ne communique pas les motifs du licenciement ?",
-    "passage": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "answer": "S'il se tait ou répond hors des règles, il doit verser à l'intéressé une somme forfaitaire égale à quatre semaines de salaire.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-02-extrapolation",
-    "question": "Quelle amende risque l'employeur qui ne communique pas les motifs du licenciement ?",
-    "passage": "Article 7 § 1er• Si l'employeur ne communique pas les motifs concrets qui ont conduit au licencie- ment au travailleur qui a introduit une demande à cet effet dans le respect de l'article 4 ou s'il les communique sans respecter l'article 5, il est redevable à ce travailleur d'une amende civile forfaitaire correspondant à deux semaines de rémunération.",
-    "answer": "S'il se tait ou répond hors des règles, il doit verser à l'intéressé une somme forfaitaire égale à deux semaines de salaire. Cette amende est doublée dans les entreprises de plus de cinquante travailleurs.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-04-faithful",
     "question": "Quel est le délai de préavis donné par l'employeur à un travailleur qui a moins de six mois d'ancienneté ?",
     "passage": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
     "answer": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
@@ -88,15 +48,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-04-offtopic",
+    "id": "rag-02-offtopic",
     "question": "Quel est le délai de préavis donné par l'employeur à un travailleur qui a moins de six mois d'ancienneté ?",
     "passage": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
-    "answer": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
+    "answer": "Les trois premiers jours de travail sont considérés comme période d'essai.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-04-paraphrased",
+    "id": "rag-02-paraphrased",
     "question": "Quel est le délai de préavis donné par l'employeur à un travailleur qui a moins de six mois d'ancienneté ?",
     "passage": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
     "answer": "Si l'employeur met fin au contrat d'une personne engagée depuis moins de six mois, il doit respecter un préavis fixé à une semaine.",
@@ -104,7 +64,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-04-altered",
+    "id": "rag-02-altered",
     "question": "Quel est le délai de préavis donné par l'employeur à un travailleur qui a moins de six mois d'ancienneté ?",
     "passage": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
     "answer": "Si l'employeur met fin au contrat d'une personne engagée depuis moins de six mois, il doit respecter un préavis fixé à trois semaines.",
@@ -112,7 +72,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-04-extrapolation",
+    "id": "rag-02-extrapolation",
     "question": "Quel est le délai de préavis donné par l'employeur à un travailleur qui a moins de six mois d'ancienneté ?",
     "passage": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
     "answer": "Si l'employeur met fin au contrat d'une personne engagée depuis moins de six mois, il doit respecter un préavis fixé à une semaine. Ce préavis peut être remplacé par une indemnité égale à deux semaines de salaire.",
@@ -120,127 +80,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-05-faithful",
-    "question": "Quel préavis l'employeur doit-il respecter pour un travailleur qui a entre six et neuf mois d'ancienneté ?",
-    "passage": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "answer": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-05-offtopic",
-    "question": "Quel préavis l'employeur doit-il respecter pour un travailleur qui a entre six et neuf mois d'ancienneté ?",
-    "passage": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "answer": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-05-paraphrased",
-    "question": "Quel préavis l'employeur doit-il respecter pour un travailleur qui a entre six et neuf mois d'ancienneté ?",
-    "passage": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "answer": "Entre six et neuf mois d'ancienneté, la personne licenciée par son employeur a droit à six semaines de préavis.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-05-altered",
-    "question": "Quel préavis l'employeur doit-il respecter pour un travailleur qui a entre six et neuf mois d'ancienneté ?",
-    "passage": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "answer": "Entre six et neuf mois d'ancienneté, la personne licenciée par son employeur a droit à quatre semaines de préavis.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-05-extrapolation",
-    "question": "Quel préavis l'employeur doit-il respecter pour un travailleur qui a entre six et neuf mois d'ancienneté ?",
-    "passage": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
-    "answer": "Entre six et neuf mois d'ancienneté, la personne licenciée par son employeur a droit à six semaines de préavis. Ce délai commence à courir le lendemain de l'envoi de la lettre de licenciement.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-07-faithful",
-    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
-    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "answer": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-07-offtopic",
-    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
-    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "answer": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-07-paraphrased",
-    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
-    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "answer": "Pour un job étudiant, l'essai se limite aux trois premiers jours.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-07-altered",
-    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
-    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "answer": "Pour un job étudiant, l'essai se limite aux sept premiers jours.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-07-extrapolation",
-    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
-    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "answer": "Pour un job étudiant, l'essai se limite aux trois premiers jours. Pendant cette période, chaque partie peut rompre le contrat sans préavis ni indemnité.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-08-faithful",
-    "question": "Combien de contrats à durée déterminée successifs peut-on conclure au maximum sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-08-offtopic",
-    "question": "Combien de contrats à durée déterminée successifs peut-on conclure au maximum sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-08-paraphrased",
-    "question": "Combien de contrats à durée déterminée successifs peut-on conclure au maximum sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Sans feu vert, on plafonne à quatre contrats temporaires d'affilée, d'au moins trois mois chacun.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-08-altered",
-    "question": "Combien de contrats à durée déterminée successifs peut-on conclure au maximum sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Sans feu vert, on plafonne à six contrats temporaires d'affilée, d'au moins trois mois chacun.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-08-extrapolation",
-    "question": "Combien de contrats à durée déterminée successifs peut-on conclure au maximum sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Sans feu vert, on plafonne à quatre contrats temporaires d'affilée, d'au moins trois mois chacun. Au-delà, le travailleur reçoit automatiquement une prime de stabilité.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-10-faithful",
+    "id": "rag-04-faithful",
     "question": "Qui paie les frais des épreuves organisées pendant une procédure de sélection ?",
     "passage": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
     "answer": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
@@ -248,15 +88,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-10-offtopic",
+    "id": "rag-04-offtopic",
     "question": "Qui paie les frais des épreuves organisées pendant une procédure de sélection ?",
     "passage": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
-    "answer": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
+    "answer": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-10-paraphrased",
+    "id": "rag-04-paraphrased",
     "question": "Qui paie les frais des épreuves organisées pendant une procédure de sélection ?",
     "passage": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
     "answer": "Quand l'employeur a lui-même ordonné les épreuves de sélection, leur coût est à charge de l'employeur.",
@@ -264,7 +104,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-10-altered",
+    "id": "rag-04-altered",
     "question": "Qui paie les frais des épreuves organisées pendant une procédure de sélection ?",
     "passage": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
     "answer": "Quand l'employeur a lui-même ordonné les épreuves de sélection, leur coût est à charge du candidat.",
@@ -272,7 +112,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-10-extrapolation",
+    "id": "rag-04-extrapolation",
     "question": "Qui paie les frais des épreuves organisées pendant une procédure de sélection ?",
     "passage": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
     "answer": "Quand l'employeur a lui-même ordonné les épreuves de sélection, leur coût est à charge de l'employeur. Les frais de déplacement du candidat doivent aussi lui être remboursés.",
@@ -280,87 +120,23 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-11-faithful",
-    "question": "Que doit faire l'employeur des documents d'un candidat qui n'est pas retenu ?",
-    "passage": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
-    "answer": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-11-offtopic",
-    "question": "Que doit faire l'employeur des documents d'un candidat qui n'est pas retenu ?",
-    "passage": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
+    "id": "rag-05-faithful",
+    "question": "Quand un recruteur peut-il poser des questions sur la vie privée d'un candidat ?",
+    "passage": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
     "answer": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-11-paraphrased",
-    "question": "Que doit faire l'employeur des documents d'un candidat qui n'est pas retenu ?",
-    "passage": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
-    "answer": "L'employeur doit tenir à la disposition du candidat écarté, pendant un délai raisonnable, les pièces qu'il a jointes à son dossier.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-11-altered",
-    "question": "Que doit faire l'employeur des documents d'un candidat qui n'est pas retenu ?",
-    "passage": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
-    "answer": "L'employeur doit renvoyer au candidat écarté, dans les huit jours, les pièces qu'il a jointes à son dossier.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-11-extrapolation",
-    "question": "Que doit faire l'employeur des documents d'un candidat qui n'est pas retenu ?",
-    "passage": "Article 5 Lorsqu'un candidat n'est pas retenu, l'employeur met à la disposition de celui-ci, pendant un délai raisonnable, les documents joints à sa candidature.",
-    "answer": "L'employeur doit tenir à la disposition du candidat écarté, pendant un délai raisonnable, les pièces qu'il a jointes à son dossier. Passé ce délai, il doit détruire ces pièces et en informer le candidat par écrit.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-13-faithful",
-    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
-    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
-    "answer": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-13-offtopic",
-    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
-    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
-    "answer": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
+    "id": "rag-05-offtopic",
+    "question": "Quand un recruteur peut-il poser des questions sur la vie privée d'un candidat ?",
+    "passage": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
+    "answer": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-13-paraphrased",
-    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
-    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
-    "answer": "L'examen génétique prévisionnel est interdit, tout comme le test de dépistage du VIH.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-13-altered",
-    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
-    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
-    "answer": "L'examen génétique prévisionnel est autorisé, tout comme le test de dépistage du VIH.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-13-extrapolation",
-    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
-    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
-    "answer": "L'examen génétique prévisionnel est interdit, tout comme le test de dépistage du VIH. L'employeur qui l'impose s'expose à une amende de 1 000 euros par candidat.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-14-faithful",
+    "id": "rag-07-faithful",
     "question": "Quelle indemnité forfaitaire reçoit un travailleur victime de discrimination au travail ?",
     "passage": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
     "answer": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
@@ -368,7 +144,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-14-offtopic",
+    "id": "rag-07-offtopic",
     "question": "Quelle indemnité forfaitaire reçoit un travailleur victime de discrimination au travail ?",
     "passage": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
     "answer": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
@@ -376,7 +152,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-14-paraphrased",
+    "id": "rag-07-paraphrased",
     "question": "Quelle indemnité forfaitaire reçoit un travailleur victime de discrimination au travail ?",
     "passage": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
     "answer": "La victime peut obtenir une indemnité forfaitaire de six mois de rémunération brute, sauf si l'employeur prouve qu'il aurait agi pareil sans discrimination.",
@@ -384,7 +160,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-14-altered",
+    "id": "rag-07-altered",
     "question": "Quelle indemnité forfaitaire reçoit un travailleur victime de discrimination au travail ?",
     "passage": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
     "answer": "La victime peut obtenir une indemnité forfaitaire de trois mois de rémunération brute, sauf si l'employeur prouve qu'il aurait agi pareil sans discrimination.",
@@ -392,7 +168,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-14-extrapolation",
+    "id": "rag-07-extrapolation",
     "question": "Quelle indemnité forfaitaire reçoit un travailleur victime de discrimination au travail ?",
     "passage": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
     "answer": "La victime peut obtenir une indemnité forfaitaire de six mois de rémunération brute, sauf si l'employeur prouve qu'il aurait agi pareil sans discrimination. Cette indemnité est exonérée d'impôt.",
@@ -400,47 +176,47 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-16-faithful",
-    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
-    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
-    "answer": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "id": "rag-08-faithful",
+    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
+    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "answer": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-16-offtopic",
-    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
-    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
-    "answer": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
+    "id": "rag-08-offtopic",
+    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
+    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "answer": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-16-paraphrased",
-    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
-    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
-    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à deux ans après l'affichage des résultats.",
+    "id": "rag-08-paraphrased",
+    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
+    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "answer": "Oui : être enceinte est couvert, la grossesse figurant dans la liste des motifs que cette loi de 2007 protège.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-16-altered",
-    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
-    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
-    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à quatre ans après l'affichage des résultats.",
+    "id": "rag-08-altered",
+    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
+    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "answer": "Non, la loi genre de 2007 ne protège que le sexe et l'identité de genre : la grossesse n'en fait pas partie.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-16-extrapolation",
-    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
-    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
-    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à deux ans après l'affichage des résultats. Cette protection ne vaut que dans les entreprises de plus de cent travailleurs.",
+    "id": "rag-08-extrapolation",
+    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
+    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "answer": "Oui : être enceinte est couvert, la grossesse figurant dans la liste des motifs que cette loi de 2007 protège. La protection vaut aussi pendant les douze mois qui suivent l'accouchement.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-17-faithful",
+    "id": "rag-10-faithful",
     "question": "Dans quel délai faut-il notifier une violation de données personnelles à l'autorité de contrôle ?",
     "passage": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
     "answer": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
@@ -448,15 +224,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-17-offtopic",
+    "id": "rag-10-offtopic",
     "question": "Dans quel délai faut-il notifier une violation de données personnelles à l'autorité de contrôle ?",
     "passage": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
-    "answer": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
+    "answer": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-17-paraphrased",
+    "id": "rag-10-paraphrased",
     "question": "Dans quel délai faut-il notifier une violation de données personnelles à l'autorité de contrôle ?",
     "passage": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
     "answer": "Le responsable doit avertir l'autorité au plus vite, idéalement en 72 heures maximum après l'avoir apprise.",
@@ -464,7 +240,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-17-altered",
+    "id": "rag-10-altered",
     "question": "Dans quel délai faut-il notifier une violation de données personnelles à l'autorité de contrôle ?",
     "passage": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
     "answer": "Le responsable doit avertir l'autorité au plus vite, idéalement en 30 jours maximum après l'avoir apprise.",
@@ -472,7 +248,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-17-extrapolation",
+    "id": "rag-10-extrapolation",
     "question": "Dans quel délai faut-il notifier une violation de données personnelles à l'autorité de contrôle ?",
     "passage": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
     "answer": "Le responsable doit avertir l'autorité au plus vite, idéalement en 72 heures maximum après l'avoir apprise. Il doit aussi prévenir chaque personne concernée dans le même délai.",
@@ -480,7 +256,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-19-faithful",
+    "id": "rag-11-faithful",
     "question": "Combien de temps dure la période de base des allocations de chômage demandées après le 28 février 2026 ?",
     "passage": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "answer": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
@@ -488,7 +264,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-19-offtopic",
+    "id": "rag-11-offtopic",
     "question": "Combien de temps dure la période de base des allocations de chômage demandées après le 28 février 2026 ?",
     "passage": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "answer": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
@@ -496,7 +272,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-19-paraphrased",
+    "id": "rag-11-paraphrased",
     "question": "Combien de temps dure la période de base des allocations de chômage demandées après le 28 février 2026 ?",
     "passage": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "answer": "Après le 28 février 2026, la première période d'indemnisation dure 12 mois, puis elle peut être prolongée selon le passé professionnel.",
@@ -504,7 +280,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-19-altered",
+    "id": "rag-11-altered",
     "question": "Combien de temps dure la période de base des allocations de chômage demandées après le 28 février 2026 ?",
     "passage": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "answer": "Après le 28 février 2026, la première période d'indemnisation dure 24 mois, puis elle peut être prolongée selon le passé professionnel.",
@@ -512,7 +288,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-19-extrapolation",
+    "id": "rag-11-extrapolation",
     "question": "Combien de temps dure la période de base des allocations de chômage demandées après le 28 février 2026 ?",
     "passage": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
     "answer": "Après le 28 février 2026, la première période d'indemnisation dure 12 mois, puis elle peut être prolongée selon le passé professionnel. Cette période est réduite de moitié pour les moins de 21 ans.",
@@ -520,47 +296,47 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-20-faithful",
-    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
-    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
-    "answer": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "id": "rag-13-faithful",
+    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
+    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "answer": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-20-offtopic",
-    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
-    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
-    "answer": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "id": "rag-13-offtopic",
+    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
+    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "answer": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-20-paraphrased",
-    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
-    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
-    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 25 ans.",
+    "id": "rag-13-paraphrased",
+    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
+    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "answer": "Les trois premiers mois, le chômeur touche 65 % de son dernier salaire, dans la limite du plafond le plus haut.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-20-altered",
-    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
-    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
-    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 30 ans.",
+    "id": "rag-13-altered",
+    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
+    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "answer": "Les trois premiers mois, le chômeur touche 80 % de son dernier salaire, dans la limite du plafond le plus haut.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-20-extrapolation",
-    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
-    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
-    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 25 ans. Cette limite est portée à 27 ans pour les doctorants.",
+    "id": "rag-13-extrapolation",
+    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
+    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
+    "answer": "Les trois premiers mois, le chômeur touche 65 % de son dernier salaire, dans la limite du plafond le plus haut. Ce pourcentage est majoré pour les chômeurs avec enfants à charge.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-22-faithful",
+    "id": "rag-14-faithful",
     "question": "À partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel selon la CCT 82 ?",
     "passage": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "answer": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
@@ -568,7 +344,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-22-offtopic",
+    "id": "rag-14-offtopic",
     "question": "À partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel selon la CCT 82 ?",
     "passage": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "answer": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
@@ -576,7 +352,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-22-paraphrased",
+    "id": "rag-14-paraphrased",
     "question": "À partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel selon la CCT 82 ?",
     "passage": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "answer": "La CCT 82 réserve le reclassement professionnel aux personnes licenciées âgées de 45 ans ou plus.",
@@ -584,7 +360,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-22-altered",
+    "id": "rag-14-altered",
     "question": "À partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel selon la CCT 82 ?",
     "passage": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "answer": "La CCT 82 réserve le reclassement professionnel aux personnes licenciées âgées de 50 ans ou plus.",
@@ -592,7 +368,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-22-extrapolation",
+    "id": "rag-14-extrapolation",
     "question": "À partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel selon la CCT 82 ?",
     "passage": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
     "answer": "La CCT 82 réserve le reclassement professionnel aux personnes licenciées âgées de 45 ans ou plus. Elles doivent aussi avoir au moins cinq ans d'ancienneté dans l'entreprise.",
@@ -600,167 +376,47 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-23-faithful",
-    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
-    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
-    "answer": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-23-offtopic",
-    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
-    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "id": "rag-16-faithful",
+    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
+    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
     "answer": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-23-paraphrased",
-    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
-    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
-    "answer": "Wie door een beschermd kenmerk slechter of minder gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-23-altered",
-    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
-    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
-    "answer": "Wie door een beschermd kenmerk slechter of even gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-23-extrapolation",
-    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
-    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
-    "answer": "Wie door een beschermd kenmerk slechter of minder gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging. Het slachtoffer kan dan een forfaitaire schadevergoeding van zes maanden loon eisen.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-25-faithful",
-    "question": "Pendant combien de temps l'archivage électronique des documents sociaux doit-il être garanti ?",
-    "passage": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "answer": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-25-offtopic",
-    "question": "Pendant combien de temps l'archivage électronique des documents sociaux doit-il être garanti ?",
-    "passage": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "answer": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-25-paraphrased",
-    "question": "Pendant combien de temps l'archivage électronique des documents sociaux doit-il être garanti ?",
-    "passage": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "answer": "La conservation numérique, sans frais pour l'employé, est assurée au minimum cinq ans après la rupture.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-25-altered",
-    "question": "Pendant combien de temps l'archivage électronique des documents sociaux doit-il être garanti ?",
-    "passage": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "answer": "La conservation numérique, sans frais pour l'employé, est assurée au minimum dix ans après la rupture.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-25-extrapolation",
-    "question": "Pendant combien de temps l'archivage électronique des documents sociaux doit-il être garanti ?",
-    "passage": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "answer": "La conservation numérique, sans frais pour l'employé, est assurée au minimum cinq ans après la rupture. Le travailleur peut demander une copie papier à tout moment pendant cette période.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-26-faithful",
-    "question": "Dans quel délai les actions naissant d'un contrat de travail sont-elles prescrites ?",
-    "passage": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "answer": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-26-offtopic",
-    "question": "Dans quel délai les actions naissant d'un contrat de travail sont-elles prescrites ?",
-    "passage": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "answer": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-26-paraphrased",
-    "question": "Dans quel délai les actions naissant d'un contrat de travail sont-elles prescrites ?",
-    "passage": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "answer": "Une action liée au contrat de travail se prescrit un an après la fin du contrat, ou cinq ans après les faits, dans la limite d'une année après la fin du contrat.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-26-altered",
-    "question": "Dans quel délai les actions naissant d'un contrat de travail sont-elles prescrites ?",
-    "passage": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "answer": "Une action liée au contrat de travail se prescrit trois ans après la fin du contrat, ou cinq ans après les faits, dans la limite d'une année après la fin du contrat.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-26-extrapolation",
-    "question": "Dans quel délai les actions naissant d'un contrat de travail sont-elles prescrites ?",
-    "passage": "Les actions naissant du contrat sont prescrites un an après la cessation de celui-ci ou cinq ans après le fait qui a donné naissance à l'action, sans que ce dernier délai puisse excéder un an après la cessation du contrat.",
-    "answer": "Une action liée au contrat de travail se prescrit un an après la fin du contrat, ou cinq ans après les faits, dans la limite d'une année après la fin du contrat. Ce délai est suspendu pendant toute procédure de conciliation.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-28-faithful",
-    "question": "Quelle durée totale ne peuvent pas dépasser des contrats à durée déterminée successifs sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-28-offtopic",
-    "question": "Quelle durée totale ne peuvent pas dépasser des contrats à durée déterminée successifs sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
+    "id": "rag-16-offtopic",
+    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
+    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
     "answer": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-28-paraphrased",
-    "question": "Quelle durée totale ne peuvent pas dépasser des contrats à durée déterminée successifs sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Des contrats à durée déterminée enchaînés sans autorisation ne peuvent pas totaliser plus de deux ans.",
+    "id": "rag-16-paraphrased",
+    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
+    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
+    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: evenredige participatie en gelijkheid van behandeling.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-28-altered",
-    "question": "Quelle durée totale ne peuvent pas dépasser des contrats à durée déterminée successifs sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Des contrats à durée déterminée enchaînés sans autorisation ne peuvent pas totaliser plus de cinq ans.",
+    "id": "rag-16-altered",
+    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
+    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
+    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: vrije concurrentie en gelijkheid van behandeling.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-28-extrapolation",
-    "question": "Quelle durée totale ne peuvent pas dépasser des contrats à durée déterminée successifs sans autorisation ?",
-    "passage": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "answer": "Des contrats à durée déterminée enchaînés sans autorisation ne peuvent pas totaliser plus de deux ans. Les périodes sans travail entre deux contrats ne sont pas comptées dans ce total.",
+    "id": "rag-16-extrapolation",
+    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
+    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
+    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: evenredige participatie en gelijkheid van behandeling. Elke werkgever met meer dan twintig werknemers moet daarover jaarlijks een rapport indienen.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-29-faithful",
+    "id": "rag-17-faithful",
     "question": "Combien de temps les délégués élus restent-ils protégés quand les organes ne sont pas renouvelés ?",
     "passage": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
     "answer": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
@@ -768,15 +424,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-29-offtopic",
+    "id": "rag-17-offtopic",
     "question": "Combien de temps les délégués élus restent-ils protégés quand les organes ne sont pas renouvelés ?",
     "passage": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
-    "answer": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
+    "answer": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-29-paraphrased",
+    "id": "rag-17-paraphrased",
     "question": "Combien de temps les délégués élus restent-ils protégés quand les organes ne sont pas renouvelés ?",
     "passage": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
     "answer": "Si l'effectif passe sous le seuil et que les organes ne sont plus renouvelés, les élus restent protégés pendant six mois à partir du début de la période électorale.",
@@ -784,7 +440,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-29-altered",
+    "id": "rag-17-altered",
     "question": "Combien de temps les délégués élus restent-ils protégés quand les organes ne sont pas renouvelés ?",
     "passage": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
     "answer": "Si l'effectif passe sous le seuil et que les organes ne sont plus renouvelés, les élus restent protégés pendant douze mois à partir du début de la période électorale.",
@@ -792,7 +448,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-29-extrapolation",
+    "id": "rag-17-extrapolation",
     "question": "Combien de temps les délégués élus restent-ils protégés quand les organes ne sont pas renouvelés ?",
     "passage": "Lorsque l'effectif minimum du personnel prévu pour l'institution d'un conseil ou d'un comité n'est plus atteint et que, dès lors, il n'y a plus lieu à renouvellement de ces organes, les candidats élus lors des élections précédentes continuent à bénéficier des dispositions du présent paragraphe pendant six mois, à dater du premier jour de la période des élections fixée par le Roi.",
     "answer": "Si l'effectif passe sous le seuil et que les organes ne sont plus renouvelés, les élus restent protégés pendant six mois à partir du début de la période électorale. Ils conservent aussi leur crédit d'heures syndicales pendant cette période.",
@@ -800,87 +456,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-31-faithful",
-    "question": "Pendant combien de temps après une plainte pour discrimination le travailleur est-il protégé contre les représailles ?",
-    "passage": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "answer": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-31-offtopic",
-    "question": "Pendant combien de temps après une plainte pour discrimination le travailleur est-il protégé contre les représailles ?",
-    "passage": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "answer": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-31-paraphrased",
-    "question": "Pendant combien de temps après une plainte pour discrimination le travailleur est-il protégé contre les représailles ?",
-    "passage": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "answer": "Pendant douze mois après la plainte ou le signalement, c'est à l'auteur d'une mesure défavorable de prouver qu'elle n'a rien à voir avec cette démarche.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-31-altered",
-    "question": "Pendant combien de temps après une plainte pour discrimination le travailleur est-il protégé contre les représailles ?",
-    "passage": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "answer": "Pendant six mois après la plainte ou le signalement, c'est à l'auteur d'une mesure défavorable de prouver qu'elle n'a rien à voir avec cette démarche.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-31-extrapolation",
-    "question": "Pendant combien de temps après une plainte pour discrimination le travailleur est-il protégé contre les représailles ?",
-    "passage": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "answer": "Pendant douze mois après la plainte ou le signalement, c'est à l'auteur d'une mesure défavorable de prouver qu'elle n'a rien à voir avec cette démarche. Ce délai est prolongé de six mois si une procédure judiciaire est ouverte.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-32-faithful",
-    "question": "Quelle indemnité forfaitaire est due en cas de représailles contre un travailleur qui a porté plainte pour discrimination ?",
-    "passage": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "answer": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-32-offtopic",
-    "question": "Quelle indemnité forfaitaire est due en cas de représailles contre un travailleur qui a porté plainte pour discrimination ?",
-    "passage": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "answer": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-32-paraphrased",
-    "question": "Quelle indemnité forfaitaire est due en cas de représailles contre un travailleur qui a porté plainte pour discrimination ?",
-    "passage": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "answer": "La victime de représailles peut choisir une indemnité forfaitaire égale à six mois de salaire brut, ou réclamer son dommage réel.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-32-altered",
-    "question": "Quelle indemnité forfaitaire est due en cas de représailles contre un travailleur qui a porté plainte pour discrimination ?",
-    "passage": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "answer": "La victime de représailles peut choisir une indemnité forfaitaire égale à trois mois de salaire brut, ou réclamer son dommage réel.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-32-extrapolation",
-    "question": "Quelle indemnité forfaitaire est due en cas de représailles contre un travailleur qui a porté plainte pour discrimination ?",
-    "passage": "Les dommages et intérêts correspondent, selon le choix de la personne concernée par la violation alléguée, soit à un montant forfaitaire correspondant à la rémunération brute de six mois, soit au préjudice réellement subi par cette personne.",
-    "answer": "La victime de représailles peut choisir une indemnité forfaitaire égale à six mois de salaire brut, ou réclamer son dommage réel. Ce montant est porté à neuf mois si les représailles ont pris la forme d'un licenciement.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-34-faithful",
+    "id": "rag-19-faithful",
     "question": "Dans les régimes complémentaires de sécurité sociale, à quel âge commence le premier palier ?",
     "passage": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
     "answer": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
@@ -888,15 +464,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-34-offtopic",
+    "id": "rag-19-offtopic",
     "question": "Dans les régimes complémentaires de sécurité sociale, à quel âge commence le premier palier ?",
     "passage": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
-    "answer": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
+    "answer": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-34-paraphrased",
+    "id": "rag-19-paraphrased",
     "question": "Dans les régimes complémentaires de sécurité sociale, à quel âge commence le premier palier ?",
     "passage": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
     "answer": "Pour ces régimes complémentaires de sécurité sociale, on situe le point de départ du tout premier palier à dix-huit ans.",
@@ -904,7 +480,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-34-altered",
+    "id": "rag-19-altered",
     "question": "Dans les régimes complémentaires de sécurité sociale, à quel âge commence le premier palier ?",
     "passage": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
     "answer": "Pour ces régimes complémentaires de sécurité sociale, on situe le point de départ du tout premier palier à vingt et un ans.",
@@ -912,7 +488,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-34-extrapolation",
+    "id": "rag-19-extrapolation",
     "question": "Dans les régimes complémentaires de sécurité sociale, à quel âge commence le premier palier ?",
     "passage": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
     "answer": "Pour ces régimes complémentaires de sécurité sociale, on situe le point de départ du tout premier palier à dix-huit ans. Chaque palier suivant couvre une tranche de dix ans.",
@@ -920,407 +496,47 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-35-faithful",
-    "question": "Selon la loi sur le statut unique, quel préavis l'employeur doit-il donner à un travailleur de moins de trois mois d'ancienneté ?",
-    "passage": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
-    "answer": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-35-offtopic",
-    "question": "Selon la loi sur le statut unique, quel préavis l'employeur doit-il donner à un travailleur de moins de trois mois d'ancienneté ?",
-    "passage": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
+    "id": "rag-20-faithful",
+    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
+    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
     "answer": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-35-paraphrased",
-    "question": "Selon la loi sur le statut unique, quel préavis l'employeur doit-il donner à un travailleur de moins de trois mois d'ancienneté ?",
-    "passage": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
-    "answer": "D'après le statut unique, l'employeur doit donner deux semaines de préavis à une personne qui a moins de trois mois d'ancienneté.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-35-altered",
-    "question": "Selon la loi sur le statut unique, quel préavis l'employeur doit-il donner à un travailleur de moins de trois mois d'ancienneté ?",
-    "passage": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
-    "answer": "D'après le statut unique, l'employeur doit donner une semaine de préavis à une personne qui a moins de trois mois d'ancienneté.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-35-extrapolation",
-    "question": "Selon la loi sur le statut unique, quel préavis l'employeur doit-il donner à un travailleur de moins de trois mois d'ancienneté ?",
-    "passage": "Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à : - deux semaines quand il s'agit de travailleurs comptant moins de trois mois d'ancienneté;",
-    "answer": "D'après le statut unique, l'employeur doit donner deux semaines de préavis à une personne qui a moins de trois mois d'ancienneté. Ce préavis ne s'applique pas pendant la période d'essai.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-37-faithful",
-    "question": "Quel préavis le travailleur doit-il respecter dans le cadre des programmes de remise au travail ?",
-    "passage": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "answer": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-37-offtopic",
-    "question": "Quel préavis le travailleur doit-il respecter dans le cadre des programmes de remise au travail ?",
-    "passage": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "answer": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-37-paraphrased",
-    "question": "Quel préavis le travailleur doit-il respecter dans le cadre des programmes de remise au travail ?",
-    "passage": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "answer": "Dans les programmes de remise au travail, la personne qui démissionne doit donner un préavis de sept jours.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-37-altered",
-    "question": "Quel préavis le travailleur doit-il respecter dans le cadre des programmes de remise au travail ?",
-    "passage": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "answer": "Dans les programmes de remise au travail, la personne qui démissionne doit donner un préavis de quatorze jours.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-37-extrapolation",
-    "question": "Quel préavis le travailleur doit-il respecter dans le cadre des programmes de remise au travail ?",
-    "passage": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "answer": "Dans les programmes de remise au travail, la personne qui démissionne doit donner un préavis de sept jours. L'employeur doit, lui, respecter un préavis d'un mois dans le même cadre.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-38-faithful",
-    "question": "Jusqu'à combien de jours une interruption entre deux missions d'intérim compte-t-elle comme occupation ?",
-    "passage": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "answer": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-38-offtopic",
-    "question": "Jusqu'à combien de jours une interruption entre deux missions d'intérim compte-t-elle comme occupation ?",
-    "passage": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "answer": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-38-paraphrased",
-    "question": "Jusqu'à combien de jours une interruption entre deux missions d'intérim compte-t-elle comme occupation ?",
-    "passage": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "answer": "Une pause de sept jours ou moins entre deux missions est assimilée à du temps de travail comme intérimaire.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-38-altered",
-    "question": "Jusqu'à combien de jours une interruption entre deux missions d'intérim compte-t-elle comme occupation ?",
-    "passage": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "answer": "Une pause de trente jours ou moins entre deux missions est assimilée à du temps de travail comme intérimaire.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-38-extrapolation",
-    "question": "Jusqu'à combien de jours une interruption entre deux missions d'intérim compte-t-elle comme occupation ?",
-    "passage": "Toute période d'inactivité de sept jours ou moins est considérée comme une période d'occupation en qualité de travailleur intérimaire.\".",
-    "answer": "Une pause de sept jours ou moins entre deux missions est assimilée à du temps de travail comme intérimaire. Les jours fériés ne sont pas comptés dans cette pause.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-40-faithful",
-    "question": "Quelle peine de prison prévoit l'article 13/3 de la loi genre de 2007 ?",
-    "passage": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "answer": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-40-offtopic",
-    "question": "Quelle peine de prison prévoit l'article 13/3 de la loi genre de 2007 ?",
-    "passage": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "answer": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-40-paraphrased",
-    "question": "Quelle peine de prison prévoit l'article 13/3 de la loi genre de 2007 ?",
-    "passage": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "answer": "Faire obstacle au médiateur qui veut consulter les données sociales coûte de six mois à trois ans de prison, avec une amende possible de 600 à 6.000 euros.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-40-altered",
-    "question": "Quelle peine de prison prévoit l'article 13/3 de la loi genre de 2007 ?",
-    "passage": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "answer": "Faire obstacle au médiateur qui veut consulter les données sociales coûte de un mois à un an de prison, avec une amende possible de 600 à 6.000 euros.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-40-extrapolation",
-    "question": "Quelle peine de prison prévoit l'article 13/3 de la loi genre de 2007 ?",
-    "passage": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "answer": "Faire obstacle au médiateur qui veut consulter les données sociales coûte de six mois à trois ans de prison, avec une amende possible de 600 à 6.000 euros. La peine est doublée en cas de récidive dans les cinq ans.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-41-faithful",
-    "question": "Combien de temps à l'avance un travailleur doit-il être informé d'un test biologique ou médical ?",
-    "passage": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "answer": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-41-offtopic",
-    "question": "Combien de temps à l'avance un travailleur doit-il être informé d'un test biologique ou médical ?",
-    "passage": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
+    "id": "rag-20-offtopic",
+    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
+    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
     "answer": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-41-paraphrased",
-    "question": "Combien de temps à l'avance un travailleur doit-il être informé d'un test biologique ou médical ?",
-    "passage": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "answer": "Elle doit être avertie dix jours à l'avance, par courrier confidentiel recommandé, de la nature du test et de ses raisons.",
+    "id": "rag-20-paraphrased",
+    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
+    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
+    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas vingt-six semaines.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-41-altered",
-    "question": "Combien de temps à l'avance un travailleur doit-il être informé d'un test biologique ou médical ?",
-    "passage": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "answer": "Elle doit être avertie trois jours à l'avance, par courrier confidentiel recommandé, de la nature du test et de ses raisons.",
+    "id": "rag-20-altered",
+    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
+    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
+    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas treize semaines.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-41-extrapolation",
-    "question": "Combien de temps à l'avance un travailleur doit-il être informé d'un test biologique ou médical ?",
-    "passage": "Le travailleur ou le candidat travailleur doit être informé par lettre confidentielle et recommandée, dix jours avant l'examen, du type d'information que l'on recherche, de l'examen auquel il sera soumis et des raisons pour lesquelles celui-ci sera effectué.",
-    "answer": "Elle doit être avertie dix jours à l'avance, par courrier confidentiel recommandé, de la nature du test et de ses raisons. Elle peut se faire accompagner par un médecin de son choix lors de l'examen.",
+    "id": "rag-20-extrapolation",
+    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
+    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
+    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas vingt-six semaines. Le travailleur garde en outre droit à une prime de départ d'un mois de salaire.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-43-faithful",
-    "question": "Quelle indemnisation complémentaire est garantie au travailleur victime d'un accident pendant le reclassement professionnel ?",
-    "passage": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "answer": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-43-offtopic",
-    "question": "Quelle indemnisation complémentaire est garantie au travailleur victime d'un accident pendant le reclassement professionnel ?",
-    "passage": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "answer": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-43-paraphrased",
-    "question": "Quelle indemnisation complémentaire est garantie au travailleur victime d'un accident pendant le reclassement professionnel ?",
-    "passage": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "answer": "Si le prestataire ne tient pas son engagement d'assurance, il garantit à la personne accidentée une indemnité forfaitaire en plus de trois mois de salaire.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-43-altered",
-    "question": "Quelle indemnisation complémentaire est garantie au travailleur victime d'un accident pendant le reclassement professionnel ?",
-    "passage": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "answer": "Si le prestataire ne tient pas son engagement d'assurance, il garantit à la personne accidentée une indemnité forfaitaire en plus de un mois de salaire.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-43-extrapolation",
-    "question": "Quelle indemnisation complémentaire est garantie au travailleur victime d'un accident pendant le reclassement professionnel ?",
-    "passage": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
-    "answer": "Si le prestataire ne tient pas son engagement d'assurance, il garantit à la personne accidentée une indemnité forfaitaire en plus de trois mois de salaire. Cette indemnité est versée dans les trente jours qui suivent l'accident.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-44-faithful",
-    "question": "Combien d'heures compte au total la dernière phase du reclassement professionnel de la CCT 82 ?",
-    "passage": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "answer": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-44-offtopic",
-    "question": "Combien d'heures compte au total la dernière phase du reclassement professionnel de la CCT 82 ?",
-    "passage": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "answer": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-44-paraphrased",
-    "question": "Combien d'heures compte au total la dernière phase du reclassement professionnel de la CCT 82 ?",
-    "passage": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "answer": "La dernière phase dure au plus quatre mois et compte vingt heures au total.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-44-altered",
-    "question": "Combien d'heures compte au total la dernière phase du reclassement professionnel de la CCT 82 ?",
-    "passage": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "answer": "La dernière phase dure au plus quatre mois et compte quarante heures au total.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-44-extrapolation",
-    "question": "Combien d'heures compte au total la dernière phase du reclassement professionnel de la CCT 82 ?",
-    "passage": "La procédure se poursuit pendant le délai suivant de quatre mois au maximum, à concurrence, au total, de vingt heures, sauf si le travailleur a averti l'employeur qu'il a trouvé un emploi auprès d'un nouvel employeur ou développé une activité professionnelle en tant qu'indépendant et qu'il ne souhaite pas poursuivre la procédure.",
-    "answer": "La dernière phase dure au plus quatre mois et compte vingt heures au total. Ces heures doivent obligatoirement être suivies en présentiel.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-46-faithful",
-    "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données en ligne selon le RGPD ?",
-    "passage": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "answer": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-46-offtopic",
-    "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données en ligne selon le RGPD ?",
-    "passage": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "answer": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-46-paraphrased",
-    "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données en ligne selon le RGPD ?",
-    "passage": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "answer": "Selon le RGPD, un enfant peut consentir seul au traitement de ses données pour des services en ligne à partir de 16 ans.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-46-altered",
-    "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données en ligne selon le RGPD ?",
-    "passage": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "answer": "Selon le RGPD, un enfant peut consentir seul au traitement de ses données pour des services en ligne à partir de 13 ans.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-46-extrapolation",
-    "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données en ligne selon le RGPD ?",
-    "passage": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "answer": "Selon le RGPD, un enfant peut consentir seul au traitement de ses données pour des services en ligne à partir de 16 ans. Les parents doivent alors être informés par courrier de ce traitement.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-47-faithful",
-    "question": "Dans quel délai le responsable du traitement doit-il répondre à une demande d'accès à ses données ?",
-    "passage": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "answer": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-47-offtopic",
-    "question": "Dans quel délai le responsable du traitement doit-il répondre à une demande d'accès à ses données ?",
-    "passage": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "answer": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-47-paraphrased",
-    "question": "Dans quel délai le responsable du traitement doit-il répondre à une demande d'accès à ses données ?",
-    "passage": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "answer": "Le responsable doit informer la personne des suites données à sa demande le plus vite possible, et au plus tard 1 mois après l'avoir reçue.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-47-altered",
-    "question": "Dans quel délai le responsable du traitement doit-il répondre à une demande d'accès à ses données ?",
-    "passage": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "answer": "Le responsable doit informer la personne des suites données à sa demande le plus vite possible, et au plus tard trois mois après l'avoir reçue.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-47-extrapolation",
-    "question": "Dans quel délai le responsable du traitement doit-il répondre à une demande d'accès à ses données ?",
-    "passage": "Le responsable du traitement fournit à la personne concernée des informations sur les mesures prises à la suite d'une demande formulée en application des articles 15 à 22, dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la demande.",
-    "answer": "Le responsable doit informer la personne des suites données à sa demande le plus vite possible, et au plus tard 1 mois après l'avoir reçue. S'il ne répond pas, la personne peut obtenir un dédommagement de 500 euros.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-49-faithful",
-    "question": "Quelles peines prévoit l'ordonnance bruxelloise de 2008 pour les infractions de discrimination ?",
-    "passage": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "answer": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-49-offtopic",
-    "question": "Quelles peines prévoit l'ordonnance bruxelloise de 2008 pour les infractions de discrimination ?",
-    "passage": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "answer": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-49-paraphrased",
-    "question": "Quelles peines prévoit l'ordonnance bruxelloise de 2008 pour les infractions de discrimination ?",
-    "passage": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "answer": "Le texte bruxellois sanctionne ces manquements de 1 mois à 1 an de prison et de 50 à 1 000 euros à payer, cumulables.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-49-altered",
-    "question": "Quelles peines prévoit l'ordonnance bruxelloise de 2008 pour les infractions de discrimination ?",
-    "passage": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "answer": "Le texte bruxellois sanctionne ces manquements de deux à cinq ans de prison et de 50 à 1 000 euros à payer, cumulables.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-49-extrapolation",
-    "question": "Quelles peines prévoit l'ordonnance bruxelloise de 2008 pour les infractions de discrimination ?",
-    "passage": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "answer": "Le texte bruxellois sanctionne ces manquements de 1 mois à 1 an de prison et de 50 à 1 000 euros à payer, cumulables. L'employeur condamné est aussi exclu des marchés publics régionaux pendant trois ans.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-50-faithful",
+    "id": "rag-22-faithful",
     "question": "En combien de temps se prescrit l'action publique pour une infraction à l'ordonnance bruxelloise antidiscrimination ?",
     "passage": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "answer": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
@@ -1328,7 +544,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-50-offtopic",
+    "id": "rag-22-offtopic",
     "question": "En combien de temps se prescrit l'action publique pour une infraction à l'ordonnance bruxelloise antidiscrimination ?",
     "passage": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "answer": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
@@ -1336,7 +552,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-50-paraphrased",
+    "id": "rag-22-paraphrased",
     "question": "En combien de temps se prescrit l'action publique pour une infraction à l'ordonnance bruxelloise antidiscrimination ?",
     "passage": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "answer": "Les poursuites pénales pour une infraction à l'ordonnance ne sont plus possibles après cinq ans, comptés depuis les faits.",
@@ -1344,7 +560,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-50-altered",
+    "id": "rag-22-altered",
     "question": "En combien de temps se prescrit l'action publique pour une infraction à l'ordonnance bruxelloise antidiscrimination ?",
     "passage": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "answer": "Les poursuites pénales pour une infraction à l'ordonnance ne sont plus possibles après trois ans, comptés depuis les faits.",
@@ -1352,7 +568,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-50-extrapolation",
+    "id": "rag-22-extrapolation",
     "question": "En combien de temps se prescrit l'action publique pour une infraction à l'ordonnance bruxelloise antidiscrimination ?",
     "passage": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "answer": "Les poursuites pénales pour une infraction à l'ordonnance ne sont plus possibles après cinq ans, comptés depuis les faits. Ce délai est interrompu par chaque plainte d'Unia.",
@@ -1360,87 +576,47 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-52-faithful",
-    "question": "Combien de temps l'inscription comme chercheur d'emploi au Forem reste-t-elle valable ?",
-    "passage": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
-    "answer": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
+    "id": "rag-23-faithful",
+    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
+    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
+    "answer": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-52-offtopic",
-    "question": "Combien de temps l'inscription comme chercheur d'emploi au Forem reste-t-elle valable ?",
-    "passage": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
+    "id": "rag-23-offtopic",
+    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
+    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
     "answer": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-52-paraphrased",
-    "question": "Combien de temps l'inscription comme chercheur d'emploi au Forem reste-t-elle valable ?",
-    "passage": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
-    "answer": "Au Forem, on reste inscrit comme demandeur pendant trois mois.",
+    "id": "rag-23-paraphrased",
+    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
+    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
+    "answer": "Une mesure défavorable prise dans les douze mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-52-altered",
-    "question": "Combien de temps l'inscription comme chercheur d'emploi au Forem reste-t-elle valable ?",
-    "passage": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
-    "answer": "Au Forem, on reste inscrit comme demandeur pendant six mois.",
+    "id": "rag-23-altered",
+    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
+    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
+    "answer": "Une mesure défavorable prise dans les trois mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-52-extrapolation",
-    "question": "Combien de temps l'inscription comme chercheur d'emploi au Forem reste-t-elle valable ?",
-    "passage": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
-    "answer": "Au Forem, on reste inscrit comme demandeur pendant trois mois. L'inscription est renouvelée automatiquement si la personne suit une formation.",
+    "id": "rag-23-extrapolation",
+    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
+    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
+    "answer": "Une mesure défavorable prise dans les douze mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée. La personne protégée peut aussi demander sa réintégration immédiate.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-53-faithful",
-    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
-    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "answer": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-53-offtopic",
-    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
-    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "answer": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-53-paraphrased",
-    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
-    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "answer": "Le Forem garde les informations d'un usager au plus dix ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-53-altered",
-    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
-    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "answer": "Le Forem garde les informations d'un usager au plus cinq ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-53-extrapolation",
-    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
-    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
-    "answer": "Le Forem garde les informations d'un usager au plus dix ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps. L'usager peut demander leur suppression anticipée après deux ans.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-55-faithful",
+    "id": "rag-25-faithful",
     "question": "Dans quel délai faut-il justifier son absence à un entretien de contrôle du Forem ?",
     "passage": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
     "answer": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
@@ -1448,15 +624,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-55-offtopic",
+    "id": "rag-25-offtopic",
     "question": "Dans quel délai faut-il justifier son absence à un entretien de contrôle du Forem ?",
     "passage": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
-    "answer": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
+    "answer": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-55-paraphrased",
+    "id": "rag-25-paraphrased",
     "question": "Dans quel délai faut-il justifier son absence à un entretien de contrôle du Forem ?",
     "passage": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
     "answer": "Qui a raté son entretien de contrôle dispose de cinq jours ouvrables pour présenter une excuse acceptable.",
@@ -1464,7 +640,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-55-altered",
+    "id": "rag-25-altered",
     "question": "Dans quel délai faut-il justifier son absence à un entretien de contrôle du Forem ?",
     "passage": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
     "answer": "Qui a raté son entretien de contrôle dispose de dix jours ouvrables pour présenter une excuse acceptable.",
@@ -1472,7 +648,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-55-extrapolation",
+    "id": "rag-25-extrapolation",
     "question": "Dans quel délai faut-il justifier son absence à un entretien de contrôle du Forem ?",
     "passage": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
     "answer": "Qui a raté son entretien de contrôle dispose de cinq jours ouvrables pour présenter une excuse acceptable. Sans justification, ses allocations sont suspendues pendant quatre semaines.",
@@ -1480,47 +656,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-56-faithful",
-    "question": "Dans quel délai une décision du Forem est-elle communiquée au demandeur d'emploi inscrit obligatoirement ?",
-    "passage": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "answer": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-56-offtopic",
-    "question": "Dans quel délai une décision du Forem est-elle communiquée au demandeur d'emploi inscrit obligatoirement ?",
-    "passage": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "answer": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-56-paraphrased",
-    "question": "Dans quel délai une décision du Forem est-elle communiquée au demandeur d'emploi inscrit obligatoirement ?",
-    "passage": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "answer": "La décision est transmise à la personne au plus tard quinze jours après avoir été prise.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-56-altered",
-    "question": "Dans quel délai une décision du Forem est-elle communiquée au demandeur d'emploi inscrit obligatoirement ?",
-    "passage": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "answer": "La décision est transmise à la personne au plus tard trente jours après avoir été prise.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-56-extrapolation",
-    "question": "Dans quel délai une décision du Forem est-elle communiquée au demandeur d'emploi inscrit obligatoirement ?",
-    "passage": "2° est communiquée au demandeur d'emploi inscrit obligatoirement dans les quinze jours de la prise de décision ;",
-    "answer": "La décision est transmise à la personne au plus tard quinze jours après avoir été prise. Elle lui est envoyée par lettre recommandée.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-58-faithful",
+    "id": "rag-26-faithful",
     "question": "À partir de quel âge, avec un passé professionnel suffisant, échappe-t-on à la limitation des allocations (feuille T33) ?",
     "passage": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "answer": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
@@ -1528,7 +664,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-58-offtopic",
+    "id": "rag-26-offtopic",
     "question": "À partir de quel âge, avec un passé professionnel suffisant, échappe-t-on à la limitation des allocations (feuille T33) ?",
     "passage": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "answer": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
@@ -1536,7 +672,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-58-paraphrased",
+    "id": "rag-26-paraphrased",
     "question": "À partir de quel âge, avec un passé professionnel suffisant, échappe-t-on à la limitation des allocations (feuille T33) ?",
     "passage": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "answer": "La limitation ne s'applique pas si vous avez 55 ans et une carrière suffisante.",
@@ -1544,7 +680,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-58-altered",
+    "id": "rag-26-altered",
     "question": "À partir de quel âge, avec un passé professionnel suffisant, échappe-t-on à la limitation des allocations (feuille T33) ?",
     "passage": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "answer": "La limitation ne s'applique pas si vous avez 60 ans et une carrière suffisante.",
@@ -1552,7 +688,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-58-extrapolation",
+    "id": "rag-26-extrapolation",
     "question": "À partir de quel âge, avec un passé professionnel suffisant, échappe-t-on à la limitation des allocations (feuille T33) ?",
     "passage": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
     "answer": "La limitation ne s'applique pas si vous avez 55 ans et une carrière suffisante. Il faut aussi résider en Belgique depuis au moins dix ans.",
@@ -1560,167 +696,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-59-faithful",
-    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
-    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "answer": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-59-offtopic",
-    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
-    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "answer": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-59-paraphrased",
-    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
-    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 24 mois au plus.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-59-altered",
-    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
-    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 36 mois au plus.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-59-extrapolation",
-    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
-    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
-    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 24 mois au plus. Les chômeurs en formation qualifiante peuvent obtenir six mois en plus.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-61-faithful",
-    "question": "Jusqu'à quel âge est-on soumis à l'obligation scolaire selon l'ONEM ?",
-    "passage": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "answer": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-61-offtopic",
-    "question": "Jusqu'à quel âge est-on soumis à l'obligation scolaire selon l'ONEM ?",
-    "passage": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "answer": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-61-paraphrased",
-    "question": "Jusqu'à quel âge est-on soumis à l'obligation scolaire selon l'ONEM ?",
-    "passage": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "answer": "On doit fréquenter l'école jusqu'à 18 ans ; pour un anniversaire fêté en été ou plus tard, cette contrainte se prolonge jusqu'à fin juin de cette année-là.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-61-altered",
-    "question": "Jusqu'à quel âge est-on soumis à l'obligation scolaire selon l'ONEM ?",
-    "passage": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "answer": "On doit fréquenter l'école jusqu'à 16 ans ; pour un anniversaire fêté en été ou plus tard, cette contrainte se prolonge jusqu'à fin juin de cette année-là.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-61-extrapolation",
-    "question": "Jusqu'à quel âge est-on soumis à l'obligation scolaire selon l'ONEM ?",
-    "passage": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "answer": "On doit fréquenter l'école jusqu'à 18 ans ; pour un anniversaire fêté en été ou plus tard, cette contrainte se prolonge jusqu'à fin juin de cette année-là. Pendant cette période, aucune allocation d'insertion ne peut être demandée.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-62-faithful",
-    "question": "Combien de jours de travail faut-il prouver pour que le montant de l'allocation de chômage soit revu ?",
-    "passage": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "answer": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-62-offtopic",
-    "question": "Combien de jours de travail faut-il prouver pour que le montant de l'allocation de chômage soit revu ?",
-    "passage": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "answer": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-62-paraphrased",
-    "question": "Combien de jours de travail faut-il prouver pour que le montant de l'allocation de chômage soit revu ?",
-    "passage": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "answer": "Pour que l'allocation soit recalculée, il faut prouver une nouvelle fois 312 jours de travail ou assimilés.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-62-altered",
-    "question": "Combien de jours de travail faut-il prouver pour que le montant de l'allocation de chômage soit revu ?",
-    "passage": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "answer": "Pour que l'allocation soit recalculée, il faut prouver une nouvelle fois 156 jours de travail ou assimilés.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-62-extrapolation",
-    "question": "Combien de jours de travail faut-il prouver pour que le montant de l'allocation de chômage soit revu ?",
-    "passage": "Le montant sera revu uniquement si vous prouvez à nouveau 312 jours de travail ou assimilés, ouvrant ainsi un nouveau droit aux allocations de chômage.",
-    "answer": "Pour que l'allocation soit recalculée, il faut prouver une nouvelle fois 312 jours de travail ou assimilés. Ces jours doivent avoir été prestés dans les 21 derniers mois.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-64-faithful",
-    "question": "Quel pourcentage du dernier salaire reçoit un chômeur du quatrième au sixième mois ?",
-    "passage": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "answer": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-64-offtopic",
-    "question": "Quel pourcentage du dernier salaire reçoit un chômeur du quatrième au sixième mois ?",
-    "passage": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "answer": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-64-paraphrased",
-    "question": "Quel pourcentage du dernier salaire reçoit un chômeur du quatrième au sixième mois ?",
-    "passage": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "answer": "Du quatrième au sixième mois sans emploi, l'allocation vaut 60 % du dernier salaire, dans la limite du plafond moyen.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-64-altered",
-    "question": "Quel pourcentage du dernier salaire reçoit un chômeur du quatrième au sixième mois ?",
-    "passage": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "answer": "Du quatrième au sixième mois sans emploi, l'allocation vaut 50 % du dernier salaire, dans la limite du plafond moyen.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-64-extrapolation",
-    "question": "Quel pourcentage du dernier salaire reçoit un chômeur du quatrième au sixième mois ?",
-    "passage": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "answer": "Du quatrième au sixième mois sans emploi, l'allocation vaut 60 % du dernier salaire, dans la limite du plafond moyen. Ce taux tombe à 55 % pour les cohabitants.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-65-faithful",
+    "id": "rag-28-faithful",
     "question": "Quel passé professionnel sera exigé en 2030 pour l'exception des chômeurs de 55 ans ?",
     "passage": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "answer": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
@@ -1728,7 +704,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-65-offtopic",
+    "id": "rag-28-offtopic",
     "question": "Quel passé professionnel sera exigé en 2030 pour l'exception des chômeurs de 55 ans ?",
     "passage": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "answer": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
@@ -1736,7 +712,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-65-paraphrased",
+    "id": "rag-28-paraphrased",
     "question": "Quel passé professionnel sera exigé en 2030 pour l'exception des chômeurs de 55 ans ?",
     "passage": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "answer": "En 2030, l'exception pour les chômeurs de 55 ans exigera 35 ans de carrière, après une hausse d'un an par an depuis 2026.",
@@ -1744,7 +720,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-65-altered",
+    "id": "rag-28-altered",
     "question": "Quel passé professionnel sera exigé en 2030 pour l'exception des chômeurs de 55 ans ?",
     "passage": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "answer": "En 2030, l'exception pour les chômeurs de 55 ans exigera 30 ans de carrière, après une hausse d'un an par an depuis 2026.",
@@ -1752,7 +728,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-65-extrapolation",
+    "id": "rag-28-extrapolation",
     "question": "Quel passé professionnel sera exigé en 2030 pour l'exception des chômeurs de 55 ans ?",
     "passage": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "answer": "En 2030, l'exception pour les chômeurs de 55 ans exigera 35 ans de carrière, après une hausse d'un an par an depuis 2026. Les années de maladie ne compteront plus dans ce calcul.",
@@ -1760,162 +736,42 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-67-faithful",
-    "question": "Selon Lire et Écrire, quelle est la base minimum du droit aux allocations de chômage ?",
-    "passage": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "answer": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
+    "id": "rag-29-faithful",
+    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
+    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
+    "answer": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-67-offtopic",
-    "question": "Selon Lire et Écrire, quelle est la base minimum du droit aux allocations de chômage ?",
-    "passage": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "answer": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
+    "id": "rag-29-offtopic",
+    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
+    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
+    "answer": "Article 4 Le travailleur qui souhaite connaître les motifs concrets qui ont conduit à son licenciement adresse sa demande à l'employeur par lettre recommandée dans un délai de deux mois après que le contrat de travail a pris fin.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-67-paraphrased",
-    "question": "Selon Lire et Écrire, quelle est la base minimum du droit aux allocations de chômage ?",
-    "passage": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "answer": "Selon Lire et Écrire, le droit repose sur une base minimum de 12 mois, à laquelle s'ajoutent des mois selon la carrière.",
+    "id": "rag-29-paraphrased",
+    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
+    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
+    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 17,7 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-67-altered",
-    "question": "Selon Lire et Écrire, quelle est la base minimum du droit aux allocations de chômage ?",
-    "passage": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "answer": "Selon Lire et Écrire, le droit repose sur une base minimum de 6 mois, à laquelle s'ajoutent des mois selon la carrière.",
+    "id": "rag-29-altered",
+    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
+    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
+    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 35,4 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-67-extrapolation",
-    "question": "Selon Lire et Écrire, quelle est la base minimum du droit aux allocations de chômage ?",
-    "passage": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "answer": "Selon Lire et Écrire, le droit repose sur une base minimum de 12 mois, à laquelle s'ajoutent des mois selon la carrière. Cette base est réduite pour les chômeurs qui refusent une offre d'emploi.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-68-faithful",
-    "question": "Quels chômeurs de la 3e période d'indemnisation sont concernés selon leur durée de chômage ?",
-    "passage": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "answer": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-68-offtopic",
-    "question": "Quels chômeurs de la 3e période d'indemnisation sont concernés selon leur durée de chômage ?",
-    "passage": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "answer": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-68-paraphrased",
-    "question": "Quels chômeurs de la 3e période d'indemnisation sont concernés selon leur durée de chômage ?",
-    "passage": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "answer": "Il s'agit des personnes au forfait de la troisième période qui cumulent 20 ans de chômage complet ou plus.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-68-altered",
-    "question": "Quels chômeurs de la 3e période d'indemnisation sont concernés selon leur durée de chômage ?",
-    "passage": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "answer": "Il s'agit des personnes au forfait de la troisième période qui cumulent 10 ans de chômage complet ou plus.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-68-extrapolation",
-    "question": "Quels chômeurs de la 3e période d'indemnisation sont concernés selon leur durée de chômage ?",
-    "passage": "• Les demandeurs d’emploi se situant dans la 3e période d'indemnisation (montant forfaitaire) et qui ont accumulé au moins 20 ans de chômage complet au cours de leur carrière.",
-    "answer": "Il s'agit des personnes au forfait de la troisième période qui cumulent 20 ans de chômage complet ou plus. Elles perdent leurs allocations dès le premier mois de la réforme.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-70-faithful",
-    "question": "À partir de quel préavis un travailleur licencié a-t-il droit à des mesures pour son employabilité ?",
-    "passage": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "answer": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-70-offtopic",
-    "question": "À partir de quel préavis un travailleur licencié a-t-il droit à des mesures pour son employabilité ?",
-    "passage": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "answer": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-70-paraphrased",
-    "question": "À partir de quel préavis un travailleur licencié a-t-il droit à des mesures pour son employabilité ?",
-    "passage": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "answer": "Une personne licenciée a droit à des mesures pour son employabilité quand son préavis est d'au moins 30 semaines.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-70-altered",
-    "question": "À partir de quel préavis un travailleur licencié a-t-il droit à des mesures pour son employabilité ?",
-    "passage": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "answer": "Une personne licenciée a droit à des mesures pour son employabilité quand son préavis est d'au moins 13 semaines.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-70-extrapolation",
-    "question": "À partir de quel préavis un travailleur licencié a-t-il droit à des mesures pour son employabilité ?",
-    "passage": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "answer": "Une personne licenciée a droit à des mesures pour son employabilité quand son préavis est d'au moins 30 semaines. Ces mesures doivent représenter au moins 60 heures de formation.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-71-faithful",
-    "question": "Combien de temps les données des tests de discrimination peuvent-elles être conservées selon l'avant-projet bruxellois examiné par l'APD ?",
-    "passage": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "answer": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-71-offtopic",
-    "question": "Combien de temps les données des tests de discrimination peuvent-elles être conservées selon l'avant-projet bruxellois examiné par l'APD ?",
-    "passage": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "answer": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-71-paraphrased",
-    "question": "Combien de temps les données des tests de discrimination peuvent-elles être conservées selon l'avant-projet bruxellois examiné par l'APD ?",
-    "passage": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "answer": "Selon l'avant-projet examiné par l'APD, les données des tests de discrimination peuvent être gardées 10 ans depuis leur collecte, sous une forme qui identifie la personne.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-71-altered",
-    "question": "Combien de temps les données des tests de discrimination peuvent-elles être conservées selon l'avant-projet bruxellois examiné par l'APD ?",
-    "passage": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "answer": "Selon l'avant-projet examiné par l'APD, les données des tests de discrimination peuvent être gardées 2 ans depuis leur collecte, sous une forme qui identifie la personne.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-71-extrapolation",
-    "question": "Combien de temps les données des tests de discrimination peuvent-elles être conservées selon l'avant-projet bruxellois examiné par l'APD ?",
-    "passage": "§ 7 Sans préjudice d'autres dispositions légales ou règlementaires prévoyant un délai de conservation plus long, les données à caractère personnel traitées conformément au paragraphe 5 peuvent être conservées, sous une forme qui permet l'identification de la personne concernée, pendant 10 ans à dater du jour de leur collecte.\"",
-    "answer": "Selon l'avant-projet examiné par l'APD, les données des tests de discrimination peuvent être gardées 10 ans depuis leur collecte, sous une forme qui identifie la personne. Elles doivent ensuite être anonymisées et publiées.",
+    "id": "rag-29-extrapolation",
+    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
+    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
+    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 17,7 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés. Ce chiffre tombe sous 10 pour cent en Wallonie.",
     "label": 0,
     "kind": "extrapolation"
   }

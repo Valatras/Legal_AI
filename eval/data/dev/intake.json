@@ -8,37 +8,19 @@
   {
     "id": "intake-03",
     "type": "informatif_clear",
-    "request": "Que prévoit la CCT 38 sur le recrutement ?",
+    "request": "Wat zegt het decreet over evenredige participatie op de arbeidsmarkt?",
     "request_type": "informatif"
   },
   {
     "id": "intake-06",
-    "type": "informatif_clear",
-    "request": "Qu'est-ce que le reclassement professionnel ?",
-    "request_type": "informatif"
+    "type": "actionnable_clear",
+    "request": "Mon patron refuse de me rembourser les tests de sélection que j'ai passés, comment réagir ?",
+    "request_type": "actionnable"
   },
   {
     "id": "intake-09",
-    "type": "informatif_clear",
-    "request": "Qu'est-ce qu'un motif grave en droit du travail belge ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-12",
     "type": "actionnable_clear",
-    "request": "J'ai été licencié après 8 mois et je n'ai reçu qu'une semaine de préavis, est-ce normal et que faire ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-15",
-    "type": "actionnable_clear",
-    "request": "Je suis délégué syndical et mon employeur veut me licencier, comment me défendre ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-18",
-    "type": "actionnable_clear",
-    "request": "Je pense avoir été écarté d'un recrutement à cause de mon âge, dois-je porter plainte ?",
+    "request": "Mon employeur m'a licencié pour motif grave deux semaines après les faits, puis-je contester ?",
     "request_type": "actionnable"
   },
   {
@@ -48,81 +30,9 @@
     "request_type": "informatif"
   },
   {
-    "id": "intake-informatif_clear-03",
-    "type": "informatif_clear",
-    "request": "Comment fonctionne la clause d'écolage ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-informatif_clear-06",
-    "type": "informatif_clear",
-    "request": "Que dit la CCT 109 sur la motivation du licenciement ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-informatif_clear-09",
-    "type": "informatif_clear",
-    "request": "Quelles données un employeur peut-il traiter sur ses travailleurs selon le RGPD ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-informatif_clear-12",
-    "type": "informatif_clear",
-    "request": "Que change la réforme du chômage de 2026 ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-informatif_clear-15",
-    "type": "informatif_clear",
-    "request": "Comment se déroulent les élections sociales ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-informatif_clear-18",
-    "type": "informatif_clear",
-    "request": "Qu'est-ce qu'un contrat de remplacement ?",
-    "request_type": "informatif"
-  },
-  {
     "id": "intake-actionnable_clear-00",
     "type": "actionnable_clear",
     "request": "Mon employeur ne m'a pas payé mes heures supplémentaires depuis trois mois, que puis-je faire ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-03",
-    "type": "actionnable_clear",
-    "request": "Mon employeur veut me faire signer une rupture de commun accord, dois-je accepter ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-06",
-    "type": "actionnable_clear",
-    "request": "Mon employeur a installé des caméras dans les vestiaires, comment réagir ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-09",
-    "type": "actionnable_clear",
-    "request": "Mon contrat d'intérim est renouvelé chaque semaine depuis un an, ai-je des recours ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-12",
-    "type": "actionnable_clear",
-    "request": "Je suis enceinte et mon employeur veut réduire mes responsabilités, comment me protéger ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-15",
-    "type": "actionnable_clear",
-    "request": "J'ai demandé les motifs de mon licenciement et mon employeur ne répond pas, quelles sont mes options ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-actionnable_clear-18",
-    "type": "actionnable_clear",
-    "request": "Mon employeur veut me muter dans une autre ville, suis-je obligé d'accepter ?",
     "request_type": "actionnable"
   },
   {
@@ -134,55 +44,25 @@
   {
     "id": "intake-hybrid-03",
     "type": "hybrid",
-    "request": "Comment fonctionne la clause d'écolage ? Mon employeur me réclame 3 000 euros alors que je pars après cinq mois.",
+    "request": "Combien de temps dure la protection d'un candidat délégué ? Je suis candidat et mon chef me menace.",
     "request_type": "actionnable"
   },
   {
     "id": "intake-hybrid-06",
     "type": "hybrid",
-    "request": "Combien de temps dure la protection d'un candidat délégué ? Je suis candidat et mon chef me menace.",
+    "request": "Combien de contrats à durée déterminée peut-on enchaîner ? J'en suis à mon cinquième chez le même employeur.",
     "request_type": "actionnable"
   },
   {
     "id": "intake-hybrid-09",
     "type": "hybrid",
-    "request": "Quel est le délai pour demander les motifs du licenciement ? J'ai été licencié il y a six semaines.",
+    "request": "C'est quoi un examen médical d'embauche ? On veut me faire un test génétique avant de m'engager.",
     "request_type": "actionnable"
   },
   {
     "id": "intake-hybrid-12",
     "type": "hybrid",
-    "request": "Combien de contrats à durée déterminée peut-on enchaîner ? J'en suis à mon cinquième chez le même employeur.",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-hybrid-15",
-    "type": "hybrid",
-    "request": "C'est quoi le contre-préavis ? J'ai trouvé un nouveau job pendant mon préavis.",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-hybrid-18",
-    "type": "hybrid",
-    "request": "Combien de temps l'employeur doit-il garder l'archivage électronique ? Mon ancien patron dit avoir effacé mes fiches de paie.",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-hybrid-21",
-    "type": "hybrid",
-    "request": "Wat is de opzegtermijn bij ontslag? Mijn baas heeft me gisteren ontslagen na vijf jaar.",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-hybrid-24",
-    "type": "hybrid",
-    "request": "Quelle amende si l'employeur ne donne pas les motifs ? Le mien ne répond pas à ma lettre recommandée.",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-hybrid-27",
-    "type": "hybrid",
-    "request": "Que dit la loi sur les caméras au travail ? Mon patron filme mon poste toute la journée.",
+    "request": "Comment se calcule l'indemnité de rupture ? Mon employeur m'a licencié sans préavis après 7 ans.",
     "request_type": "actionnable"
   },
   {
@@ -194,23 +74,11 @@
   {
     "id": "intake-personal_context_general-03",
     "type": "personal_context_general",
-    "request": "J'ai 30 ans et je travaille à Liège : qu'est-ce que le Forem ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-personal_context_general-06",
-    "type": "personal_context_general",
     "request": "Je suis délégué syndical : que dit la loi de 1991 en général sur la protection des délégués ?",
     "request_type": "informatif"
   },
   {
-    "id": "intake-personal_context_general-09",
-    "type": "personal_context_general",
-    "request": "Je travaille à Bruxelles : quelle ordonnance lutte contre la discrimination à l'emploi ?",
-    "request_type": "informatif"
-  },
-  {
-    "id": "intake-personal_context_general-12",
+    "id": "intake-personal_context_general-06",
     "type": "personal_context_general",
     "request": "J'ai un CDI depuis 10 ans et tout va bien : qu'est-ce qu'un licenciement manifestement déraisonnable, par curiosité ?",
     "request_type": "informatif"
@@ -224,19 +92,7 @@
   {
     "id": "intake-third_party-03",
     "type": "third_party",
-    "request": "Ma fille de 17 ans fait un job étudiant et n'est pas payée, que peut-elle faire ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-third_party-06",
-    "type": "third_party",
-    "request": "Un de mes salariés me réclame les motifs de son licenciement, que dois-je lui répondre et dans quel délai ?",
-    "request_type": "actionnable"
-  },
-  {
-    "id": "intake-third_party-09",
-    "type": "third_party",
-    "request": "Mijn broer werd ontslagen omdat hij vakbondsafgevaardigde is, wat kan hij doen?",
+    "request": "Ma sœur a raté son entretien au Forem, comment peut-elle justifier son absence ?",
     "request_type": "actionnable"
   }
 ]

@@ -172,7 +172,8 @@ def reuse_ablations(cache: dict, split: str) -> None:
                     run["co2_g_per_item"], run["n"] = float(row["co2_g_per_item"]), int(row["n"])
     for config in CONFIGS:
         run = latest.get(ABLATION_LABELS.get(config.name))
-        if run and config.name not in cache.setdefault(split, {}):
+        # A run on an older version of the benchmark (another number of questions) is not reused.
+        if run and run["n"] == len(load("rag_qa.json", split)) and config.name not in cache.setdefault(split, {}):
             scores = {key: value for key, value in run.items() if key != "timestamp"}
             cache[split][config.name] = {"signature": signature(config), "scores": {**scores,
                                          "overall": overall(scores, split)}, "source": f"ablations.py {run['timestamp']}"}

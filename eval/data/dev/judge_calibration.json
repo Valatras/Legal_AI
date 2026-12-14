@@ -41,382 +41,206 @@
   },
   {
     "id": "rag-03-faithful",
-    "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
-    "passage": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "answer": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
+    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
+    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
+    "answer": "Les trois premiers jours de travail sont considérés comme période d'essai.",
     "label": 1,
     "kind": "faithful"
   },
   {
     "id": "rag-03-offtopic",
-    "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
-    "passage": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "answer": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-03-paraphrased",
-    "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
-    "passage": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "answer": "Pour un licenciement manifestement déraisonnable, le juge accorde entre trois et 17 semaines de rémunération.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-03-altered",
-    "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
-    "passage": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "answer": "Pour un licenciement manifestement déraisonnable, le juge accorde entre trois et 26 semaines de rémunération.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-03-extrapolation",
-    "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
-    "passage": "L'indemnisation qui est octroyée au travailleur correspond au minimum à trois se- maines de rémunération et au maximum à 17 semaines de rémunération.",
-    "answer": "Pour un licenciement manifestement déraisonnable, le juge accorde entre trois et 17 semaines de rémunération. Le montant exact dépend uniquement de l'ancienneté du travailleur.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-06-faithful",
-    "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
-    "passage": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "answer": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-06-offtopic",
-    "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
-    "passage": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "answer": "Les trois premiers jours de travail sont considérés comme période d'essai.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-06-paraphrased",
-    "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
-    "passage": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "answer": "Un licenciement pour motif grave doit intervenir au plus tard trois jours ouvrables après que l'employeur a eu connaissance des faits.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-06-altered",
-    "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
-    "passage": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "answer": "Un licenciement pour motif grave doit intervenir au plus tard dix jours ouvrables après que l'employeur a eu connaissance des faits.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-06-extrapolation",
-    "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
-    "passage": "Le congé pour motif grave ne peut plus être donné sans préavis ou avant l'expiration du terme, lorsque le fait qui l'aurait justifié est connu de la partie qui donne congé, depuis trois jours ouvrables au moins.",
-    "answer": "Un licenciement pour motif grave doit intervenir au plus tard trois jours ouvrables après que l'employeur a eu connaissance des faits. Les samedis ne sont jamais comptés dans ce délai.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-09-faithful",
-    "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
-    "passage": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "answer": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-09-offtopic",
-    "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
-    "passage": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
+    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
+    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
     "answer": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
     "label": 0,
     "kind": "offtopic"
   },
   {
+    "id": "rag-03-paraphrased",
+    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
+    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
+    "answer": "Pour un job étudiant, l'essai se limite aux trois premiers jours.",
+    "label": 1,
+    "kind": "paraphrased"
+  },
+  {
+    "id": "rag-03-altered",
+    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
+    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
+    "answer": "Pour un job étudiant, l'essai se limite aux sept premiers jours.",
+    "label": 0,
+    "kind": "altered"
+  },
+  {
+    "id": "rag-03-extrapolation",
+    "question": "Combien de temps dure la période d'essai d'un contrat d'occupation d'étudiant ?",
+    "passage": "Les trois premiers jours de travail sont considérés comme période d'essai.",
+    "answer": "Pour un job étudiant, l'essai se limite aux trois premiers jours. Pendant cette période, chaque partie peut rompre le contrat sans préavis ni indemnité.",
+    "label": 0,
+    "kind": "extrapolation"
+  },
+  {
+    "id": "rag-06-faithful",
+    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
+    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "answer": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "label": 1,
+    "kind": "faithful"
+  },
+  {
+    "id": "rag-06-offtopic",
+    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
+    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "answer": "2° si la victime réclame l'indemnisation du préjudice moral et matériel qu'elle a subi du fait d'une discrimination dans le cadre des relations de travail ou des régimes complémentaires de sécurité sociale, l'indemnisation forfaitaire pour le dommage matériel et moral équivaut à six mois de rémunération brute, à moins que l'employeur ne démontre que le traitement litigieux défavorable ou désavantageux aurait également été adopté en l'absence de discrimination;",
+    "label": 0,
+    "kind": "offtopic"
+  },
+  {
+    "id": "rag-06-paraphrased",
+    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
+    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "answer": "L'examen génétique prévisionnel est interdit, tout comme le test de dépistage du VIH.",
+    "label": 1,
+    "kind": "paraphrased"
+  },
+  {
+    "id": "rag-06-altered",
+    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
+    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "answer": "L'examen génétique prévisionnel est autorisé, tout comme le test de dépistage du VIH.",
+    "label": 0,
+    "kind": "altered"
+  },
+  {
+    "id": "rag-06-extrapolation",
+    "question": "Un employeur peut-il faire passer un examen génétique à un candidat ?",
+    "passage": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "answer": "L'examen génétique prévisionnel est interdit, tout comme le test de dépistage du VIH. L'employeur qui l'impose s'expose à une amende de 1 000 euros par candidat.",
+    "label": 0,
+    "kind": "extrapolation"
+  },
+  {
+    "id": "rag-09-faithful",
+    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
+    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "answer": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "label": 1,
+    "kind": "faithful"
+  },
+  {
+    "id": "rag-09-offtopic",
+    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
+    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "answer": "En conséquence, dès que le responsable du traitement apprend qu'une violation de données à caractère personnel s'est produite, il convient qu'il le notifie à l'autorité de contrôle dans les meilleurs délais et, lorsque c'est possible, 72 heures au plus tard après en avoir pris connaissance, à moins qu'il ne puisse démontrer, conformément au principe de responsabilité, qu'il est peu probable que la violation en question engendre un risque pour les droits et libertés des personnes physiques.",
+    "label": 0,
+    "kind": "offtopic"
+  },
+  {
     "id": "rag-09-paraphrased",
-    "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
-    "passage": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "answer": "Le médecin-arbitre doit examiner la personne et trancher le désaccord dans les trois jours ouvrables suivant sa désignation.",
+    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
+    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à deux ans après l'affichage des résultats.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
     "id": "rag-09-altered",
-    "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
-    "passage": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "answer": "Le médecin-arbitre doit examiner la personne et trancher le désaccord dans les quinze jours ouvrables suivant sa désignation.",
+    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
+    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à quatre ans après l'affichage des résultats.",
     "label": 0,
     "kind": "altered"
   },
   {
     "id": "rag-09-extrapolation",
-    "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
-    "passage": "Le médecin-arbitre effectue l'examen médical et statue sur le litige médical dans les trois jours ouvrables qui suivent sa désignation.",
-    "answer": "Le médecin-arbitre doit examiner la personne et trancher le désaccord dans les trois jours ouvrables suivant sa désignation. Sa décision peut être contestée devant le tribunal du travail dans un délai d'un mois.",
+    "question": "Combien de temps dure la protection contre le licenciement d'un candidat non élu aux élections sociales ?",
+    "passage": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "answer": "Un candidat non élu qui s'était déjà présenté la fois précédente reste protégé jusqu'à deux ans après l'affichage des résultats. Cette protection ne vaut que dans les entreprises de plus de cent travailleurs.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
     "id": "rag-12-faithful",
-    "question": "Quand un recruteur peut-il poser des questions sur la vie privée d'un candidat ?",
-    "passage": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
-    "answer": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
+    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
+    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "answer": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
     "label": 1,
     "kind": "faithful"
   },
   {
     "id": "rag-12-offtopic",
-    "question": "Quand un recruteur peut-il poser des questions sur la vie privée d'un candidat ?",
-    "passage": "Article 11 La vie privée des candidats doit être respectée lors de la procédure de sélection.",
-    "answer": "En vertu de ce principe et sous réserve des dispositions du chapitre IV, sont notamment interdits l'examen génétique prévisionnel et le test de dépistage de l'infection par le virus de l'immunodéficience humaine.",
+    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
+    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "answer": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
     "label": 0,
     "kind": "offtopic"
   },
   {
+    "id": "rag-12-paraphrased",
+    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
+    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 25 ans.",
+    "label": 1,
+    "kind": "paraphrased"
+  },
+  {
+    "id": "rag-12-altered",
+    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
+    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 30 ans.",
+    "label": 0,
+    "kind": "altered"
+  },
+  {
+    "id": "rag-12-extrapolation",
+    "question": "Jusqu'à quel âge peut-on demander des allocations d'insertion ?",
+    "passage": "• ne pas avoir atteint l’âge de 25 ans au moment de la demande d’allocations ;",
+    "answer": "Il faut introduire sa demande d'allocations d'insertion avant 25 ans. Cette limite est portée à 27 ans pour les doctorants.",
+    "label": 0,
+    "kind": "extrapolation"
+  },
+  {
     "id": "rag-15-faithful",
-    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
-    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
-    "answer": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
+    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
+    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "answer": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
     "label": 1,
     "kind": "faithful"
   },
   {
     "id": "rag-15-offtopic",
-    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
-    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
-    "answer": "Les candidats délégués du personnel au sens de l'alinéa premier bénéficient des dispositions des §§ 1er et 2 pendant une période allant du trentième jour précédant l'affichage de l'avis fixant la date des élections et se terminant deux ans après l'affichage du résultat des élections lorsqu'ils ont déjà été candidats et qu'ils n'ont pas été élus à l'occasion des élections précédentes.",
+    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
+    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "answer": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
     "label": 0,
     "kind": "offtopic"
   },
   {
     "id": "rag-15-paraphrased",
-    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
-    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
-    "answer": "Oui : être enceinte est couvert, la grossesse figurant dans la liste des motifs que cette loi de 2007 protège.",
+    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
+    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "answer": "Wie door een beschermd kenmerk slechter of minder gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
     "id": "rag-15-altered",
-    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
-    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
-    "answer": "Non, la loi genre de 2007 ne protège que le sexe et l'identité de genre : la grossesse n'en fait pas partie.",
+    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
+    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "answer": "Wie door een beschermd kenmerk slechter of even gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging.",
     "label": 0,
     "kind": "altered"
   },
   {
     "id": "rag-15-extrapolation",
-    "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
-    "passage": "4.[1 Pour l'application de la présente loi, on entend par [2 critères protégés]2: le sexe, la grossesse, la procréation médicalement assistée, l'accouchement, l'allaitement, la maternité, les responsabilités familiales, l'identité de genre, l'expression de genre, les caractéristiques sexuelles et [2 la transition médicale ou sociale]2.]1 [2 Ces critères protégés peuvent être réels ou supposés, octroyés en propre ou par association, pris seuls ou en combinaison avec un ou plusieurs critères protégés de la présente loi, de la loi du 10 mai 2007 tendant à lutter contre certaines formes de discrimination et de la loi du 30 juillet 1981 tendant à réprimer certains actes inspirés par le racisme ou la xénophobie.]2 ---------- (1)<L 2022-11-15/03, art.",
-    "answer": "Oui : être enceinte est couvert, la grossesse figurant dans la liste des motifs que cette loi de 2007 protège. La protection vaut aussi pendant les douze mois qui suivent l'accouchement.",
+    "question": "Wanneer is er sprake van directe discriminatie volgens het Vlaamse gelijkekansendecreet?",
+    "passage": "Er is sprake van directe discriminatie als iemand minder gunstig wordt behandeld dan iemand anders in een vergelijkbare situatie wordt, is of zou worden behandeld, op grond van een of meer, werkelijke of vermeende, eigen of bij associatie toegekende, beschermde kenmerken, tenzij die ongunstige behandeling objectief wordt gerechtvaardigd door een legitiem doel en de middelen voor het bereiken van dat doel passend en noodzakelijk zijn.",
+    "answer": "Wie door een beschermd kenmerk slechter of minder gunstig behandeld wordt dan een vergelijkbaar persoon, ondergaat directe discriminatie, behalve bij een objectieve rechtvaardiging. Het slachtoffer kan dan een forfaitaire schadevergoeding van zes maanden loon eisen.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
     "id": "rag-18-faithful",
-    "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
-    "passage": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "answer": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-18-offtopic",
-    "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
-    "passage": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "answer": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-18-paraphrased",
-    "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
-    "passage": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "answer": "Une sanction peut grimper à 20 000 000 EUR, ou bien 4 % des ventes annuelles globales d'une société si cette somme dépasse ce plafond.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-18-altered",
-    "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
-    "passage": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "answer": "Une sanction peut grimper à 10 000 000 EUR, ou bien 4 % des ventes annuelles globales d'une société si cette somme dépasse ce plafond.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-18-extrapolation",
-    "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
-    "passage": "Les violations des dispositions suivantes font l'objet, conformément au paragraphe 2, d'amendes administratives pouvant s'élever jusqu'à 20 000 000 EUR ou, dans le cas d'une entreprise, jusqu'à 4 % du chiffre d'affaires annuel mondial total de l'exercice précédent, le montant le plus élevé étant retenu: a) les principes de base d'un traitement, y compris les conditions applicables au consentement en vertu des articles 5, 6, 7 et 9;",
-    "answer": "Une sanction peut grimper à 20 000 000 EUR, ou bien 4 % des ventes annuelles globales d'une société si cette somme dépasse ce plafond. En Belgique, ces amendes sont reversées à un fonds d'aide aux victimes.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-21-faithful",
-    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
-    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "answer": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-21-offtopic",
-    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
-    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "answer": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-21-paraphrased",
-    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
-    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "answer": "Les trois premiers mois, le chômeur touche 65 % de son dernier salaire, dans la limite du plafond le plus haut.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-21-altered",
-    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
-    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "answer": "Les trois premiers mois, le chômeur touche 80 % de son dernier salaire, dans la limite du plafond le plus haut.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-21-extrapolation",
-    "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
-    "passage": "Première période d’indemnisation : 12 mois Tous les chômeurs perçoivent : • durant les trois premiers mois de chômage : 65 % du dernier salaire perçu, limité au plafond salarial supérieur ;",
-    "answer": "Les trois premiers mois, le chômeur touche 65 % de son dernier salaire, dans la limite du plafond le plus haut. Ce pourcentage est majoré pour les chômeurs avec enfants à charge.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-24-faithful",
-    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
-    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "answer": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-24-offtopic",
-    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
-    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "answer": "Cet archivage électronique est gratuit dans le chef du travailleur et doit au moins être garanti jusqu'à l'expiration d'un délai de cinq ans à compter de la fin du contrat de travail.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-24-paraphrased",
-    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
-    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: evenredige participatie en gelijkheid van behandeling.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-24-altered",
-    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
-    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: vrije concurrentie en gelijkheid van behandeling.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-24-extrapolation",
-    "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
-    "passage": "Het Vlaams werkgelegenheidsbeleid moet worden georganiseerd volgens de principes van de evenredige participatie en de gelijke behandeling: 1° het beginsel van evenredige participatie houdt in dat de deelname aan de arbeidsmarkt in verhouding staat tot de samenstelling van de beroepsbevolking en dat de evenredige participatie van kansengroepen wordt gewaarborgd;",
-    "answer": "Twee pijlers sturen het Vlaamse arbeidsmarktbeleid: evenredige participatie en gelijkheid van behandeling. Elke werkgever met meer dan twintig werknemers moet daarover jaarlijks een rapport indienen.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-27-faithful",
-    "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
-    "passage": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "answer": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-27-offtopic",
-    "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
-    "passage": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "answer": "Il peut être conclu au maximum quatre contrats pour une durée déterminée qui ne peut, chaque fois, être inférieure à trois mois sans que la durée totale de ces contrats successifs ne puisse dépasser deux ans.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-27-paraphrased",
-    "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
-    "passage": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "answer": "Un remplacement conclu sous ce régime ne peut pas durer plus de deux ans.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-27-altered",
-    "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
-    "passage": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "answer": "Un remplacement conclu sous ce régime ne peut pas durer plus de trois ans.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-27-extrapolation",
-    "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
-    "passage": "La durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans.",
-    "answer": "Un remplacement conclu sous ce régime ne peut pas durer plus de deux ans. Il peut toutefois être prolongé une fois avec l'accord du travailleur.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-30-faithful",
-    "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
-    "passage": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "answer": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-30-offtopic",
-    "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
-    "passage": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "answer": "Lorsqu'une personne, dans les douze mois après avoir eu connaissance du signalement ou de la plainte ou après avoir pu raisonnablement avoir eu connaissance de ces démarches, prend une mesure préjudiciable à l'encontre de la personne concernée par la violation alléguée, il incombe à la personne qui a pris la mesure préjudiciable de démontrer que la mesure préjudiciable n'est pas liée au signalement ou à la plainte, ou à leur contenu.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-30-paraphrased",
-    "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
-    "passage": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "answer": "La commission paritaire ou le CNT doit trancher la question des raisons économiques ou techniques dans les deux mois suivant la demande de l'employeur.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-30-altered",
-    "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
-    "passage": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "answer": "La commission paritaire ou le CNT doit trancher la question des raisons économiques ou techniques dans les six mois suivant la demande de l'employeur.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-30-extrapolation",
-    "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
-    "passage": "La commission paritaire ou, le cas échéant, le Conseil national du travail est tenu de se prononcer au sujet de l'existence ou de l'absence de raisons d'ordre économique ou technique dans les deux mois à compter de la date de la demande qui en est faite par l'employeur.",
-    "answer": "La commission paritaire ou le CNT doit trancher la question des raisons économiques ou techniques dans les deux mois suivant la demande de l'employeur. Sans réponse dans ce délai, la demande de l'employeur est réputée acceptée.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-33-faithful",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "passage": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "answer": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
@@ -424,7 +248,7 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-33-offtopic",
+    "id": "rag-18-offtopic",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "passage": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "answer": "Pour l'application de cette règle, l'âge de début du premier palier à prendre en compte est fixé à dix-huit ans.",
@@ -432,7 +256,7 @@
     "kind": "offtopic"
   },
   {
-    "id": "rag-33-paraphrased",
+    "id": "rag-18-paraphrased",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "passage": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "answer": "Si la mesure défavorable survient après l'introduction de l'action, la charge de la preuve reste inversée jusqu'à trois mois après que le jugement est devenu définitif.",
@@ -440,7 +264,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-33-altered",
+    "id": "rag-18-altered",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "passage": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "answer": "Si la mesure défavorable survient après l'introduction de l'action, la charge de la preuve reste inversée jusqu'à un an après que le jugement est devenu définitif.",
@@ -448,7 +272,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-33-extrapolation",
+    "id": "rag-18-extrapolation",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "passage": "Cette charge de la preuve incombe également à celui ou celle contre qui l'action en justice est intentée lorsque la mesure préjudiciable est intervenue après que l'action en justice ait été intentée et ce, jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée.",
     "answer": "Si la mesure défavorable survient après l'introduction de l'action, la charge de la preuve reste inversée jusqu'à trois mois après que le jugement est devenu définitif. Pendant ce temps, l'employeur ne peut pas non plus modifier les horaires du travailleur.",
@@ -456,87 +280,7 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-36-faithful",
-    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
-    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "answer": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-36-offtopic",
-    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
-    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "answer": "Le délai de préavis à respecter par le travailleur est de sept jours dans le cadre des programmes de remise au travail visés à l'article 6, § 1er, IX, 2°, de la loi spéciale du 8 août 1980 de réformes institutionnelles.\".",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-36-paraphrased",
-    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
-    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas vingt-six semaines.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-36-altered",
-    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
-    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas treize semaines.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-36-extrapolation",
-    "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
-    "passage": "Si le congé est donné en vue de mettre fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines si le congé est donné par l'employeur.",
-    "answer": "Quand le licenciement vise la fin du contrat dès le mois suivant l'âge de la retraite légale, le préavis patronal ne dépasse pas vingt-six semaines. Le travailleur garde en outre droit à une prime de départ d'un mois de salaire.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-39-faithful",
-    "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
-    "passage": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "answer": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-39-offtopic",
-    "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
-    "passage": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "answer": "13/3.[1 Est puni d'un emprisonnement de six mois à trois ans et d'une amende de 600 euros à 6.000 euros ou d'une de ces peines seulement, quiconque empêche le médiateur d'accéder aux données sociales dont il a besoin pour exercer sa mission.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-39-paraphrased",
-    "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
-    "passage": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "answer": "Une entreprise d'au moins cinquante travailleurs doit examiner en détail ses salaires tous les deux ans, pour vérifier qu'ils sont neutres sur le plan du genre.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-39-altered",
-    "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
-    "passage": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "answer": "Une entreprise d'au moins cinquante travailleurs doit examiner en détail ses salaires tous les cinq ans, pour vérifier qu'ils sont neutres sur le plan du genre.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-39-extrapolation",
-    "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
-    "passage": "L'employeur d'une entreprise occupant habituellement en moyenne au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée de la structure de rémunération au sein de l'entreprise pour déterminer si l'entreprise mène une politique de rémunération neutre sur le plan du genre et, si tel n'est pas le cas, y aboutir en concertation avec la délégation du personnel.",
-    "answer": "Une entreprise d'au moins cinquante travailleurs doit examiner en détail ses salaires tous les deux ans, pour vérifier qu'ils sont neutres sur le plan du genre. Le rapport doit chaque fois être envoyé à l'Institut pour l'égalité des femmes et des hommes.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-42-faithful",
+    "id": "rag-21-faithful",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "passage": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
     "answer": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
@@ -544,15 +288,15 @@
     "kind": "faithful"
   },
   {
-    "id": "rag-42-offtopic",
+    "id": "rag-21-offtopic",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "passage": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
-    "answer": "b) le prestataire de services s'engage à garantir, en cas de non-respect de ce dernier engagement, au travailleur victime d'un accident, une indemnisation forfaitaire complémentaire égale à trois mois de rémunération, sans préjudice des actions que le travailleur peut, sur la base de son dommage, intenter contre le prestataire de services ;",
+    "answer": "L'action publique résultant des infractions aux dispositions de la présente ordonnance se prescrit par cinq ans à compter du fait qui a donné naissance à l'action.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-42-paraphrased",
+    "id": "rag-21-paraphrased",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "passage": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
     "answer": "Le reclassement prévu par la CCT 82 dure douze mois au maximum.",
@@ -560,7 +304,7 @@
     "kind": "paraphrased"
   },
   {
-    "id": "rag-42-altered",
+    "id": "rag-21-altered",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "passage": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
     "answer": "Le reclassement prévu par la CCT 82 dure six mois au maximum.",
@@ -568,7 +312,7 @@
     "kind": "altered"
   },
   {
-    "id": "rag-42-extrapolation",
+    "id": "rag-21-extrapolation",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "passage": "Le travailleur visé à l'article 3 a droit à une procédure de reclassement professionnel pendant une période maximale de douze mois selon les conditions et modalités suivantes.",
     "answer": "Le reclassement prévu par la CCT 82 dure douze mois au maximum. Il peut être prolongé de six mois si la personne n'a pas retrouvé d'emploi.",
@@ -576,402 +320,82 @@
     "kind": "extrapolation"
   },
   {
-    "id": "rag-45-faithful",
-    "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
-    "passage": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "answer": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
+    "id": "rag-24-faithful",
+    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
+    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
+    "answer": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-45-offtopic",
-    "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
-    "passage": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "answer": "Lorsque l'article 6, paragraphe 1, point a), s'applique, en ce qui concerne l'offre directe de services de la société de l'information aux enfants, le traitement des données à caractère personnel relatives à un enfant est licite lorsque l'enfant est âgé d'au moins 16 ans.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-45-paraphrased",
-    "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
-    "passage": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "answer": "La CCT 38 peut être revue ou dénoncée par l'une des parties, à condition de respecter un préavis de six mois.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-45-altered",
-    "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
-    "passage": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "answer": "La CCT 38 peut être revue ou dénoncée par l'une des parties, à condition de respecter un préavis de trois mois.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-45-extrapolation",
-    "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
-    "passage": "Elle pourra être révisée ou dénoncée à la demande de la partie la plus diligente, moyennant un préavis de six mois.",
-    "answer": "La CCT 38 peut être revue ou dénoncée par l'une des parties, à condition de respecter un préavis de six mois. La dénonciation doit être envoyée par recommandé au président du CNT.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-48-faithful",
-    "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
-    "passage": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "answer": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-48-offtopic",
-    "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
-    "passage": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "answer": "Sans préjudice des articles 269 à 274 du Code pénal, sont punis d'un emprisonnement d'un mois à un an et d'une amende de 50 à 1 000 euros, ou d'une de ces peines seulement : 1° toute personne qui, fût-ce en qualité de préposé ou de mandataire, commet des infractions intentionnelles aux dispositions des articles 6, 7 et 14;",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-48-paraphrased",
-    "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
-    "passage": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "answer": "En cas de consultation préalable, l'autorité doit donner son avis écrit au plus tard huit semaines après avoir reçu la demande.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-48-altered",
-    "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
-    "passage": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "answer": "En cas de consultation préalable, l'autorité doit donner son avis écrit au plus tard quatre semaines après avoir reçu la demande.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-48-extrapolation",
-    "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
-    "passage": "Lorsque l'autorité de contrôle est d'avis que le traitement envisagé visé au paragraphe 1, constituerait une violation du présent règlement, en particulier lorsque le responsable du traitement n'a pas suffisamment identifié ou atténué le risque, l'autorité de contrôle fournit par écrit, dans un délai maximum de huit semaines à compter de la réception de la demande de consultation, un avis écrit au responsable du traitement et, le cas échéant, au sous-traitant, et peut faire usage des pouvoirs visés à l'article 58.",
-    "answer": "En cas de consultation préalable, l'autorité doit donner son avis écrit au plus tard huit semaines après avoir reçu la demande. Sans avis dans ce délai, le traitement est considéré comme approuvé.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-51-faithful",
-    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
-    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "answer": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-51-offtopic",
-    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
-    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "answer": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-51-paraphrased",
-    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
-    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "answer": "Une mesure défavorable prise dans les douze mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-51-altered",
-    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
-    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "answer": "Une mesure défavorable prise dans les trois mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-51-extrapolation",
-    "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
-    "passage": "Lorsqu'une mesure préjudiciable est adoptée vis-à-vis de la personne concernée par la violation alléguée dans un délai de douze mois après avoir eu connaissance de la plainte ou du signalement ou dans les douze mois après avoir pu raisonnablement avoir eu connaissance de ces démarches, il incombe à l'auteur de la mesure préjudiciable de démontrer que celle-ci n'est pas liée au dépôt ou au contenu du signalement ou de la plainte.",
-    "answer": "Une mesure défavorable prise dans les douze mois suivant la plainte ou le signalement doit être justifiée par son auteur, qui doit prouver qu'elle n'y est pas liée. La personne protégée peut aussi demander sa réintégration immédiate.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-54-faithful",
-    "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
-    "passage": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "answer": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-54-offtopic",
-    "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
-    "passage": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
+    "id": "rag-24-offtopic",
+    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
+    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
     "answer": "Si, au terme de l'entretien de contrôle mené à distance visé à l'alinéa 2, le Service contrôle ne prend pas une décision d'évaluation positive du respect par le demandeur d'emploi inscrit obligatoirement de ses obligations de disponibilité active ou en cas d'absence à l'entretien de contrôle du demandeur d'emploi inscrit obligatoirement sans qu'il ne justifie son absence par un motif valable admis par le FOREm au plus tard dans les cinq jours ouvrables qui suivent l'entretien de contrôle manqué, le Service contrôle le convoque par envoi simple à un entretien de contrôle en présentiel selon les mêmes modalités que celles visées aux paragraphes 1 et 2 et à l'article 10.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-54-paraphrased",
-    "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
-    "passage": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "answer": "Pour la Garantie Jeunes, l'office wallon doit surtout aider les moins de trente ans à s'insérer.",
+    "id": "rag-24-paraphrased",
+    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
+    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
+    "answer": "Le Forem garde les informations d'un usager au plus dix ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-54-altered",
-    "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
-    "passage": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "answer": "Pour la Garantie Jeunes, l'office wallon doit surtout aider les moins de vingt-cinq ans à s'insérer.",
+    "id": "rag-24-altered",
+    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
+    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
+    "answer": "Le Forem garde les informations d'un usager au plus cinq ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-54-extrapolation",
-    "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
-    "passage": "Au travers de l'accompagnement orienté coaching et solutions, le FOREm remplit ses obligations en matière de Garantie Jeunes et garantit, notamment pour les chercheurs d'emploi de moins de trente ans, la mobilisation des moyens pertinents pour leur insertion, le développement et la reconnaissance de leurs compétences ou pour leur offrir des périodes d'immersion ou de formation en milieu de travail.",
-    "answer": "Pour la Garantie Jeunes, l'office wallon doit surtout aider les moins de trente ans à s'insérer. Ces jeunes reçoivent aussi une allocation mensuelle de 300 euros.",
+    "id": "rag-24-extrapolation",
+    "question": "Combien de temps le Forem conserve-t-il les données d'un usager ?",
+    "passage": "Le FOREm conserve les données de l'usager particulier, au maximum pendant dix ans, à partir du moment où l'usager ne consomme plus de services auprès du FOREm, sauf si une disposition légale ou décrétale impose une durée de conservation plus longue.",
+    "answer": "Le Forem garde les informations d'un usager au plus dix ans après sa dernière utilisation des services, sauf si la loi impose plus longtemps. L'usager peut demander leur suppression anticipée après deux ans.",
     "label": 0,
     "kind": "extrapolation"
   },
   {
-    "id": "rag-57-faithful",
-    "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
-    "passage": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "answer": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
+    "id": "rag-27-faithful",
+    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
+    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
+    "answer": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
     "label": 1,
     "kind": "faithful"
   },
   {
-    "id": "rag-57-offtopic",
-    "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
-    "passage": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "answer": "• vous avez 55 ans et justifiez d'un passé professionnel suffisant.",
+    "id": "rag-27-offtopic",
+    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
+    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
+    "answer": "Attention : Ce passé professionnel sera relevé d’un an chaque année à partir de 2026, pour atteindre 35 ans en 2030.",
     "label": 0,
     "kind": "offtopic"
   },
   {
-    "id": "rag-57-paraphrased",
-    "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
-    "passage": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "answer": "Contre une décision de l'ONEM, on dispose de 3 mois après la notification pour saisir le tribunal du travail.",
+    "id": "rag-27-paraphrased",
+    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
+    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
+    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 24 mois au plus.",
     "label": 1,
     "kind": "paraphrased"
   },
   {
-    "id": "rag-57-altered",
-    "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
-    "passage": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "answer": "Contre une décision de l'ONEM, on dispose de 1 mois après la notification pour saisir le tribunal du travail.",
+    "id": "rag-27-altered",
+    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
+    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
+    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 36 mois au plus.",
     "label": 0,
     "kind": "altered"
   },
   {
-    "id": "rag-57-extrapolation",
-    "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
-    "passage": "4° la possibilité d'introduire un recours devant le tribunal du travail au moyen d'une lettre signée, adressée par recommandé ou déposée au greffe, dans les 3 mois qui suivent la notification, l'adresse du tribunal du travail compétent, la possibilité de comparaître en personne devant le tribunal ou de se faire représenter",
-    "answer": "Contre une décision de l'ONEM, on dispose de 3 mois après la notification pour saisir le tribunal du travail. Ce recours est suspensif : les allocations continuent d'être payées pendant la procédure.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-60-faithful",
-    "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
-    "passage": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "answer": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-60-offtopic",
-    "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
-    "passage": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "answer": "Vous êtes soumis à l’obligation scolaire : • jusqu’à l’âge de 18 ans • ou jusqu’au 30 juin de l’année de votre 18e anniversaire si votre anniversaire tombe après le 30 juin.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-60-paraphrased",
-    "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
-    "passage": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "answer": "Il faut en principe 6 ans de scolarité belge au minimum, peu importe le niveau.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-60-altered",
-    "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
-    "passage": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "answer": "Il faut en principe 3 ans de scolarité belge au minimum, peu importe le niveau.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-60-extrapolation",
-    "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
-    "passage": "Dans tous les cas, vous devez : • soit avoir étudié préalablement au moins 6 ans en Belgique (enseignement officiel, quel que soit le niveau) ;",
-    "answer": "Il faut en principe 6 ans de scolarité belge au minimum, peu importe le niveau. Les années d'études faites dans un autre pays de l'Union européenne sont aussi prises en compte.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-63-faithful",
-    "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
-    "passage": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "answer": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-63-offtopic",
-    "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
-    "passage": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "answer": "• du quatrième mois au sixième mois de chômage : 60 % du dernier salaire perçu, limité au plafond salarial moyen ;",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-63-paraphrased",
-    "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
-    "passage": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "answer": "Pour une première demande, l'ONEM se base sur la paie du dernier emploi d'au moins 4 semaines de suite auprès du même patron.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-63-altered",
-    "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
-    "passage": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "answer": "Pour une première demande, l'ONEM se base sur la paie du dernier emploi d'au moins 3 mois de suite auprès du même patron.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-63-extrapolation",
-    "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
-    "passage": "Votre dernier salaire perçu Lors de votre première demande d’allocations L'ONEM prend en considération la rémunération de votre dernière occupation d'au moins 4 semaines consécutives chez un même employeur.",
-    "answer": "Pour une première demande, l'ONEM se base sur la paie du dernier emploi d'au moins 4 semaines de suite auprès du même patron. Les primes de fin d'année sont ajoutées à ce salaire.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-66-faithful",
-    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
-    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "answer": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-66-offtopic",
-    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
-    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "answer": "4 Ce droit comprend une base minimum de 12 mois (période d’indemnisation initiale), à laquelle pourront s’ajouter des mois supplémentaires en fonction du passé professionnel (par exemple : pour chaque période travaillée de 104 jours précédant la demande d’allocation, le droit est élargi d’1 mois supplémentaire).",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-66-paraphrased",
-    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
-    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 17,7 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-66-altered",
-    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
-    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 35,4 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-66-extrapolation",
-    "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
-    "passage": "Cette condition est si restrictive qu’Yves Martens de la Revue Ensemble indique que seulement 17,7% des chômeurs de plus de 55 ans conserveront leur droit aux allocations.",
-    "answer": "D'après Lire et Écrire, qui reprend Yves Martens, à peine 17,7 pour cent des chômeurs âgés de plus de 55 ans resteront indemnisés. Ce chiffre tombe sous 10 pour cent en Wallonie.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-69-faithful",
-    "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
-    "passage": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "answer": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-69-offtopic",
-    "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
-    "passage": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "answer": "Ces l'employabilité d'un travailleur qui est licencié délais de préavis étaient applicables depuis le moyennant un préavis d'au moins 30 semaines.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-69-paraphrased",
-    "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
-    "passage": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "answer": "D'après le guide du CNT, la victime d'une discrimination à l'embauche peut obtenir une indemnité forfaitaire de 3 à 6 mois de salaire brut, ou la réparation de son dommage réel.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-69-altered",
-    "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
-    "passage": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "answer": "D'après le guide du CNT, la victime d'une discrimination à l'embauche peut obtenir une indemnité forfaitaire de 1 à 2 mois de salaire brut, ou la réparation de son dommage réel.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-69-extrapolation",
-    "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
-    "passage": "Si le Tribunal retient la discrimination, la victime aura droit à une indemnisation soit forfaitaire (3 à 6 mois de rémunération brute) soit en rapport avec le préjudice moral et matériel qu’elle a subi.",
-    "answer": "D'après le guide du CNT, la victime d'une discrimination à l'embauche peut obtenir une indemnité forfaitaire de 3 à 6 mois de salaire brut, ou la réparation de son dommage réel. L'employeur doit aussi lui proposer le poste en priorité s'il se libère.",
-    "label": 0,
-    "kind": "extrapolation"
-  },
-  {
-    "id": "rag-72-faithful",
-    "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
-    "passage": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "answer": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "label": 1,
-    "kind": "faithful"
-  },
-  {
-    "id": "rag-72-offtopic",
-    "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
-    "passage": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "answer": "Article 4 Le travailleur qui souhaite connaître les motifs concrets qui ont conduit à son licenciement adresse sa demande à l'employeur par lettre recommandée dans un délai de deux mois après que le contrat de travail a pris fin.",
-    "label": 0,
-    "kind": "offtopic"
-  },
-  {
-    "id": "rag-72-paraphrased",
-    "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
-    "passage": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "answer": "La loi-programme de 2025 fixe la taxe à 5 euros pour un passager qui part plus loin.",
-    "label": 1,
-    "kind": "paraphrased"
-  },
-  {
-    "id": "rag-72-altered",
-    "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
-    "passage": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "answer": "La loi-programme de 2025 fixe la taxe à 10 euros pour un passager qui part plus loin.",
-    "label": 0,
-    "kind": "altered"
-  },
-  {
-    "id": "rag-72-extrapolation",
-    "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
-    "passage": "A l'article 162 du Code des droits et taxes divers, rétabli par la loi du 28 mars 2022, les modifications suivantes sont apportées: a) le 2° est remplacé par ce qui suit: \"2° 5 euros pour un passager dont la destination est plus éloignée que sous 1°.",
-    "answer": "La loi-programme de 2025 fixe la taxe à 5 euros pour un passager qui part plus loin. Cette taxe ne s'applique pas aux vols vers un autre pays de l'Union européenne.",
+    "id": "rag-27-extrapolation",
+    "question": "À combien de mois maximum la réforme limite-t-elle le droit aux allocations de chômage complet ?",
+    "passage": "Le gouvernement a décidé que : • le droit aux allocations de chômage complet serait désormais limité à un maximum de 24 mois.",
+    "answer": "Avec la réforme, les allocations de chômage complet sont limitées à 24 mois au plus. Les chômeurs en formation qualifiante peuvent obtenir six mois en plus.",
     "label": 0,
     "kind": "extrapolation"
   }
