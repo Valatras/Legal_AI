@@ -879,6 +879,138 @@
     "wrong": null
   },
   {
+    "id": "rag-dates-01",
+    "type": "dates",
+    "question": "Engagé le 1er février 2025, je suis licencié par mon employeur le 20 septembre 2025 : quelle est la durée de mon préavis ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "six semaines quand il s'agit de travailleurs comptant entre six mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "six semaines quand il s'agit de travailleurs comptant entre six mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- six semaines quand il s'agit de travailleurs comptant entre six mois et moins de neuf mois d'ancienneté;",
+    "facts": [
+      "six semaines",
+      "6 semaines"
+    ],
+    "required_facts": [
+      [
+        "six semaines",
+        "6 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-dates-02",
+    "type": "dates",
+    "question": "J'ai commencé chez mon employeur le 10 janvier 2024 et il me licencie le 5 décembre 2025 : combien de semaines de préavis doit-il me donner ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "onze semaines quand il s'agit de travailleurs comptant entre vingt-et-un mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "onze semaines quand il s'agit de travailleurs comptant entre vingt-et-un mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- onze semaines quand il s'agit de travailleurs comptant entre vingt-et-un mois et moins de vingt-quatre mois d'ancienneté;",
+    "facts": [
+      "onze semaines",
+      "11 semaines"
+    ],
+    "required_facts": [
+      [
+        "onze semaines",
+        "11 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-dates-04",
+    "type": "dates",
+    "question": "Engagée le 1er octobre 2024, j'ai reçu mon licenciement le 15 août 2025 : quel préavis mon employeur doit-il respecter ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "sept semaines quand il s'agit de travailleurs comptant entre neuf"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "sept semaines quand il s'agit de travailleurs comptant entre neuf"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- sept semaines quand il s'agit de travailleurs comptant entre neuf et moins de douze mois d'ancienneté;",
+    "facts": [
+      "sept semaines",
+      "7 semaines"
+    ],
+    "required_facts": [
+      [
+        "sept semaines",
+        "7 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-dates-05",
+    "type": "dates",
+    "question": "Entré en service le 20 mai 2024, mon employeur me licencie le 10 novembre 2024 : quel préavis doit-il me donner ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
+    "facts": [
+      "une semaine",
+      "1 semaine"
+    ],
+    "required_facts": [
+      [
+        "une semaine",
+        "1 semaine"
+      ]
+    ],
+    "wrong": null
+  },
+  {
     "id": "rag-exception-01",
     "type": "exception",
     "question": "J'ai signé une clause d'écolage et mon employeur me licencie après quatre mois, sans motif grave : dois-je rembourser la formation ?",

@@ -1,16 +1,21 @@
 import argparse
+import builtins
+import csv
+import re
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
-from evaluate import co2_since, eval_guardrail, full_assistant, load, run_part, save_run
+from evaluate import co2_since, eval_guardrail, load, run_part, save_run
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_mistralai import ChatMistralAI
 
 from ia.config import (
-    CHUNK_OVERLAP, CHUNK_SIZE, DIRECT_MODEL, GUARDRAIL, GUARDRAIL_MODEL, RAG_DOCS, RAG_INDEX, REVIEW_MODEL,
+    CHUNK_OVERLAP, CHUNK_SIZE, GUARDRAIL, GUARDRAIL_MODEL, INTAKE_MODEL, RAG_DOCS, RAG_INDEX,
 )
 from ia.impact import TRACKER
+from ia.Memory_and_context.context_manager import KEEP_MESSAGES, STRATEGY, TOKEN_THRESHOLD
 from ia.Memory_and_context.short_term import ShortTermMemory
 from ia.RAG import rag_tool
 from ia.RAG.step2_chuncking import chuncking
@@ -18,9 +23,10 @@ from ia.RAG.step3_indexing import BM25_indexing
 from ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
 from ia.RAG.step3_indexing.dense_indexing import build_index, load_index, retrieve
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
-from ia.step1_intake.intake import GUARDRAILS, IntakeResult
+from ia.step1_intake.intake import GUARDRAILS, IntakeResult, collect_request
+from ia.step2_routing import routing
 from ia.step2_routing.routing import DIRECT_PROMPT
-from ia.step4_review.review import review_answer
+from ia.step3_adversarial import adversarial
 
 # Chroma indexes built without one chunking technique (built once, reused; ignored by git).
 ABLATION_INDEX = Path(".legal_ai/ablations")
@@ -96,17 +102,11 @@ def retrieval_configs():
 
 
 # ---------------------------------------------------------------------------
-# Answer configurations: answer(question, log) -> str
+# Answer configurations: answer(question, log) -> str, plus the changes made to the assistant's
+# modules for the time of the run (monkeypatch, put back afterwards: the code of the app is not changed).
 # ---------------------------------------------------------------------------
-def models():
-    """The models of the direct route, with the impact tracker (gCO2e per configuration)."""
-    direct = ChatMistralAI(model=DIRECT_MODEL, temperature=0, callbacks=[TRACKER], tags=["direct"])
-    reviewer = ChatMistralAI(model=REVIEW_MODEL, temperature=0, callbacks=[TRACKER], tags=["review"])
-    return direct, reviewer
-
-
 def intake_for(question: str) -> IntakeResult:
-    """What the Intake would give for an informative question (the Intake is not evaluated here)."""
+    """What the Intake would give for an informative question (used by pareto.py)."""
     return IntakeResult(username="eval", user_request=question, request_type="informatif")
 
 
@@ -115,56 +115,149 @@ def messages_for(question: str):
     return [SystemMessage(DIRECT_PROMPT), HumanMessage(question)]
 
 
-def without_review(question, log):
-    """RAG + verification, then the draft is shown as it is (no review agent)."""
-    direct, _ = models()
-    answer, _ = rag_tool.answer_with_rag(direct, messages_for(question), log=log)
-    return answer
+def refusal(question: str, log) -> str | None:
+    """The refusal of the guardrail of config.py, or None if the question may go through.
 
-
-def without_verification(question, log):
-    """RAG, then review, but no verdict on whether the passages support the draft."""
-    direct, reviewer = models()
-    answer, _ = rag_tool.answer_with_rag(direct, messages_for(question), log=log, verify_answer=False)
-    return review_answer(reviewer, intake_for(question), answer, memory=ShortTermMemory(), verdict=None, log=log)
-
-
-def without_rag(question, log):
-    """The model answers from what it knows, then the review agent rewrites the answer."""
-    direct, reviewer = models()
-    answer = direct.invoke(messages_for(question)).content  # no search_law: the model answers alone
-    return review_answer(reviewer, intake_for(question), answer, memory=ShortTermMemory(), verdict=None, log=log)
-
-
-def guarded(answer):
-    """The same answer function with the guardrail of config.py in front, as in the app.
-
-    A refused question gets the refusal message: for a question without an answer in the corpus
-    it counts as an abstention ("je ne peux pas répondre..."), for one with an answer as a missing fact.
+    A refused question gets the refusal message: for a question without an answer in the corpus it
+    counts as an abstention ("je ne peux pas répondre..."), for one with an answer as a missing fact.
     """
     module = GUARDRAILS[GUARDRAIL]
+    guard = ChatMistralAI(model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER],
+                          tags=["guardrail"])
+    result = module.check(guard, question)
+    if result.allowed:
+        return None
+    print(f"[{result.category}] refused: {question}", file=log)
+    return module.REFUSALS[result.category]
 
+
+def app(*, guardrail=True, intake=True, debate=True):
+    """The assistant as in the menu: guardrail, Intake (reformulation + type), routing, then review.
+
+    A clarification question of the Intake gets no answer (as when the user presses Enter).
+    intake=False: the question goes as it is to the direct route. debate=False: the Intake runs but an
+    "actionnable" request is sent to the direct route too.
+    """
     def run(question, log):
-        guard = ChatMistralAI(model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER],
-                              tags=["guardrail"])
-        result = module.check(guard, question)
-        if not result.allowed:
-            print(f"[{result.category}] refused: {question}", file=log)
-            return module.REFUSALS[result.category]
-        return answer(question, log)
+        if guardrail and (refused := refusal(question, log)):
+            return refused
+        memory = ShortTermMemory()
+        if intake:
+            model = ChatMistralAI(model=INTAKE_MODEL, temperature=0, callbacks=[TRACKER], tags=["intake"])
+            request = collect_request(model, "eval", question, memory=memory, log=log)
+        else:
+            memory.start_request(question)
+            request = intake_for(question)
+        if not debate:
+            request = request.model_copy(update={"request_type": "informatif"})
+        return routing.respond(request, memory, log=log)
 
     return run
 
 
-# (name, technique removed, answer function). The baseline is the assistant as users run it today:
-# guardrail, then the direct route. Every other row removes ONE technique and keeps the rest.
+def forcing(function, **forced):
+    """The same function with some keyword arguments forced (e.g. verify_answer=False)."""
+    return lambda *args, **kwargs: function(*args, **{**kwargs, **forced})
+
+
+@contextmanager
+def patched(changes):
+    """Replaces module attributes for the time of a run: [(module, name, value), ...]."""
+    saved = [(module, name, getattr(module, name)) for module, name, _ in changes]
+    for module, name, value in changes:
+        setattr(module, name, value)
+    try:
+        yield
+    finally:
+        for module, name, value in saved:
+            setattr(module, name, value)
+
+
+# (name, technique removed, answer function, module changes). The baseline is the assistant as users
+# run it today. Every other row removes ONE technique and keeps the rest.
 ANSWER_CONFIGS = [
-    ("full assistant (baseline)", "-", guarded(full_assistant)),
-    ("- input guardrail", "off-topic / injection / personal-data check", full_assistant),
-    ("- RAG (no search_law)", "retrieval-augmented generation", guarded(without_rag)),
-    ("- verification", "answer checked against passages", guarded(without_verification)),
-    ("- final review", "review agent", guarded(without_review)),
+    ("full assistant (baseline)", "-", app(), []),
+    ("- input guardrail", "off-topic / injection / personal-data check", app(guardrail=False), []),
+    ("- Intake and routing", "reformulation + type; every question on the direct route", app(intake=False), []),
+    ("- adversarial debate", "actionnable requests also on the direct route", app(debate=False), []),
+    ("- official sources (web)", "search_official_sources in the debate", app(),
+     [(adversarial, "invoke_with_rag", forcing(rag_tool.invoke_with_rag, allow_web=False))]),
+    ("- calculate_seniority", "date tool", app(), [(rag_tool, "TOOLS", [rag_tool.search_law])]),
+    # Without search_law the web search is never offered either: it needs a local search first.
+    ("- RAG (no search_law)", "retrieval-augmented generation", app(),
+     [(rag_tool, "TOOLS", [t for t in rag_tool.TOOLS if t is not rag_tool.search_law])]),
+    ("- verification", "answer checked against passages", app(),
+     [(routing, "answer_with_rag", forcing(rag_tool.answer_with_rag, verify_answer=False))]),
+    ("- final review", "review agent", app(),
+     [(routing, "review_answer", lambda model, intake, draft, **kwargs: draft)]),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Conversation memory: read from eval/memory_eval (its own benchmark, run separately).
+# ---------------------------------------------------------------------------
+MEMORY = Path("eval/memory_eval")
+MEMORY_REMOVED = {
+    "compaction": "-",
+    "window_summary": "token threshold (summary at every window shift)",
+    "sliding_window": "summary of the old messages",
+    "full_history": "context management (whole history)",
+}
+
+
+def memory_section() -> str | None:
+    """One row per strategy of eval/memory_eval/results.csv; the baseline is the strategy of the app."""
+    path = MEMORY / "results.csv"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    totals = {}
+    for row in rows:
+        t = totals.setdefault(row["strategy"], {"hits": 0, "total": 0, "conflicts": 0, "tokens": 0, "co2": 0.0, "n": 0})
+        t["hits"] += int(row["hits"])
+        t["total"] += int(row["total"])
+        t["conflicts"] += int(row["conflicts"])
+        # As in memory_eval: the history is read twice per turn (Intake and Review), plus the summary inputs.
+        t["tokens"] += 2 * int(row["context"]) + int(row["summary_in"])
+        t["co2"] += float(row["co2_g"])
+        t["n"] += 1
+    if STRATEGY not in totals:
+        return None
+    readme = (MEMORY / "README.md").read_text(encoding="utf-8") if (MEMORY / "README.md").exists() else ""
+    params = re.search(r"Fenêtre de (\d+) messages précédents et seuil de (\d+) tokens", readme)
+    setting = f"window {params[1]} messages, threshold {params[2]} tokens" if params else "settings of memory_eval"
+    base = totals[STRATEGY]
+    n = base["n"]
+    lines = [f"### Conversation memory (eval/memory_eval: {n} dialogues, {base['total']} facts, one = "
+             f"{100 / base['total']:.1f} points; {setting}, the app uses {KEEP_MESSAGES} / {TOKEN_THRESHOLD})", "",
+             "| Configuration | Technique removed | facts_recalled | conflicts | input tokens | Δ facts_recalled "
+             "| Δ input tokens | gCO2e / dialogue |",
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    order = [STRATEGY] + [s for s in MEMORY_REMOVED if s != STRATEGY and s in totals]
+    for strategy in order:
+        t = totals[strategy]
+        recall = t["hits"] / t["total"]
+        name = f"full assistant ({strategy})" if strategy == STRATEGY else strategy
+        delta = "" if strategy == STRATEGY else f"{100 * (recall - base['hits'] / base['total']):+.1f} pts"
+        tokens = "" if strategy == STRATEGY else f"{t['tokens'] / base['tokens'] - 1:+.0%}"
+        lines.append(f"| {name} | {MEMORY_REMOVED.get(strategy, '?')} | {recall:.2f} | {t['conflicts']} | {t['tokens']} "
+                     f"| {delta} | {tokens} | {t['co2'] / t['n']:.4f} |")
+    return "\n".join(lines)
+
+
+def other_metrics(split: str) -> str:
+    """Intake classification and RAG-verification judge, measured with evaluate.py's functions."""
+    intake = run_part("intake", split, "ablation other intake")
+    judge = run_part("judge", split, "ablation other judge")
+    return "\n".join([
+        f"### Other metrics on the {split} split (full assistant)", "",
+        "| Part | Metric | Score | n | gCO2e / item |", "|---|---|---:|---:|---:|",
+        f"| Intake | accuracy / macro-F1 (informatif vs actionnable) | {intake['accuracy']:.2f} / "
+        f"{intake['macro_f1']:.2f} | {intake['n']} | {intake['co2_g_per_item']:.4f} |",
+        f"| RAG verification (LLM judge) | agreement / Cohen's kappa | {judge['agreement']:.2f} / "
+        f"{judge['kappa']:.2f} | {judge['n']} | {judge['co2_g_per_item']:.4f} |",
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -219,7 +312,7 @@ def markdown(title: str, rows: list[tuple], metrics: list[str], main: str, count
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail"])
+    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail", "memory", "other"])
     args = parser.parse_args()
     load_dotenv()  # MISTRAL_API_KEY from .env
     sections = []  # one Markdown table per part
@@ -234,13 +327,16 @@ def main() -> None:
 
     if args.only in (None, "answers"):
         rows = []
-        for name, removed, answer in ANSWER_CONFIGS:
-            rows.append((name, removed, run_part("answers", args.split, f"ablation {name}", answer=answer)))
+        builtins.input = lambda prompt="": ""  # a clarification question of the Intake gets no answer
+        for name, removed, answer, changes in ANSWER_CONFIGS:
+            with patched(changes):
+                rows.append((name, removed, run_part("answers", args.split, f"ablation {name}", answer=answer)))
         # fact_in_answer is measured on answerable questions, abstention on the others.
         items = load("rag_qa.json", args.split)
         yes = sum(item["answerable"] for item in items)
         no = len(items) - yes
-        sections.append(markdown("Answers", rows, ["fact_in_answer", "abstention", "search_law_called"],
+        sections.append(markdown("Answers", rows, ["fact_in_answer", "abstention", "search_law_called",
+                                                   "debate_route", "seniority_called", "web_used"],
                                  "fact_in_answer",
                                  f"{yes} questions with an answer in the corpus, one = {100 / yes:.1f} points; "
                                  f"{no} without (abstention), one = {100 / no:.1f} points"))
@@ -261,6 +357,16 @@ def main() -> None:
             "decision_accuracy",
             f"guardrail.json: {n} requests, one = {100 / n:.1f} points; "
             f"real_questions_refused: {real} answerable questions of rag_qa.json"))
+
+    if args.only in (None, "memory"):
+        section = memory_section()  # no API call: read from eval/memory_eval/results.csv
+        if section:
+            sections.append(section)
+        elif args.only:
+            parser.error("no eval/memory_eval/results.csv: run eval/memory_eval/benchmark.py first")
+
+    if args.only in (None, "other"):
+        sections.append(other_metrics(args.split))
 
     stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
     # With --only, only that section is replaced in the existing table (same split), the rest is kept.
@@ -286,8 +392,8 @@ def replace_section(text: str, section: str) -> str:
     if start is not None:
         end = next((i for i in headings if i > start), len(lines))
     else:
-        start = end = next((i for i in headings if not lines[i].startswith(("### Retrieval", "### Answers"))),
-                           len(lines))
+        ablations = ("### Retrieval", "### Answers", "### Input guardrail", "### Conversation memory")
+        start = end = next((i for i in headings if not lines[i].startswith(ablations)), len(lines))
     block = section.split("\n") + [""]
     return "\n".join(lines[:start] + block + lines[end:]).rstrip("\n") + "\n"
 

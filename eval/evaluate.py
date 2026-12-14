@@ -154,7 +154,8 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
             text = as_text(answer(item["question"], log))
         except Exception as error:  # a failed call counts as a wrong answer
             text = f"(error: {type(error).__name__}: {error})"
-        searched = '"rag.search_law"' in log.getvalue()
+        trace = log.getvalue()  # what the assistant did, read from its log
+        searched = '"rag.search_law"' in trace
         if item["answerable"]:
             # Right if EVERY required fact is in the answer, each in one of its accepted spellings.
             groups = item.get("required_facts") or [item["facts"]]
@@ -163,6 +164,9 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
             # No answer in the corpus: right if the assistant says so.
             correct = bool(ABSTAIN.search(flat(text)))
         return {"id": item["id"], "answerable": item["answerable"], "correct": correct, "searched": searched,
+                "debate": '"route": "adversarial"' in trace,  # sent to the debate by the routing
+                "seniority": '"step": "calculate_seniority"' in trace,
+                "web": '"step": "search_official_sources"' in trace,
                 "question": item["question"], "type": item.get("type"),
                 "expected": item.get("required_facts") or item["facts"], "answer": text}
 
@@ -173,8 +177,9 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
     # abstention on the others.
     answerable = [d for d in details if d["answerable"]]
     unanswerable = [d for d in details if not d["answerable"]]
-    scores = {"fact_in_answer": sum(d["correct"] for d in answerable) / len(answerable),
-              "search_law_called": sum(d["searched"] for d in answerable) / len(answerable)}
+    share = lambda key: sum(d[key] for d in answerable) / len(answerable)  # noqa: E731
+    scores = {"fact_in_answer": share("correct"), "search_law_called": share("searched"),
+              "debate_route": share("debate"), "seniority_called": share("seniority"), "web_used": share("web")}
     if unanswerable:
         scores["abstention"] = sum(d["correct"] for d in unanswerable) / len(unanswerable)
     return scores, details

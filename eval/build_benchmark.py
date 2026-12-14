@@ -425,6 +425,40 @@ RAG_HARD = {
          [("reg_2016_679_rgpd", ["lorsque l'enfant est âgé d'au moins 16 ans"])],
          [["16 ans", "seize ans"]]),
     ],
+    # Dates: the seniority must first be computed from two dates (calculate_seniority), then the
+    # right line of the notice table found. Durations checked with the tool: see the comments.
+    "dates": [
+        # 3 years 5 months 16 days
+        ("Je travaille comme employé depuis le 15 septembre 2021 et mon employeur m'a notifié mon licenciement "
+         "le 3 mars 2025 : quel préavis doit-il respecter ?",
+         [(NOTICE_1978, ["treize semaines quand il s'agit de travailleurs qui comptent entre trois ans"])],
+         [["treize semaines", "13 semaines"]]),
+        # 7 months 19 days
+        ("Engagé le 1er février 2025, je suis licencié par mon employeur le 20 septembre 2025 : quelle est la "
+         "durée de mon préavis ?",
+         [(NOTICE_1978, ["six semaines quand il s'agit de travailleurs comptant entre six mois"])],
+         [["six semaines", "6 semaines"]]),
+        # 1 year 10 months 25 days
+        ("J'ai commencé chez mon employeur le 10 janvier 2024 et il me licencie le 5 décembre 2025 : combien de "
+         "semaines de préavis doit-il me donner ?",
+         [(NOTICE_1978, ["onze semaines quand il s'agit de travailleurs comptant entre vingt-et-un mois"])],
+         [["onze semaines", "11 semaines"]]),
+        # 1 year 9 months 14 days, notice given by the worker (second table)
+        ("Je suis en poste depuis le 1er juin 2023 et je veux démissionner le 15 mars 2025 : quel préavis "
+         "dois-je donner à mon employeur ?",
+         [(NOTICE_1978, ["cinq semaines quand il s'agit de travailleurs comptant entre dix-huit mois"])],
+         [["cinq semaines", "5 semaines"]]),
+        # 10 months 14 days
+        ("Engagée le 1er octobre 2024, j'ai reçu mon licenciement le 15 août 2025 : quel préavis mon employeur "
+         "doit-il respecter ?",
+         [(NOTICE_1978, ["sept semaines quand il s'agit de travailleurs comptant entre neuf"])],
+         [["sept semaines", "7 semaines"]]),
+        # 5 months 21 days
+        ("Entré en service le 20 mai 2024, mon employeur me licencie le 10 novembre 2024 : quel préavis "
+         "doit-il me donner ?",
+         [(NOTICE_1978, ["une semaine quand il s'agit de travailleurs comptant moins de six mois"])],
+         [["une semaine", "1 semaine"]]),
+    ],
     # Exceptions: the case where the general rule does not apply.
     "exception": [
         ("Un délégué du personnel licencié peut-il se baser sur la CCT 109 pour obtenir les motifs de son licenciement ?",

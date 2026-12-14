@@ -59,6 +59,10 @@ def search_law(question: str) -> str:
     )
 
 
+# Local tools the agents may always call (eval/ablations.py removes one to measure its effect).
+TOOLS = [search_law, calculate_seniority]
+
+
 # Prompt of the verification call (in French, like the answers).
 VERIFY_PROMPT = (
     "Tu vérifies une réponse juridique. Pour chaque affirmation importante de la réponse, "
@@ -100,7 +104,7 @@ def answer_with_rag(
     """Exécute les outils autorisés et conserve les passages locaux pour la vérification."""
     record(log, step, event="input",
            messages=[{"role": message.type, "content": message.content} for message in messages])
-    tools = [search_law, calculate_seniority]
+    tools = list(TOOLS)
     passages = []
     local_question = None
     web_checked = False

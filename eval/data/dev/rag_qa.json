@@ -483,6 +483,72 @@
     "wrong": null
   },
   {
+    "id": "rag-dates-00",
+    "type": "dates",
+    "question": "Je travaille comme employé depuis le 15 septembre 2021 et mon employeur m'a notifié mon licenciement le 3 mars 2025 : quel préavis doit-il respecter ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "treize semaines quand il s'agit de travailleurs qui comptent entre trois ans"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "treize semaines quand il s'agit de travailleurs qui comptent entre trois ans"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- treize semaines quand il s'agit de travailleurs qui comptent entre trois ans et moins de quatre ans d'ancienneté;",
+    "facts": [
+      "treize semaines",
+      "13 semaines"
+    ],
+    "required_facts": [
+      [
+        "treize semaines",
+        "13 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-dates-03",
+    "type": "dates",
+    "question": "Je suis en poste depuis le 1er juin 2023 et je veux démissionner le 15 mars 2025 : quel préavis dois-je donner à mon employeur ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "cinq semaines quand il s'agit de travailleurs comptant entre dix-huit mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "cinq semaines quand il s'agit de travailleurs comptant entre dix-huit mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- cinq semaines quand il s'agit de travailleurs comptant entre dix-huit mois et moins de vingt-quatre mois d'ancienneté;",
+    "facts": [
+      "cinq semaines",
+      "5 semaines"
+    ],
+    "required_facts": [
+      [
+        "cinq semaines",
+        "5 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
     "id": "rag-exception-00",
     "type": "exception",
     "question": "Un délégué du personnel licencié peut-il se baser sur la CCT 109 pour obtenir les motifs de son licenciement ?",
