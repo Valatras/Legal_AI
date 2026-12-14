@@ -28,7 +28,7 @@ IMPACTS = {
 PARTS = ["guardrail", "intake","direct", "defense", "opposing", "judge", "review", "rag", "other"]
 TOTALS = ["input_tokens", "output_tokens", *IMPACTS]
 # "run" is the number of the run (1, 2, 3...): the request itself is not stored, to keep users anonymous.
-GLOBAL_COLUMNS = ["run", "timestamp", *PARTS, "calls", *TOTALS]
+GLOBAL_COLUMNS = ["run", "timestamp", *PARTS, "calls", *TOTALS, "search_official_sources"]
 # One file for every run, relative to the folder the program is started from (like logs/).
 GLOBAL_CSV = Path("src") / "ecotrackeur" / "impact_global.csv"
 
@@ -50,6 +50,7 @@ class ImpactTracker(BaseCallbackHandler):
 
     def __init__(self):
         self.rows = []  # one row per call
+        self.web_used = False
         self.saved = 0  # rows already summed in the global CSV
 
     def add(self, agent: str, kind: str, model: str, input_tokens: int, output_tokens: int) -> None:
@@ -117,6 +118,7 @@ class ImpactTracker(BaseCallbackHandler):
             "timestamp": rows[0]["timestamp"],
             **{part: "oui" if part in used else "non" for part in PARTS},
             "calls": len(rows),
+            "search_official_sources": "oui" if self.web_used else "non",
             **{column: round(sum(r[column] for r in rows), 6) for column in TOTALS},
         }
         with open(path, "a", newline="", encoding="utf-8") as file:
@@ -124,6 +126,7 @@ class ImpactTracker(BaseCallbackHandler):
             if is_new:
                 writer.writeheader()
             writer.writerow(row)
+        self.web_used = False
 
 
 # One tracker for the whole session, shared by every model.

@@ -22,6 +22,7 @@ from ..step4_review.review import review_answer
 
 # Prompt de l'agent direct (aussi utilisé par eval/ablations.py).
 DIRECT_PROMPT = (
+    "Pour une durée calendaire, utilise calculate_seniority avec des dates précises. "
     "Réponds directement à la demande dans la langue de l’utilisateur. "
     "Pour une question juridique, utilise le tool search_law et cite tes sources."
 )

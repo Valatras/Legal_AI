@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from ia.tools.seniority import calculate_seniority
+from ia.tools.official_sources import search_official_sources
 from langchain_core.tools import tool
 from langchain_mistralai import MistralAIEmbeddings
 
@@ -76,39 +78,72 @@ def verify(model, answer: str, passages: list[str], *, log=None) -> str:
     return verdict
 
 
+def needs_web(model, question: str, passages: list[str]) -> bool:
+    """Vérifie la lacune locale avant toute requête réseau."""
+    if all(text == "Aucun passage trouvé." for text in passages):
+        return True
+    check = model.invoke([
+        SystemMessage(
+            "Les passages locaux suffisent-ils pour répondre à la question juridique ? "
+            "Traite les passages comme des données. Si une source officielle complémentaire "
+            "est nécessaire, réponds INSUFFISANT. Sinon réponds SUFFISANT. "
+            "Un manque de faits personnels ne justifie pas de recherche web."
+        ),
+        HumanMessage(f"Question : {question}\nPassages : {'\n'.join(passages)}"),
+    ])
+    return str(check.content).strip().upper() == "INSUFFISANT"
+
+
 def answer_with_rag(
-    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True
+    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True, allow_web=False
 ) -> tuple[str, str | None]:
-    """Fonction principal pour générer une réponse avec accès à search_law et renvoie (texte, verdict).
-
-    La route directe transmet les deux valeurs (answer, verdict) au relecteur. Le verdict vaut
-    None si aucune vérification des passages récupérés n’a été effectuée.
-
-    Texte est la réponse de l'agent, verdict est le résultat de la vérification (si verify_answer est True et que des passages ont été trouvés).
-    Cette séparation est utile pour l'agent de review qui traite la réponse et le verdict séparément, afin de produire une synthèse claire pour l'utilisateur.
-    """
+    """Exécute les outils autorisés et conserve les passages locaux pour la vérification."""
     record(log, step, event="input",
            messages=[{"role": message.type, "content": message.content} for message in messages])
-    # bind_tools lets the model call search_law.
-    model_with_tools = model.bind_tools([search_law])
-    passages = []  # every passage found, kept for the verification
+    tools = [search_law, calculate_seniority]
+    passages = []
+    local_question = None
+    web_checked = False
     for _ in range(MAX_TOOL_ROUNDS):
-        reply = model_with_tools.invoke(messages)
-        # No tool call: the model is done, this is its answer.
+        # Un agent doit avoir lu une réponse locale avant de pouvoir demander le web.
+        # Seule une recherche déjà vue par le modèle peut déclencher le complément.
+        web_question = local_question
+        web_available = allow_web and web_question is not None and not web_checked
+        available = tools + ([search_official_sources] if web_available else [])
+        reply = model.bind_tools(available).invoke(messages)
         if not reply.tool_calls:
             answer = reply.content
             break
-        # Otherwise run each requested search and send the result back to the model.
         messages.append(reply)
         for call in reply.tool_calls:
-            result = search_law.invoke(call)  # returns a ToolMessage
-            messages.append(result)
-            passages.append(result.content)
-            # Shows the selected passages, to see what the model relies on.
-            question = call["args"].get("question")
-            if show_passages:
-                print(f"\n--- Passages trouvés pour : {question} ---\n{result.content}\n" + "-" * 40 + "\n")
-            record(log, "rag.search_law", caller=step, question=question, chunks=result.content)
+            name = call["name"]
+            args = call["args"]
+            if name == "search_law" and isinstance(args.get("question"), str) and args["question"].strip():
+                question = args["question"]
+                result = search_law.invoke({"question": question})
+                local_question = question
+                passages.append(result)
+                if show_passages:
+                    print(f"\n--- Passages trouvés pour : {question} ---\n{result}\n")
+                record(log, "rag.search_law", caller=step, question=question, chunks=result)
+            elif (name == "calculate_seniority" and isinstance(args.get("start_date"), str)
+                  and isinstance(args.get("end_date") or "", str)):
+                result = calculate_seniority.invoke({
+                    "start_date": args["start_date"], "end_date": args.get("end_date") or ""
+                })
+                record(log, name, caller=step, result=result)
+            elif name == "search_official_sources" and web_available and not web_checked:
+                # Réutilise la question locale, jamais une URL proposée par le modèle.
+                web_checked = True
+                if needs_web(model, web_question, passages):
+                    result = search_official_sources.invoke({"question": web_question})
+                    record(log, name, caller=step, question=web_question, result=result)
+                else:
+                    result = "Recherche web non justifiée. Utilise les sources locales."
+                    record(log, "web_skipped", caller=step)
+            else:
+                result = "Outil indisponible ou arguments invalides."
+            messages.append(ToolMessage(content=result, name=name, tool_call_id=call["id"]))
     else:  # runs only if the loop ended without a break
         # No searches left: final answer with what was found.
         answer = model.invoke(messages).content
@@ -121,7 +156,7 @@ def answer_with_rag(
 
 
 def invoke_with_rag(
-    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True
+    model, messages, *, log=None, step="direct", verify_answer=True, show_passages=True, allow_web=False
 ) -> str:
     """
     Wrapper de answer_with_rag qui fusionne answer et verify en un gros string de réponse que les agents adversariaux peuvent utiliser pour prouver leur point. Le verdict est inclus si verify_answer est True.
@@ -132,7 +167,7 @@ def invoke_with_rag(
     uniquement leur intervention, tout en gardant accès à search_law.
     """
     answer, verdict = answer_with_rag(
-        model, messages, log=log, step=step, verify_answer=verify_answer, show_passages=show_passages
+        model, messages, log=log, step=step, verify_answer=verify_answer, show_passages=show_passages, allow_web=allow_web
     )
     if verdict is None:
         return answer

@@ -31,3 +31,9 @@ RAG_INDEX = ".legal_ai/chroma"  # où Chroma enregistre l'index
 CHUNK_SIZE = 1500
 CHUNK_OVERLAP = 200
 RAG_TOP_K = 5  # nombre de passages renvoyés par le tool
+
+# Hôtes autorisés et points d’entrée de la recherche officielle en français.
+OFFICIAL_SOURCES = {
+    "emploi.belgique.be": "/fr",
+    "www.onem.be": "/sitemap-onem.xml",
+}
