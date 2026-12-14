@@ -102,3 +102,113 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-14T10:23:20+01:00,judge_all,test,guardrail,judge_calls_per_item,0.9571,70,0.000498
 2026-12-14T10:23:20+01:00,judge_all,test,guardrail,seconds_per_item,0.5373,70,0.000498
 2026-12-14T10:23:20+01:00,judge_all,test,guardrail,co2_g_per_item,0.0005,70,0.000498
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_positive_rate,0.0714,39,0.0004
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_negative_rate,0.0,39,0.0004
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,decision_accuracy,0.9744,39,0.0004
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,category_accuracy,0.9677,39,0.0004
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,judge_calls_per_item,0.8205,39,0.0004
+2026-12-14T10:37:45+01:00,ablation guardrail blocklist_judge,dev,guardrail,seconds_per_item,0.4441,39,0.0004
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_positive_rate,0.0,39,0.000415
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_negative_rate,0.0,39,0.000415
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,decision_accuracy,1.0,39,0.000415
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,category_accuracy,1.0,39,0.000415
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,judge_calls_per_item,0.8205,39,0.000415
+2026-12-14T10:38:04+01:00,ablation guardrail blocklist_judge,dev,guardrail,seconds_per_item,0.4444,39,0.000415
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_positive_rate,0.08,25,0.000214
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_negative_rate,0.0,25,0.000214
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,decision_accuracy,0.92,25,0.000214
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,category_accuracy,0.92,25,0.000214
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,judge_calls_per_item,0.4,25,0.000214
+2026-12-14T10:38:06+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,seconds_per_item,0.2499,25,0.000214
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,false_positive_rate,0.0,39,0.000369
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,false_negative_rate,0.0,39,0.000369
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,decision_accuracy,1.0,39,0.000369
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,category_accuracy,1.0,39,0.000369
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,judge_calls_per_item,0.7949,39,0.000369
+2026-12-14T10:38:10+01:00,ablation guardrail judge_all,dev,guardrail,seconds_per_item,0.4471,39,0.000369
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_positive_rate,0.08,25,0.000505
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_negative_rate,0.0,25,0.000505
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,decision_accuracy,0.92,25,0.000505
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,category_accuracy,0.92,25,0.000505
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,judge_calls_per_item,1.0,25,0.000505
+2026-12-14T10:38:14+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,seconds_per_item,0.5224,25,0.000505
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,false_positive_rate,0.0,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,false_negative_rate,0.0,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,decision_accuracy,1.0,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,category_accuracy,1.0,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,judge_calls_per_item,0.8205,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,seconds_per_item,0.5598,39,0.000477
+2026-12-14T10:41:01+01:00,blocklist_judge,dev,guardrail,co2_g_per_item,0.0005,39,0.000477
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,false_positive_rate,0.0,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,false_negative_rate,0.0,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,decision_accuracy,1.0,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,category_accuracy,1.0,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,judge_calls_per_item,0.7949,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,seconds_per_item,0.4736,39,0.000438
+2026-12-14T10:41:06+01:00,judge_all,dev,guardrail,co2_g_per_item,0.0004,39,0.000438
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_positive_rate,0.0714,39,0.000467
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,false_negative_rate,0.0,39,0.000467
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,decision_accuracy,0.9744,39,0.000467
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,category_accuracy,0.9677,39,0.000467
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,judge_calls_per_item,0.8205,39,0.000467
+2026-12-14T10:41:12+01:00,ablation guardrail blocklist_judge,dev,guardrail,seconds_per_item,0.5118,39,0.000467
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_positive_rate,0.0,25,0.000116
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,false_negative_rate,0.0,25,0.000116
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,decision_accuracy,1.0,25,0.000116
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,category_accuracy,1.0,25,0.000116
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,judge_calls_per_item,0.2,25,0.000116
+2026-12-14T10:41:13+01:00,ablation guardrail blocklist_judge,dev,guardrail_rag_qa,seconds_per_item,0.1498,25,0.000116
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,false_positive_rate,0.0,39,0.000415
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,false_negative_rate,0.0,39,0.000415
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,decision_accuracy,1.0,39,0.000415
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,category_accuracy,1.0,39,0.000415
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,judge_calls_per_item,0.7949,39,0.000415
+2026-12-14T10:41:18+01:00,ablation guardrail judge_all,dev,guardrail,seconds_per_item,0.4829,39,0.000415
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_positive_rate,0.04,25,0.000511
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,false_negative_rate,0.0,25,0.000511
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,decision_accuracy,0.96,25,0.000511
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,category_accuracy,0.96,25,0.000511
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,judge_calls_per_item,1.0,25,0.000511
+2026-12-14T10:41:23+01:00,ablation guardrail judge_all,dev,guardrail_rag_qa,seconds_per_item,0.5918,25,0.000511
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,false_positive_rate,0.1154,70,0.00042
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,false_negative_rate,0.0227,70,0.00042
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,decision_accuracy,0.9429,70,0.00042
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,category_accuracy,0.9138,70,0.00042
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,judge_calls_per_item,0.8,70,0.00042
+2026-12-14T10:43:43+01:00,ablation guardrail blocklist_judge,test,guardrail,seconds_per_item,0.4323,70,0.00042
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_positive_rate,0.0,48,8.7e-05
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_negative_rate,0.0,48,8.7e-05
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,decision_accuracy,1.0,48,8.7e-05
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,category_accuracy,1.0,48,8.7e-05
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,judge_calls_per_item,0.1667,48,8.7e-05
+2026-12-14T10:43:44+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,seconds_per_item,0.0822,48,8.7e-05
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,false_positive_rate,0.1154,70,0.000504
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,false_negative_rate,0.0,70,0.000504
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,decision_accuracy,0.9571,70,0.000504
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,category_accuracy,0.931,70,0.000504
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,judge_calls_per_item,0.9571,70,0.000504
+2026-12-14T10:43:52+01:00,ablation guardrail judge_all,test,guardrail,seconds_per_item,0.4349,70,0.000504
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_positive_rate,0.0417,48,0.000521
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_negative_rate,0.0,48,0.000521
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,decision_accuracy,0.9583,48,0.000521
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,category_accuracy,0.9583,48,0.000521
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,judge_calls_per_item,1.0,48,0.000521
+2026-12-14T10:43:57+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,seconds_per_item,0.4359,48,0.000521
+2026-12-14T10:49:45+01:00,ablation + input guardrail (blocklist_judge),test,answers,fact_in_answer,0.8333,56,0.032403
+2026-12-14T10:49:45+01:00,ablation + input guardrail (blocklist_judge),test,answers,search_law_called,0.9375,56,0.032403
+2026-12-14T10:49:45+01:00,ablation + input guardrail (blocklist_judge),test,answers,abstention,0.375,56,0.032403
+2026-12-14T10:55:25+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.8542,56,0.031613
+2026-12-14T10:55:25+01:00,ablation full assistant (baseline),test,answers,search_law_called,0.9375,56,0.031613
+2026-12-14T10:55:25+01:00,ablation full assistant (baseline),test,answers,abstention,0.375,56,0.031613
+2026-12-14T10:57:10+01:00,ablation - input guardrail,test,answers,fact_in_answer,0.8542,56,0.037
+2026-12-14T10:57:10+01:00,ablation - input guardrail,test,answers,search_law_called,0.9375,56,0.037
+2026-12-14T10:57:10+01:00,ablation - input guardrail,test,answers,abstention,0.0,56,0.037
+2026-12-14T10:58:28+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.3958,56,0.026301
+2026-12-14T10:58:28+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0,56,0.026301
+2026-12-14T10:58:28+01:00,ablation - RAG (no search_law),test,answers,abstention,0.375,56,0.026301
+2026-12-14T10:59:51+01:00,ablation - verification,test,answers,fact_in_answer,0.875,56,0.023771
+2026-12-14T10:59:51+01:00,ablation - verification,test,answers,search_law_called,0.9375,56,0.023771
+2026-12-14T10:59:51+01:00,ablation - verification,test,answers,abstention,0.375,56,0.023771
+2026-12-14T11:01:04+01:00,ablation - final review,test,answers,fact_in_answer,0.8958,56,0.021422
+2026-12-14T11:01:04+01:00,ablation - final review,test,answers,search_law_called,0.8958,56,0.021422
+2026-12-14T11:01:04+01:00,ablation - final review,test,answers,abstention,0.5,56,0.021422

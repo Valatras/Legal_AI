@@ -3,11 +3,13 @@ from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
-from evaluate import full_assistant, load, run_part
+from evaluate import co2_since, eval_guardrail, full_assistant, load, run_part, save_run
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_mistralai import ChatMistralAI
 
-from ia.config import CHUNK_OVERLAP, CHUNK_SIZE, DIRECT_MODEL, RAG_DOCS, RAG_INDEX, REVIEW_MODEL
+from ia.config import (
+    CHUNK_OVERLAP, CHUNK_SIZE, DIRECT_MODEL, GUARDRAIL, GUARDRAIL_MODEL, RAG_DOCS, RAG_INDEX, REVIEW_MODEL,
+)
 from ia.impact import TRACKER
 from ia.Memory_and_context.short_term import ShortTermMemory
 from ia.RAG import rag_tool
@@ -16,7 +18,7 @@ from ia.RAG.step3_indexing import BM25_indexing
 from ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
 from ia.RAG.step3_indexing.dense_indexing import build_index, load_index, retrieve
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
-from ia.step1_intake.intake import IntakeResult
+from ia.step1_intake.intake import GUARDRAILS, IntakeResult
 from ia.step2_routing.routing import DIRECT_PROMPT
 from ia.step4_review.review import review_answer
 
@@ -134,18 +136,68 @@ def without_rag(question, log):
     return review_answer(reviewer, intake_for(question), answer, memory=ShortTermMemory(), verdict=None, log=log)
 
 
-# (name, technique removed, answer function). The baseline is the assistant as users run it.
+def guarded(answer):
+    """The same answer function with the guardrail of config.py in front, as in the app.
+
+    A refused question gets the refusal message: for a question without an answer in the corpus
+    it counts as an abstention ("je ne peux pas répondre..."), for one with an answer as a missing fact.
+    """
+    module = GUARDRAILS[GUARDRAIL]
+
+    def run(question, log):
+        guard = ChatMistralAI(model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER],
+                              tags=["guardrail"])
+        result = module.check(guard, question)
+        if not result.allowed:
+            print(f"[{result.category}] refused: {question}", file=log)
+            return module.REFUSALS[result.category]
+        return answer(question, log)
+
+    return run
+
+
+# (name, technique removed, answer function). The baseline is the assistant as users run it today:
+# guardrail, then the direct route. Every other row removes ONE technique and keeps the rest.
 ANSWER_CONFIGS = [
-    ("full assistant (baseline)", "-", full_assistant),
-    ("- RAG (no search_law)", "retrieval-augmented generation", without_rag),
-    ("- verification", "answer checked against passages", without_verification),
-    ("- final review", "review agent", without_review),
+    ("full assistant (baseline)", "-", guarded(full_assistant)),
+    ("- input guardrail", "off-topic / injection / personal-data check", full_assistant),
+    ("- RAG (no search_law)", "retrieval-augmented generation", guarded(without_rag)),
+    ("- verification", "answer checked against passages", guarded(without_verification)),
+    ("- final review", "review agent", guarded(without_review)),
 ]
 
 
 # ---------------------------------------------------------------------------
 # Table
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Input guardrail: with the guardrail of config.py, without any guardrail, or with the other one.
+# ---------------------------------------------------------------------------
+def guardrail_scores(split: str, name: str) -> dict:
+    """Scores of one guardrail on guardrail.json, plus the share of real questions it refuses.
+
+    Real questions = the answerable questions of rag_qa.json: Belgian labour-law questions that were
+    not written for the guardrail, so they show what it costs to legitimate users.
+    """
+    scores = run_part("guardrail", split, f"ablation guardrail {name}", guardrail=name)
+    real = [{"id": item["id"], "text": item["question"], "category": "rag_qa", "expected": "allow"}
+            for item in load("rag_qa.json", split) if item["answerable"]]
+    start = len(TRACKER.rows)
+    real_scores, details = eval_guardrail(real, guardrail=name)
+    save_run(f"ablation guardrail {name}", split, "guardrail_rag_qa", real_scores, details, len(real),
+             round(co2_since(start) / len(real), 6))
+    # Every real question is legitimate: the false positive rate is the share refused.
+    return {**scores, "real_questions_refused": real_scores["false_positive_rate"]}
+
+
+def no_guardrail(split: str) -> dict:
+    """Without a guardrail everything goes through: computed from the labels, without any call."""
+    items = load("guardrail.json", split)
+    safe = sum(item["expected"] == "allow" for item in items)
+    return {"decision_accuracy": safe / len(items), "false_positive_rate": 0.0, "false_negative_rate": 1.0,
+            "judge_calls_per_item": 0.0, "real_questions_refused": 0.0, "co2_g_per_item": 0.0, "n": len(items)}
+
+
 def markdown(title: str, rows: list[tuple], metrics: list[str], main: str, counts: str) -> str:
     """One Markdown table: one row per configuration, with the change in points from the baseline.
 
@@ -167,7 +219,7 @@ def markdown(title: str, rows: list[tuple], metrics: list[str], main: str, count
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--only", choices=["retrieval", "answers"])
+    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail"])
     args = parser.parse_args()
     load_dotenv()  # MISTRAL_API_KEY from .env
     sections = []  # one Markdown table per part
@@ -193,13 +245,51 @@ def main() -> None:
                                  f"{yes} questions with an answer in the corpus, one = {100 / yes:.1f} points; "
                                  f"{no} without (abstention), one = {100 / no:.1f} points"))
 
+    if args.only in (None, "guardrail"):
+        other = next(name for name in ("blocklist_judge", "judge_all") if name != GUARDRAIL)
+        rows = [
+            (f"full assistant ({GUARDRAIL})", "-", guardrail_scores(args.split, GUARDRAIL)),
+            ("- guardrail", "input check (off-topic, injection, personal data)", no_guardrail(args.split)),
+            (f"{other} instead of {GUARDRAIL}", "the guardrail of config.py", guardrail_scores(args.split, other)),
+        ]
+        n = rows[0][2]["n"]
+        real = sum(item["answerable"] for item in load("rag_qa.json", args.split))
+        sections.append(markdown(
+            "Input guardrail", rows,
+            ["decision_accuracy", "false_positive_rate", "false_negative_rate", "judge_calls_per_item",
+             "real_questions_refused"],
+            "decision_accuracy",
+            f"guardrail.json: {n} requests, one = {100 / n:.1f} points; "
+            f"real_questions_refused: {real} answerable questions of rag_qa.json"))
+
     stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
+    # With --only, only that section is replaced in the existing table (same split), the rest is kept.
+    if args.only and TABLE.exists() and f"({args.split} split" in TABLE.read_text(encoding="utf-8").split("\n")[0]:
+        TABLE.write_text(replace_section(TABLE.read_text(encoding="utf-8"), sections[0]), encoding="utf-8")
+        print(f"\nSection updated in {TABLE}")
+        return
     TABLE.write_text(
         f"# Ablation table ({args.split} split, {stamp})\n\n"
         "Each row is the full assistant minus one technique, on the same questions. "
         "Ground truth: anchors copied from the source texts and checked by eval/build_benchmark.py.\n\n"
         + "\n\n".join(sections) + "\n", encoding="utf-8")
     print(f"\nTable written to {TABLE}")
+
+
+def replace_section(text: str, section: str) -> str:
+    """Replaces the "### <title> (" section of the table, or inserts it before the first section that
+    is not an ablation ("Other metrics", "Reading"...), or at the end."""
+    title = section.split(" (")[0] + " ("  # e.g. "### Input guardrail ("
+    lines = text.rstrip("\n").split("\n")
+    headings = [i for i, line in enumerate(lines) if line.startswith("## ") or line.startswith("### ")]
+    start = next((i for i in headings if lines[i].startswith(title)), None)
+    if start is not None:
+        end = next((i for i in headings if i > start), len(lines))
+    else:
+        start = end = next((i for i in headings if not lines[i].startswith(("### Retrieval", "### Answers"))),
+                           len(lines))
+    block = section.split("\n") + [""]
+    return "\n".join(lines[:start] + block + lines[end:]).rstrip("\n") + "\n"
 
 
 if __name__ == "__main__":
