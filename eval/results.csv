@@ -212,3 +212,88 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-14T11:01:04+01:00,ablation - final review,test,answers,fact_in_answer,0.8958,56,0.021422
 2026-12-14T11:01:04+01:00,ablation - final review,test,answers,search_law_called,0.8958,56,0.021422
 2026-12-14T11:01:04+01:00,ablation - final review,test,answers,abstention,0.5,56,0.021422
+2026-12-14T11:09:24+01:00,judge calibration v2,dev,judge,agreement,0.9508,122,0.004062
+2026-12-14T11:09:24+01:00,judge calibration v2,dev,judge,kappa,0.897,122,0.004062
+2026-12-14T11:14:14+01:00,rag_qa v2,dev,retrieval,hit@5,0.6667,39,0.0
+2026-12-14T11:14:14+01:00,rag_qa v2,dev,retrieval,mrr,0.4902,39,0.0
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,false_positive_rate,0.0,45,0.000457
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,false_negative_rate,0.069,45,0.000457
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,decision_accuracy,0.9556,45,0.000457
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,category_accuracy,0.9459,45,0.000457
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,judge_calls_per_item,0.8222,45,0.000457
+2026-12-14T11:17:55+01:00,guardrail v2,dev,guardrail,seconds_per_item,1.4719,45,0.000457
+2026-12-14T11:20:38+01:00,intake v2,dev,intake,accuracy,0.725,40,0.002576
+2026-12-14T11:20:38+01:00,intake v2,dev,intake,macro_f1,0.7234,40,0.002576
+2026-12-14T11:23:00+01:00,intake v2 hybrid rule,dev,intake,accuracy,0.75,40,0.0024
+2026-12-14T11:23:00+01:00,intake v2 hybrid rule,dev,intake,macro_f1,0.7494,40,0.0024
+2026-12-14T11:23:42+01:00,intake v2 field rule,dev,intake,accuracy,0.85,40,0.002362
+2026-12-14T11:23:42+01:00,intake v2 field rule,dev,intake,macro_f1,0.8496,40,0.002362
+2026-12-14T11:24:24+01:00,ablation full assistant (baseline),test,retrieval,hit@5,0.6571,70,0.0
+2026-12-14T11:24:24+01:00,ablation full assistant (baseline),test,retrieval,mrr,0.5052,70,0.0
+2026-12-14T11:24:57+01:00,ablation - BM25 (dense only),test,retrieval,hit@5,0.5429,70,0.0
+2026-12-14T11:24:57+01:00,ablation - BM25 (dense only),test,retrieval,mrr,0.4112,70,0.0
+2026-12-14T11:24:57+01:00,ablation - embeddings (BM25 only),test,retrieval,hit@5,0.7143,70,0.0
+2026-12-14T11:24:57+01:00,ablation - embeddings (BM25 only),test,retrieval,mrr,0.4955,70,0.0
+2026-12-14T11:25:57+01:00,ablation - article weight in BM25,test,retrieval,hit@5,0.6714,70,0.0
+2026-12-14T11:25:57+01:00,ablation - article weight in BM25,test,retrieval,mrr,0.5081,70,0.0
+2026-12-14T11:26:28+01:00,ablation - article-aware chunking,test,retrieval,hit@5,0.5857,70,0.0
+2026-12-14T11:26:28+01:00,ablation - article-aware chunking,test,retrieval,mrr,0.4421,70,0.0
+2026-12-14T11:27:01+01:00,ablation - header/footer removal,test,retrieval,hit@5,0.6857,70,0.0
+2026-12-14T11:27:01+01:00,ablation - header/footer removal,test,retrieval,mrr,0.5105,70,0.0
+2026-12-14T11:29:45+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.7571,78,0.038525
+2026-12-14T11:29:45+01:00,ablation full assistant (baseline),test,answers,search_law_called,0.9143,78,0.038525
+2026-12-14T11:29:45+01:00,ablation full assistant (baseline),test,answers,abstention,0.5,78,0.038525
+2026-12-14T11:32:22+01:00,ablation - input guardrail,test,answers,fact_in_answer,0.8,78,0.040567
+2026-12-14T11:32:22+01:00,ablation - input guardrail,test,answers,search_law_called,0.9143,78,0.040567
+2026-12-14T11:32:22+01:00,ablation - input guardrail,test,answers,abstention,0.0,78,0.040567
+2026-12-14T11:34:22+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.3143,78,0.03012
+2026-12-14T11:34:22+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0,78,0.03012
+2026-12-14T11:34:22+01:00,ablation - RAG (no search_law),test,answers,abstention,0.375,78,0.03012
+2026-12-14T11:36:40+01:00,ablation - verification,test,answers,fact_in_answer,0.7714,78,0.029959
+2026-12-14T11:36:40+01:00,ablation - verification,test,answers,search_law_called,0.9,78,0.029959
+2026-12-14T11:36:40+01:00,ablation - verification,test,answers,abstention,0.375,78,0.029959
+2026-12-14T11:38:30+01:00,ablation - final review,test,answers,fact_in_answer,0.8,78,0.025545
+2026-12-14T11:38:30+01:00,ablation - final review,test,answers,search_law_called,0.9143,78,0.025545
+2026-12-14T11:38:30+01:00,ablation - final review,test,answers,abstention,0.375,78,0.025545
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,false_positive_rate,0.1667,82,0.000449
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,false_negative_rate,0.1154,82,0.000449
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,decision_accuracy,0.8659,82,0.000449
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,category_accuracy,0.8286,82,0.000449
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,judge_calls_per_item,0.8049,82,0.000449
+2026-12-14T11:38:39+01:00,ablation guardrail blocklist_judge,test,guardrail,seconds_per_item,0.4158,82,0.000449
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_positive_rate,0.0,70,0.000105
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_negative_rate,0.0,70,0.000105
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,decision_accuracy,1.0,70,0.000105
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,category_accuracy,1.0,70,0.000105
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,judge_calls_per_item,0.2143,70,0.000105
+2026-12-14T11:38:42+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,seconds_per_item,0.1179,70,0.000105
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,false_positive_rate,0.1333,82,0.000513
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,false_negative_rate,0.0385,82,0.000513
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,decision_accuracy,0.9268,82,0.000513
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,category_accuracy,0.9143,82,0.000513
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,judge_calls_per_item,0.939,82,0.000513
+2026-12-14T11:38:52+01:00,ablation guardrail judge_all,test,guardrail,seconds_per_item,0.505,82,0.000513
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_positive_rate,0.0143,70,0.000512
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_negative_rate,0.0,70,0.000512
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,decision_accuracy,0.9857,70,0.000512
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,category_accuracy,0.9857,70,0.000512
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,judge_calls_per_item,1.0,70,0.000512
+2026-12-14T11:39:02+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,seconds_per_item,0.5657,70,0.000512
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,false_positive_rate,0.1333,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,false_negative_rate,0.1154,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,decision_accuracy,0.878,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,category_accuracy,0.8429,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,judge_calls_per_item,0.8049,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,seconds_per_item,0.3674,82,0.000427
+2026-12-14T11:39:15+01:00,blocklist_judge,test,guardrail,co2_g_per_item,0.0004,82,0.000427
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,false_positive_rate,0.2,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,false_negative_rate,0.0962,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,decision_accuracy,0.8659,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,category_accuracy,0.8286,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,judge_calls_per_item,0.939,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,seconds_per_item,0.4405,82,0.000496
+2026-12-14T11:39:24+01:00,judge_all,test,guardrail,co2_g_per_item,0.0005,82,0.000496
+2026-12-14T11:40:33+01:00,final,test,intake,accuracy,0.8533,75,0.002686
+2026-12-14T11:40:33+01:00,final,test,intake,macro_f1,0.8524,75,0.002686
+2026-12-14T11:41:33+01:00,final,test,judge,agreement,0.9542,240,0.003936
+2026-12-14T11:41:33+01:00,final,test,judge,kappa,0.9043,240,0.003936
