@@ -46,7 +46,7 @@ def review_answer(
         "demande": intake.user_request,
         "brouillon": draft,
         "verification_rag": verdict,
-        "historique": [{"role": msg.type, "contenu": msg.content} for msg in memory.history],
+        "historique": [{"role": msg.type, "contenu": msg.content} for msg in memory.messages()],
     }
     messages = [
         SystemMessage(REVIEW_PROMPT),
