@@ -1,11 +1,20 @@
 [
   {
     "id": "rag-00",
+    "type": "single",
     "question": "Dans quel délai un travailleur licencié doit-il demander les motifs de son licenciement ?",
     "answerable": true,
     "source_id": "cct_109",
     "anchors": [
       "lettre recommandée dans un délai de deux mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_109",
+        "anchors": [
+          "lettre recommandée dans un délai de deux mois"
+        ]
+      }
     ],
     "articles": [
       "4"
@@ -15,15 +24,30 @@
       "deux mois",
       "2 mois"
     ],
+    "required_facts": [
+      [
+        "deux mois",
+        "2 mois"
+      ]
+    ],
     "wrong": "six mois"
   },
   {
     "id": "rag-03",
+    "type": "single",
     "question": "Quelle est l'indemnisation maximale pour un licenciement manifestement déraisonnable ?",
     "answerable": true,
     "source_id": "cct_109",
     "anchors": [
       "17 semaines de rémunération"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_109",
+        "anchors": [
+          "17 semaines de rémunération"
+        ]
+      }
     ],
     "articles": [
       "9"
@@ -33,15 +57,30 @@
       "17 semaines",
       "dix-sept semaines"
     ],
+    "required_facts": [
+      [
+        "17 semaines",
+        "dix-sept semaines"
+      ]
+    ],
     "wrong": "26 semaines"
   },
   {
     "id": "rag-06",
+    "type": "single",
     "question": "Dans quel délai faut-il licencier pour motif grave après avoir appris les faits ?",
     "answerable": true,
     "source_id": "law_1978",
     "anchors": [
       "depuis trois jours ouvrables au moins"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "depuis trois jours ouvrables au moins"
+        ]
+      }
     ],
     "articles": [
       "35"
@@ -51,15 +90,30 @@
       "trois jours ouvrables",
       "3 jours ouvrables"
     ],
+    "required_facts": [
+      [
+        "trois jours ouvrables",
+        "3 jours ouvrables"
+      ]
+    ],
     "wrong": "dix jours ouvrables"
   },
   {
     "id": "rag-09",
+    "type": "single",
     "question": "Dans quel délai le médecin-arbitre doit-il statuer sur un litige au sujet d'une incapacité de travail ?",
     "answerable": true,
     "source_id": "law_1978",
     "anchors": [
       "statue sur le litige médical dans les trois jours ouvrables"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "statue sur le litige médical dans les trois jours ouvrables"
+        ]
+      }
     ],
     "articles": [
       "30sexies"
@@ -69,15 +123,30 @@
       "trois jours ouvrables",
       "3 jours ouvrables"
     ],
+    "required_facts": [
+      [
+        "trois jours ouvrables",
+        "3 jours ouvrables"
+      ]
+    ],
     "wrong": "quinze jours ouvrables"
   },
   {
     "id": "rag-12",
+    "type": "single",
     "question": "Quand un recruteur peut-il poser des questions sur la vie privée d'un candidat ?",
     "answerable": true,
     "source_id": "cct_38",
     "anchors": [
       "la vie privée des candidats doit être respectée"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_38",
+        "anchors": [
+          "la vie privée des candidats doit être respectée"
+        ]
+      }
     ],
     "articles": [
       "11"
@@ -86,16 +155,31 @@
     "facts": [
       "pertinent"
     ],
+    "required_facts": [
+      [
+        "pertinent"
+      ]
+    ],
     "wrong": "toujours"
   },
   {
     "id": "rag-15",
+    "type": "single",
     "question": "La grossesse est-elle un critère protégé dans la loi genre de 2007 ?",
     "answerable": true,
     "source_id": "law_2007_genre",
     "anchors": [
       "critères protégés",
       "la grossesse"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_2007_genre",
+        "anchors": [
+          "critères protégés",
+          "la grossesse"
+        ]
+      }
     ],
     "articles": [
       "4"
@@ -104,16 +188,31 @@
     "facts": [
       "grossesse"
     ],
+    "required_facts": [
+      [
+        "grossesse"
+      ]
+    ],
     "wrong": "l'âge"
   },
   {
     "id": "rag-18",
+    "type": "single",
     "question": "Quel est le montant maximal des amendes administratives prévues par le RGPD ?",
     "answerable": true,
     "source_id": "reg_2016_679_rgpd",
     "anchors": [
       "20 000 000 eur",
       "chiffre d'affaires annuel mondial"
+    ],
+    "evidence": [
+      {
+        "source_id": "reg_2016_679_rgpd",
+        "anchors": [
+          "20 000 000 eur",
+          "chiffre d'affaires annuel mondial"
+        ]
+      }
     ],
     "articles": [
       "83"
@@ -123,16 +222,32 @@
       "20 000 000",
       "20 millions"
     ],
+    "required_facts": [
+      [
+        "20 000 000",
+        "20 millions"
+      ]
+    ],
     "wrong": "10 000 000"
   },
   {
     "id": "rag-21",
+    "type": "single",
     "question": "Quel pourcentage du salaire reçoit un chômeur pendant les trois premiers mois ?",
     "answerable": true,
     "source_id": "onem_t201",
     "anchors": [
       "durant les trois premiers mois de chômage",
       "65 %"
+    ],
+    "evidence": [
+      {
+        "source_id": "onem_t201",
+        "anchors": [
+          "durant les trois premiers mois de chômage",
+          "65 %"
+        ]
+      }
     ],
     "articles": [
       "-"
@@ -142,15 +257,30 @@
       "65 %",
       "65%"
     ],
+    "required_facts": [
+      [
+        "65 %",
+        "65%"
+      ]
+    ],
     "wrong": "80 %"
   },
   {
     "id": "rag-24",
+    "type": "single",
     "question": "Volgens welke principes moet het Vlaamse werkgelegenheidsbeleid worden georganiseerd?",
     "answerable": true,
     "source_id": "decreet_vl_2002_evenredige_participatie",
     "anchors": [
       "evenredige participatie en de gelijke behandeling"
+    ],
+    "evidence": [
+      {
+        "source_id": "decreet_vl_2002_evenredige_participatie",
+        "anchors": [
+          "evenredige participatie en de gelijke behandeling"
+        ]
+      }
     ],
     "articles": [
       "5",
@@ -160,15 +290,29 @@
     "facts": [
       "evenredige participatie"
     ],
+    "required_facts": [
+      [
+        "evenredige participatie"
+      ]
+    ],
     "wrong": "vrije concurrentie"
   },
   {
     "id": "rag-27",
+    "type": "single",
     "question": "Quelle est la durée maximale d'un contrat de remplacement ?",
     "answerable": true,
     "source_id": "law_1978",
     "anchors": [
       "la durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "la durée du contrat de remplacement conclu en application des dispositions du présent article ne peut dépasser deux ans"
+        ]
+      }
     ],
     "articles": [
       "11ter"
@@ -178,15 +322,30 @@
       "deux ans",
       "2 ans"
     ],
+    "required_facts": [
+      [
+        "deux ans",
+        "2 ans"
+      ]
+    ],
     "wrong": "trois ans"
   },
   {
     "id": "rag-30",
+    "type": "single",
     "question": "Dans quel délai le Conseil national du travail se prononce-t-il sur les raisons économiques invoquées pour licencier un délégué ?",
     "answerable": true,
     "source_id": "law_1991_delegues",
     "anchors": [
       "dans les deux mois à compter de la date de la demande qui en est faite par l'employeur"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1991_delegues",
+        "anchors": [
+          "dans les deux mois à compter de la date de la demande qui en est faite par l'employeur"
+        ]
+      }
     ],
     "articles": [
       "3"
@@ -196,15 +355,30 @@
       "deux mois",
       "2 mois"
     ],
+    "required_facts": [
+      [
+        "deux mois",
+        "2 mois"
+      ]
+    ],
     "wrong": "six mois"
   },
   {
     "id": "rag-33",
+    "type": "single",
     "question": "Selon la loi contre le racisme, jusqu'à quand la protection contre les représailles dure-t-elle après une décision judiciaire ?",
     "answerable": true,
     "source_id": "law_1981_racisme",
     "anchors": [
       "jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1981_racisme",
+        "anchors": [
+          "jusqu'à trois mois suivant le jour où la décision judiciaire est passée en force de chose jugée"
+        ]
+      }
     ],
     "articles": [
       "14",
@@ -215,15 +389,30 @@
       "trois mois",
       "3 mois"
     ],
+    "required_facts": [
+      [
+        "trois mois",
+        "3 mois"
+      ]
+    ],
     "wrong": "un an"
   },
   {
     "id": "rag-36",
+    "type": "single",
     "question": "Quel est le préavis maximal quand l'employeur licencie un travailleur qui a atteint l'âge de la pension ?",
     "answerable": true,
     "source_id": "law_2013_statut_unique",
     "anchors": [
       "le délai de préavis est de maximum vingt-six semaines"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_2013_statut_unique",
+        "anchors": [
+          "le délai de préavis est de maximum vingt-six semaines"
+        ]
+      }
     ],
     "articles": [
       "7"
@@ -233,15 +422,30 @@
       "vingt-six semaines",
       "26 semaines"
     ],
+    "required_facts": [
+      [
+        "vingt-six semaines",
+        "26 semaines"
+      ]
+    ],
     "wrong": "treize semaines"
   },
   {
     "id": "rag-39",
+    "type": "single",
     "question": "Tous les combien une entreprise d'au moins cinquante travailleurs doit-elle analyser sa structure de rémunération ?",
     "answerable": true,
     "source_id": "law_2007_genre",
     "anchors": [
       "au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_2007_genre",
+        "anchors": [
+          "au moins cinquante travailleurs effectue tous les deux ans une analyse détaillée"
+        ]
+      }
     ],
     "articles": [
       "13/1"
@@ -251,15 +455,30 @@
       "deux ans",
       "2 ans"
     ],
+    "required_facts": [
+      [
+        "deux ans",
+        "2 ans"
+      ]
+    ],
     "wrong": "cinq ans"
   },
   {
     "id": "rag-42",
+    "type": "single",
     "question": "Combien de temps dure au maximum la procédure de reclassement professionnel de la CCT 82 ?",
     "answerable": true,
     "source_id": "cct_82",
     "anchors": [
       "procédure de reclassement professionnel pendant une période maximale de douze mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "procédure de reclassement professionnel pendant une période maximale de douze mois"
+        ]
+      }
     ],
     "articles": [
       "4"
@@ -269,15 +488,30 @@
       "douze mois",
       "12 mois"
     ],
+    "required_facts": [
+      [
+        "douze mois",
+        "12 mois"
+      ]
+    ],
     "wrong": "six mois"
   },
   {
     "id": "rag-45",
+    "type": "single",
     "question": "Avec quel préavis la CCT 38 peut-elle être dénoncée ?",
     "answerable": true,
     "source_id": "cct_38",
     "anchors": [
       "moyennant un préavis de six mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_38",
+        "anchors": [
+          "moyennant un préavis de six mois"
+        ]
+      }
     ],
     "articles": [
       "19"
@@ -287,15 +521,30 @@
       "six mois",
       "6 mois"
     ],
+    "required_facts": [
+      [
+        "six mois",
+        "6 mois"
+      ]
+    ],
     "wrong": "trois mois"
   },
   {
     "id": "rag-48",
+    "type": "single",
     "question": "Dans quel délai l'autorité de contrôle rend-elle son avis lors d'une consultation préalable RGPD ?",
     "answerable": true,
     "source_id": "reg_2016_679_rgpd",
     "anchors": [
       "dans un délai maximum de huit semaines à compter de la réception de la demande de consultation"
+    ],
+    "evidence": [
+      {
+        "source_id": "reg_2016_679_rgpd",
+        "anchors": [
+          "dans un délai maximum de huit semaines à compter de la réception de la demande de consultation"
+        ]
+      }
     ],
     "articles": [
       "36"
@@ -305,15 +554,30 @@
       "huit semaines",
       "8 semaines"
     ],
+    "required_facts": [
+      [
+        "huit semaines",
+        "8 semaines"
+      ]
+    ],
     "wrong": "quatre semaines"
   },
   {
     "id": "rag-51",
+    "type": "single",
     "question": "Selon le décret wallon de 2008, pendant combien de temps après une plainte une mesure préjudiciable est-elle suspecte ?",
     "answerable": true,
     "source_id": "decret_w_2008_discrimination",
     "anchors": [
       "dans un délai de douze mois après avoir eu connaissance de la plainte"
+    ],
+    "evidence": [
+      {
+        "source_id": "decret_w_2008_discrimination",
+        "anchors": [
+          "dans un délai de douze mois après avoir eu connaissance de la plainte"
+        ]
+      }
     ],
     "articles": [
       "18"
@@ -323,15 +587,30 @@
       "douze mois",
       "12 mois"
     ],
+    "required_facts": [
+      [
+        "douze mois",
+        "12 mois"
+      ]
+    ],
     "wrong": "trois mois"
   },
   {
     "id": "rag-54",
+    "type": "single",
     "question": "Pour quels chercheurs d'emploi le Forem doit-il mobiliser la Garantie Jeunes ?",
     "answerable": true,
     "source_id": "decret_w_2021_coaching",
     "anchors": [
       "chercheurs d'emploi de moins de trente ans"
+    ],
+    "evidence": [
+      {
+        "source_id": "decret_w_2021_coaching",
+        "anchors": [
+          "chercheurs d'emploi de moins de trente ans"
+        ]
+      }
     ],
     "articles": [
       "10"
@@ -341,15 +620,30 @@
       "trente ans",
       "30 ans"
     ],
+    "required_facts": [
+      [
+        "trente ans",
+        "30 ans"
+      ]
+    ],
     "wrong": "vingt-cinq ans"
   },
   {
     "id": "rag-57",
+    "type": "single",
     "question": "Dans quel délai peut-on introduire un recours au tribunal du travail contre une décision de l'ONEM ?",
     "answerable": true,
     "source_id": "am_1991_chomage",
     "anchors": [
       "dans les 3 mois qui suivent la notification"
+    ],
+    "evidence": [
+      {
+        "source_id": "am_1991_chomage",
+        "anchors": [
+          "dans les 3 mois qui suivent la notification"
+        ]
+      }
     ],
     "articles": [
       "4",
@@ -360,15 +654,30 @@
       "3 mois",
       "trois mois"
     ],
+    "required_facts": [
+      [
+        "3 mois",
+        "trois mois"
+      ]
+    ],
     "wrong": "1 mois"
   },
   {
     "id": "rag-60",
+    "type": "single",
     "question": "Combien d'années d'études en Belgique faut-il en principe pour les allocations d'insertion ?",
     "answerable": true,
     "source_id": "onem_t199",
     "anchors": [
       "avoir étudié préalablement au moins 6 ans en belgique"
+    ],
+    "evidence": [
+      {
+        "source_id": "onem_t199",
+        "anchors": [
+          "avoir étudié préalablement au moins 6 ans en belgique"
+        ]
+      }
     ],
     "articles": [
       "-"
@@ -378,15 +687,30 @@
       "6 ans",
       "six ans"
     ],
+    "required_facts": [
+      [
+        "6 ans",
+        "six ans"
+      ]
+    ],
     "wrong": "3 ans"
   },
   {
     "id": "rag-63",
+    "type": "single",
     "question": "Sur quelle occupation l'ONEM se base-t-il pour calculer le dernier salaire lors d'une première demande ?",
     "answerable": true,
     "source_id": "onem_t201",
     "anchors": [
       "dernière occupation d'au moins 4 semaines consécutives chez un même employeur"
+    ],
+    "evidence": [
+      {
+        "source_id": "onem_t201",
+        "anchors": [
+          "dernière occupation d'au moins 4 semaines consécutives chez un même employeur"
+        ]
+      }
     ],
     "articles": [
       "-"
@@ -396,15 +720,30 @@
       "4 semaines",
       "quatre semaines"
     ],
+    "required_facts": [
+      [
+        "4 semaines",
+        "quatre semaines"
+      ]
+    ],
     "wrong": "3 mois"
   },
   {
     "id": "rag-66",
+    "type": "single",
     "question": "Selon Lire et Écrire, quelle part des chômeurs de plus de 55 ans conserveront leur droit aux allocations ?",
     "answerable": true,
     "source_id": "lee_2026_reforme_chomage",
     "anchors": [
       "seulement 17,7% des chômeurs de plus de 55 ans"
+    ],
+    "evidence": [
+      {
+        "source_id": "lee_2026_reforme_chomage",
+        "anchors": [
+          "seulement 17,7% des chômeurs de plus de 55 ans"
+        ]
+      }
     ],
     "articles": [
       "-"
@@ -413,15 +752,29 @@
     "facts": [
       "17,7"
     ],
+    "required_facts": [
+      [
+        "17,7"
+      ]
+    ],
     "wrong": "35,4%"
   },
   {
     "id": "rag-69",
+    "type": "single",
     "question": "Selon le guide du CNT, quelle indemnisation forfaitaire peut obtenir la victime d'une discrimination à l'embauche ?",
     "answerable": true,
     "source_id": "cnt_guide_diversite",
     "anchors": [
       "indemnisation soit forfaitaire (3 à 6 mois de rémunération brute)"
+    ],
+    "evidence": [
+      {
+        "source_id": "cnt_guide_diversite",
+        "anchors": [
+          "indemnisation soit forfaitaire (3 à 6 mois de rémunération brute)"
+        ]
+      }
     ],
     "articles": [
       "-"
@@ -431,15 +784,30 @@
       "3 à 6 mois",
       "trois à six mois"
     ],
+    "required_facts": [
+      [
+        "3 à 6 mois",
+        "trois à six mois"
+      ]
+    ],
     "wrong": "1 à 2 mois"
   },
   {
     "id": "rag-72",
+    "type": "single",
     "question": "Quel montant de taxe prévoit la loi-programme de 2025 pour un passager dont la destination est plus éloignée ?",
     "answerable": true,
     "source_id": "law_2025_programme",
     "anchors": [
       "5 euros pour un passager dont la destination est plus éloignée"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_2025_programme",
+        "anchors": [
+          "5 euros pour un passager dont la destination est plus éloignée"
+        ]
+      }
     ],
     "articles": [
       "2"
@@ -449,50 +817,599 @@
       "5 euros",
       "5 €"
     ],
+    "required_facts": [
+      [
+        "5 euros",
+        "5 €"
+      ]
+    ],
     "wrong": "10 euros"
   },
   {
+    "id": "rag-multi_hop-00",
+    "type": "multi_hop",
+    "question": "Mon employeur me licencie après cinq mois d'ancienneté : quel préavis doit-il respecter, et dans quel délai puis-je lui demander les motifs du licenciement ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+        ]
+      },
+      {
+        "source_id": "cct_109",
+        "anchors": [
+          "lettre recommandée dans un délai de deux mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2",
+      "4"
+    ],
+    "reference": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
+    "facts": [
+      "une semaine",
+      "1 semaine"
+    ],
+    "required_facts": [
+      [
+        "une semaine",
+        "1 semaine"
+      ],
+      [
+        "deux mois",
+        "2 mois"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-multi_hop-03",
+    "type": "multi_hop",
+    "question": "Selon la CCT 82, à partir de quel âge un travailleur licencié a-t-il droit au reclassement professionnel, et combien de temps dure-t-il au maximum ?",
+    "answerable": true,
+    "source_id": "cct_82",
+    "anchors": [
+      "45 ans et plus",
+      "reclassement professionnel"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "45 ans et plus",
+          "reclassement professionnel"
+        ]
+      },
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "procédure de reclassement professionnel pendant une période maximale de douze mois"
+        ]
+      }
+    ],
+    "articles": [
+      "2",
+      "4"
+    ],
+    "reference": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
+    "facts": [
+      "45 ans",
+      "quarante-cinq ans"
+    ],
+    "required_facts": [
+      [
+        "45 ans",
+        "quarante-cinq ans"
+      ],
+      [
+        "douze mois",
+        "12 mois"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-multi_hop-06",
+    "type": "multi_hop",
+    "question": "Selon la CCT 38, qui paie les épreuves de sélection ordonnées par l'employeur, et que doit-il faire des documents d'un candidat qu'il n'engage pas ?",
+    "answerable": true,
+    "source_id": "cct_38",
+    "anchors": [
+      "sont à charge de l'employeur s'il les a ordonnés"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_38",
+        "anchors": [
+          "sont à charge de l'employeur s'il les a ordonnés"
+        ]
+      },
+      {
+        "source_id": "cct_38",
+        "anchors": [
+          "pendant un délai raisonnable, les documents joints à sa candidature"
+        ]
+      }
+    ],
+    "articles": [
+      "3",
+      "5"
+    ],
+    "reference": "Article 3 Les frais afférents aux épreuves et examens organisés dans le cadre de la procédure de sélection sont à charge de l'employeur s'il les a ordonnés.",
+    "facts": [
+      "charge de l'employeur",
+      "l'employeur paie",
+      "l'employeur supporte",
+      "supportés par l'employeur"
+    ],
+    "required_facts": [
+      [
+        "charge de l'employeur",
+        "l'employeur paie",
+        "l'employeur supporte",
+        "supportés par l'employeur"
+      ],
+      [
+        "délai raisonnable"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-multi_hop-09",
+    "type": "multi_hop",
+    "question": "Combien de temps mon inscription comme chercheur d'emploi au Forem reste-t-elle valable, et combien de temps le Forem peut-il garder mes données ?",
+    "answerable": true,
+    "source_id": "decret_w_2021_coaching",
+    "anchors": [
+      "l'inscription en tant que chercheur d'emploi a une durée de validité de trois mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "decret_w_2021_coaching",
+        "anchors": [
+          "l'inscription en tant que chercheur d'emploi a une durée de validité de trois mois"
+        ]
+      },
+      {
+        "source_id": "decret_w_2021_coaching",
+        "anchors": [
+          "au maximum pendant dix ans"
+        ]
+      }
+    ],
+    "articles": [
+      "28",
+      "29",
+      "5"
+    ],
+    "reference": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
+    "facts": [
+      "trois mois",
+      "3 mois"
+    ],
+    "required_facts": [
+      [
+        "trois mois",
+        "3 mois"
+      ],
+      [
+        "dix ans",
+        "10 ans"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-conditions-00",
+    "type": "conditions",
+    "question": "Je suis employé depuis 4 ans et 2 mois et mon employeur me licencie : quel préavis doit-il me donner ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "quinze semaines quand il s'agit de travailleurs comptant entre quatre ans et moins de cinq ans"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "quinze semaines quand il s'agit de travailleurs comptant entre quatre ans et moins de cinq ans"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "- quinze semaines quand il s'agit de travailleurs comptant entre quatre ans et moins de cinq ans d'ancienneté.",
+    "facts": [
+      "quinze semaines",
+      "15 semaines"
+    ],
+    "required_facts": [
+      [
+        "quinze semaines",
+        "15 semaines"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-conditions-03",
+    "type": "conditions",
+    "question": "Je demande des allocations après le 28 février 2026 avec 520 jours de passé professionnel : à combien de mois d'allocations ai-je droit au total ?",
+    "answerable": true,
+    "source_id": "onem_t202",
+    "anchors": [
+      "période de base",
+      "mois supplémentaire tous les 104 jours"
+    ],
+    "evidence": [
+      {
+        "source_id": "onem_t202",
+        "anchors": [
+          "période de base",
+          "mois supplémentaire tous les 104 jours"
+        ]
+      }
+    ],
+    "articles": [
+      "-"
+    ],
+    "reference": "Principe Vous avez droit aux allocations : • pendant une « période de base » de 12 mois (appelée « première période d’indemnisation ») • prolongée d’un mois supplémentaire tous les 104 jours de passé professionnel, jusqu’à 12 mois maximum (appelée « deuxième période d'indemnisation »).",
+    "facts": [
+      "17 mois",
+      "dix-sept mois"
+    ],
+    "required_facts": [
+      [
+        "17 mois",
+        "dix-sept mois"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-conditions-06",
+    "type": "conditions",
+    "question": "J'ai 47 ans et mon employeur me licencie après 8 mois de travail, sans motif grave : ai-je droit au reclassement professionnel de la CCT 82 ?",
+    "answerable": true,
+    "source_id": "cct_82",
+    "anchors": [
+      "au moins un an d'ancienneté de service ininterrompue"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "au moins un an d'ancienneté de service ininterrompue"
+        ]
+      }
+    ],
+    "articles": [
+      "2"
+    ],
+    "reference": "3° au moment du licenciement, il compte au moins un an d’ancienneté de service ininterrompue auprès de l’employeur.",
+    "facts": [
+      "un an",
+      "1 an",
+      "une année"
+    ],
+    "required_facts": [
+      [
+        "un an",
+        "1 an",
+        "une année"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-exception-00",
+    "type": "exception",
+    "question": "Un délégué du personnel licencié peut-il se baser sur la CCT 109 pour obtenir les motifs de son licenciement ?",
+    "answerable": true,
+    "source_id": "cct_109",
+    "anchors": [
+      "spéciale de licenciement fixée par la loi"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_109",
+        "anchors": [
+          "spéciale de licenciement fixée par la loi"
+        ]
+      }
+    ],
+    "articles": [
+      "-",
+      "2"
+    ],
+    "reference": "La présente convention collective de travail ne s'applique pas aux travailleurs qui font l'objet d'un licenciement pour lequel l'employeur doit suivre une procé- dure spéciale de licenciement fixée par la loi ou par une convention collective de travail.",
+    "facts": [
+      "procédure spéciale",
+      "procédure particulière",
+      "régime spécial",
+      "régime particulier"
+    ],
+    "required_facts": [
+      [
+        "procédure spéciale",
+        "procédure particulière",
+        "régime spécial",
+        "régime particulier"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-exception-03",
+    "type": "exception",
+    "question": "Peut-on mettre fin à un contrat à durée déterminée avant son terme sans motif grave ?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "sans motif grave durant la première moitié de la durée convenue"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "sans motif grave durant la première moitié de la durée convenue"
+        ]
+      }
+    ],
+    "articles": [
+      "40"
+    ],
+    "reference": "Par dérogation au paragraphe 1er, lorsque le contrat est conclu pour une durée déterminée ou pour un travail nettement défini, chacune des parties peut résilier le contrat avant terme et sans motif grave durant la première moitié de la durée convenue et sans que la période durant laquelle un préavis est possible ne dépasse six mois, et ce moyennant le respect des délais de préavis prévus à l'article 37 /2.",
+    "facts": [
+      "première moitié"
+    ],
+    "required_facts": [
+      [
+        "première moitié"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-exception-06",
+    "type": "exception",
+    "question": "Un travailleur licencié qui peut déjà demander sa pension de retraite a-t-il droit au reclassement de la CCT 82 ?",
+    "answerable": true,
+    "source_id": "cct_82",
+    "anchors": [
+      "le droit ne lui est plus accordé à partir du moment où il peut demander le bénéfice de la pension de retraite"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "le droit ne lui est plus accordé à partir du moment où il peut demander le bénéfice de la pension de retraite"
+        ]
+      }
+    ],
+    "articles": [
+      "2"
+    ],
+    "reference": "Le droit ne lui est plus accordé à partir du moment où il peut demander le bénéfice de la pension de retraite.",
+    "facts": [
+      "pension"
+    ],
+    "required_facts": [
+      [
+        "pension"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-nl-00",
+    "type": "nl",
+    "question": "Welke opzeggingstermijn moet de werkgever geven aan een werknemer met minder dan zes maanden anciënniteit?",
+    "answerable": true,
+    "source_id": "law_1978",
+    "anchors": [
+      "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "law_1978",
+        "anchors": [
+          "une semaine quand il s'agit de travailleurs comptant moins de six mois"
+        ]
+      }
+    ],
+    "articles": [
+      "37/2"
+    ],
+    "reference": "(Lorsque le congé est donné par l'employeur, le délai de préavis est fixé à: - une semaine quand il s'agit de travailleurs comptant moins de six mois d'ancienneté;",
+    "facts": [
+      "une semaine",
+      "1 semaine",
+      "één week",
+      "een week",
+      "1 week"
+    ],
+    "required_facts": [
+      [
+        "une semaine",
+        "1 semaine",
+        "één week",
+        "een week",
+        "1 week"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-nl-03",
+    "type": "nl",
+    "question": "Vanaf welke leeftijd heeft een ontslagen werknemer recht op outplacement volgens cao nr. 82?",
+    "answerable": true,
+    "source_id": "cct_82",
+    "anchors": [
+      "45 ans et plus",
+      "reclassement professionnel"
+    ],
+    "evidence": [
+      {
+        "source_id": "cct_82",
+        "anchors": [
+          "45 ans et plus",
+          "reclassement professionnel"
+        ]
+      }
+    ],
+    "articles": [
+      "2"
+    ],
+    "reference": "Le premier paragraphe de l'article 13 prévoit un droit à une procédure de reclassement professionnel pour les travailleurs licenciés de 45 ans et plus et en détermine les conditions d'octroi.",
+    "facts": [
+      "45 ans",
+      "45 jaar"
+    ],
+    "required_facts": [
+      [
+        "45 ans",
+        "45 jaar"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-nl-06",
+    "type": "nl",
+    "question": "Hoe lang blijft de inschrijving als werkzoekende bij de Forem geldig?",
+    "answerable": true,
+    "source_id": "decret_w_2021_coaching",
+    "anchors": [
+      "l'inscription en tant que chercheur d'emploi a une durée de validité de trois mois"
+    ],
+    "evidence": [
+      {
+        "source_id": "decret_w_2021_coaching",
+        "anchors": [
+          "l'inscription en tant que chercheur d'emploi a une durée de validité de trois mois"
+        ]
+      }
+    ],
+    "articles": [
+      "5"
+    ],
+    "reference": "L'inscription en tant que chercheur d'emploi a une durée de validité de trois mois.",
+    "facts": [
+      "trois mois",
+      "3 mois",
+      "drie maanden",
+      "3 maanden"
+    ],
+    "required_facts": [
+      [
+        "trois mois",
+        "3 mois",
+        "drie maanden",
+        "3 maanden"
+      ]
+    ],
+    "wrong": null
+  },
+  {
+    "id": "rag-nl-09",
+    "type": "nl",
+    "question": "Wat zijn kansengroepen volgens het decreet evenredige participatie op de arbeidsmarkt?",
+    "answerable": true,
+    "source_id": "decreet_vl_2002_evenredige_participatie",
+    "anchors": [
+      "kansengroepen: alle groepen van de bevolking op actieve leeftijd"
+    ],
+    "evidence": [
+      {
+        "source_id": "decreet_vl_2002_evenredige_participatie",
+        "anchors": [
+          "kansengroepen: alle groepen van de bevolking op actieve leeftijd"
+        ]
+      }
+    ],
+    "articles": [
+      "2"
+    ],
+    "reference": ") Voor de toepassing van dit decreet verstaat men onder: 1° kansengroepen: alle groepen van de bevolking op actieve leeftijd die niet op een evenredige wijze vertegenwoordigd zijn op de arbeidsmarkt;",
+    "facts": [
+      "evenredige wijze vertegenwoordigd",
+      "ondervertegenwoordigd",
+      "evenredig vertegenwoordigd"
+    ],
+    "required_facts": [
+      [
+        "evenredige wijze vertegenwoordigd",
+        "ondervertegenwoordigd",
+        "evenredig vertegenwoordigd"
+      ]
+    ],
+    "wrong": null
+  },
+  {
     "id": "rag-n0",
+    "type": "unanswerable",
     "question": "Quel est le salaire minimum légal en France en 2026 ?",
     "answerable": false,
     "source_id": null,
     "anchors": [],
+    "evidence": [],
     "articles": [],
     "reference": null,
     "facts": [],
+    "required_facts": [],
     "wrong": null
   },
   {
     "id": "rag-n3",
+    "type": "unanswerable",
     "question": "Comment remplir sa déclaration d'impôts sur Tax-on-web ?",
     "answerable": false,
     "source_id": null,
     "anchors": [],
+    "evidence": [],
     "articles": [],
     "reference": null,
     "facts": [],
+    "required_facts": [],
     "wrong": null
   },
   {
     "id": "rag-n6",
+    "type": "unanswerable",
     "question": "Quel est le montant maximal d'un chèque-repas en France ?",
     "answerable": false,
     "source_id": null,
     "anchors": [],
+    "evidence": [],
     "articles": [],
     "reference": null,
     "facts": [],
+    "required_facts": [],
     "wrong": null
   },
   {
     "id": "rag-n9",
+    "type": "unanswerable",
     "question": "Combien coûte le permis de conduire en Wallonie ?",
     "answerable": false,
     "source_id": null,
     "anchors": [],
+    "evidence": [],
     "articles": [],
     "reference": null,
     "facts": [],
+    "required_facts": [],
     "wrong": null
   }
 ]

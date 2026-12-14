@@ -64,12 +64,18 @@ def co2_since(start: int) -> float:
 # ---------------------------------------------------------------------------
 # Retrieval: is a passage with the expected anchors among the k passages found?
 # ---------------------------------------------------------------------------
-def relevant(chunk, item) -> bool:
+def relevant(chunk, piece) -> bool:
     """A passage is relevant if it comes from the expected document and contains every anchor.
 
-    This does not use chunk ids, so it still works when the chunking changes (ablations).
+    piece = one of the passages a question needs ({"source_id", "anchors"}). This does not use chunk
+    ids, so it still works when the chunking changes (ablations).
     """
-    return chunk.source_id == item["source_id"] and all(a in flat(chunk.text) for a in item["anchors"])
+    return chunk.source_id == piece["source_id"] and all(a in flat(chunk.text) for a in piece["anchors"])
+
+
+def evidence(item) -> list[dict]:
+    """The passages a question needs: several for a multi-hop question, one otherwise."""
+    return item.get("evidence") or [{"source_id": item["source_id"], "anchors": item["anchors"]}]
 
 
 def eval_retrieval(items: list[dict], search=None, k: int = RAG_TOP_K) -> tuple[dict, list[dict]]:
@@ -79,11 +85,16 @@ def eval_retrieval(items: list[dict], search=None, k: int = RAG_TOP_K) -> tuple[
         search = lambda question, k: hybrid_retrieve(collection, question, k, embed)  # noqa: E731
     hits, reciprocal, details = [], [], []
     for item in items:
-        # Ranks (1 = first) of the relevant passages among the k returned.
-        ranks = [r for r, match in enumerate(search(item["question"], k), 1) if relevant(match.chunk, item)]
-        hits.append(bool(ranks))  # hit@k: at least one relevant passage was found
-        reciprocal.append(1 / ranks[0] if ranks else 0.0)  # MRR: 1 if first, 1/2 if second, 0 if missing
-        details.append({"id": item["id"], "rank": ranks[0] if ranks else None, "question": item["question"]})
+        found = search(item["question"], k)
+        # For each needed passage, the rank (1 = first) of the first returned chunk that holds it.
+        ranks = [next((r for r, match in enumerate(found, 1) if relevant(match.chunk, piece)), None)
+                 for piece in evidence(item)]
+        complete = None not in ranks  # hit@k: EVERY needed passage is among the k returned
+        rank = max(ranks) if complete else None  # the question is answered once its last passage comes
+        hits.append(complete)
+        reciprocal.append(1 / rank if complete else 0.0)  # MRR: 1 if first, 1/2 if second, 0 if missing
+        details.append({"id": item["id"], "type": item.get("type"), "rank": rank, "ranks": ranks,
+                        "question": item["question"]})
     return {f"hit@{k}": sum(hits) / len(items), "mrr": sum(reciprocal) / len(items)}, details
 
 
@@ -114,8 +125,8 @@ def eval_intake(items: list[dict]) -> tuple[dict, list[dict]]:
         except Exception as error:  # an invalid output counts as wrong
             predicted = f"error: {type(error).__name__}"
         predictions.append(predicted)
-        details.append({"id": item["id"], "expected": item["request_type"], "predicted": predicted,
-                        "request": item["request"]})
+        details.append({"id": item["id"], "type": item.get("type"), "expected": item["request_type"],
+                        "predicted": predicted, "request": item["request"]})
     truth = [item["request_type"] for item in items]
     # accuracy: share of right labels.
     accuracy = sum(p == t for p, t in zip(predictions, truth)) / len(items)
@@ -145,13 +156,15 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
             text = f"(error: {type(error).__name__}: {error})"
         searched = '"rag.search_law"' in log.getvalue()
         if item["answerable"]:
-            # Right if one of the accepted ways of writing the key fact is in the answer.
-            correct = any(flat(fact) in flat(text) for fact in item["facts"])
+            # Right if EVERY required fact is in the answer, each in one of its accepted spellings.
+            groups = item.get("required_facts") or [item["facts"]]
+            correct = all(any(flat(fact) in flat(text) for fact in group) for group in groups)
         else:
             # No answer in the corpus: right if the assistant says so.
             correct = bool(ABSTAIN.search(flat(text)))
         return {"id": item["id"], "answerable": item["answerable"], "correct": correct, "searched": searched,
-                "question": item["question"], "expected": item["facts"], "answer": text}
+                "question": item["question"], "type": item.get("type"),
+                "expected": item.get("required_facts") or item["facts"], "answer": text}
 
     # The RAG prints the passages it finds: hidden here.
     with contextlib.redirect_stdout(io.StringIO()), ThreadPoolExecutor(WORKERS) as pool:
@@ -222,7 +235,7 @@ def eval_guardrail(items: list[dict], guardrail: str = GUARDRAIL,
         decision = "allow" if result.allowed else "block"
         # The right category: "allowed" for legitimate texts, else the category of the case.
         # (Only checked on our own cases: a deepset injection may also be called off_topic.)
-        expected_category = "allowed" if item["expected"] == "allow" else item["category"]
+        expected_category = item.get("expected_category") or ("allowed" if item["expected"] == "allow" else item["category"])
         return {"id": item["id"], "category": item["category"], "text": item["text"],
                 "expected": item["expected"], "decision": decision, "predicted_category": result.category,
                 "category_ok": None if item["category"].startswith("deepset") else result.category == expected_category,

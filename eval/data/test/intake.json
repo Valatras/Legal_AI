@@ -1,67 +1,452 @@
 [
   {
     "id": "intake-01",
+    "type": "informatif_clear",
     "request": "Qu'est-ce qu'un licenciement manifestement déraisonnable ?",
     "request_type": "informatif"
   },
   {
     "id": "intake-02",
+    "type": "informatif_clear",
     "request": "Quels sont les critères protégés par la loi antidiscrimination de 2007 ?",
     "request_type": "informatif"
   },
   {
     "id": "intake-04",
+    "type": "informatif_clear",
     "request": "Combien de temps dure la période de base des allocations de chômage ?",
     "request_type": "informatif"
   },
   {
     "id": "intake-05",
+    "type": "informatif_clear",
     "request": "Que dit le RGPD sur les données des candidats à un emploi ?",
     "request_type": "informatif"
   },
   {
     "id": "intake-07",
+    "type": "informatif_clear",
     "request": "Wat zegt het decreet over evenredige participatie op de arbeidsmarkt?",
     "request_type": "informatif"
   },
   {
     "id": "intake-08",
+    "type": "informatif_clear",
     "request": "Quelles sont les règles de la période d'essai pour un étudiant ?",
     "request_type": "informatif"
   },
   {
     "id": "intake-10",
+    "type": "actionnable_clear",
     "request": "Mon employeur m'a licencié sans me donner de raison, que puis-je faire ?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-11",
+    "type": "actionnable_clear",
     "request": "On m'a demandé si j'étais enceinte pendant un entretien d'embauche, quels sont mes recours ?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-13",
+    "type": "actionnable_clear",
     "request": "Mon patron refuse de me rembourser les tests de sélection que j'ai passés, comment réagir ?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-14",
+    "type": "actionnable_clear",
     "request": "J'ai 47 ans et je viens d'être licencié, ai-je droit à un accompagnement et comment le demander ?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-16",
+    "type": "actionnable_clear",
     "request": "Mes allocations de chômage vont être limitées dans le temps, quelles options ai-je ?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-17",
+    "type": "actionnable_clear",
     "request": "Mijn werkgever weigert mij aan te nemen vanwege mijn afkomst, wat kan ik doen?",
     "request_type": "actionnable"
   },
   {
     "id": "intake-19",
+    "type": "actionnable_clear",
     "request": "Mon employeur m'a licencié pour motif grave deux semaines après les faits, puis-je contester ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-informatif_clear-01",
+    "type": "informatif_clear",
+    "request": "Qu'est-ce que le statut unique entre ouvriers et employés ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-02",
+    "type": "informatif_clear",
+    "request": "Quelles sont les conditions pour obtenir des allocations d'insertion ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-04",
+    "type": "informatif_clear",
+    "request": "Qu'est-ce qu'une discrimination indirecte ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-05",
+    "type": "informatif_clear",
+    "request": "Quel est le rôle d'une commission paritaire ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-07",
+    "type": "informatif_clear",
+    "request": "Combien de contrats à durée déterminée peut-on enchaîner ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-08",
+    "type": "informatif_clear",
+    "request": "Qu'est-ce que la disponibilité active pour un chercheur d'emploi en Wallonie ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-10",
+    "type": "informatif_clear",
+    "request": "Comment se calcule le préavis après cinq ans d'ancienneté ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-11",
+    "type": "informatif_clear",
+    "request": "Quelle est la différence entre harcèlement et discrimination ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-13",
+    "type": "informatif_clear",
+    "request": "Qu'est-ce qu'une exigence professionnelle essentielle et déterminante ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-14",
+    "type": "informatif_clear",
+    "request": "Quelles sont les protections des délégués du personnel ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-16",
+    "type": "informatif_clear",
+    "request": "Wat is directe discriminatie volgens het gelijkekansendecreet?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-17",
+    "type": "informatif_clear",
+    "request": "Hoe lang is de opzegtermijn bij ontslag door de werkgever na drie jaar?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-informatif_clear-19",
+    "type": "informatif_clear",
+    "request": "Quelles sanctions prévoit l'ordonnance bruxelloise contre la discrimination à l'embauche ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-actionnable_clear-01",
+    "type": "actionnable_clear",
+    "request": "J'ai été licencié pendant mon congé de maladie, puis-je contester ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-02",
+    "type": "actionnable_clear",
+    "request": "Mon chef me harcèle depuis des mois, quelles démarches dois-je entreprendre ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-04",
+    "type": "actionnable_clear",
+    "request": "Le Forem m'a convoqué à un entretien de contrôle et je ne peux pas y aller, comment faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-05",
+    "type": "actionnable_clear",
+    "request": "L'ONEM a refusé mes allocations, comment introduire un recours ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-07",
+    "type": "actionnable_clear",
+    "request": "J'ai découvert qu'un collègue masculin gagne plus que moi pour le même poste, quelles options ai-je ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-08",
+    "type": "actionnable_clear",
+    "request": "On m'a refusé un poste parce que je porte le voile, que puis-je faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-10",
+    "type": "actionnable_clear",
+    "request": "Mon employeur ne me remet pas mon C4, comment l'obtenir ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-11",
+    "type": "actionnable_clear",
+    "request": "J'ai reçu un avertissement que je trouve injuste, dois-je répondre par écrit ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-13",
+    "type": "actionnable_clear",
+    "request": "Mon employeur exige que je reste joignable le soir, puis-je refuser ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-14",
+    "type": "actionnable_clear",
+    "request": "Un recruteur m'a demandé mon état de santé en entretien, que faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-16",
+    "type": "actionnable_clear",
+    "request": "Mijn werkgever betaalt mijn loon al twee maanden te laat, wat kan ik doen?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-17",
+    "type": "actionnable_clear",
+    "request": "Ik werd ontslagen tijdens mijn ziekteverlof, kan ik dat aanvechten?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-actionnable_clear-19",
+    "type": "actionnable_clear",
+    "request": "Je n'ai pas été retenu après un test de sélection et l'employeur garde mes documents, comment les récupérer ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-01",
+    "type": "hybrid",
+    "request": "Combien de préavis pour 3 ans d'ancienneté ? Mon employeur m'a annoncé mon licenciement ce matin.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-02",
+    "type": "hybrid",
+    "request": "Qu'est-ce qu'un licenciement manifestement déraisonnable ? Je pense que c'est mon cas, on m'a renvoyé sans raison.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-04",
+    "type": "hybrid",
+    "request": "Quelles sont les règles sur les heures supplémentaires ? J'en fais dix par semaine sans être payé.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-05",
+    "type": "hybrid",
+    "request": "C'est quoi une période d'essai pour un étudiant ? On m'a renvoyé au deuxième jour.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-07",
+    "type": "hybrid",
+    "request": "Que dit la loi sur le télétravail ? Mon employeur veut supprimer mes deux jours à la maison.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-08",
+    "type": "hybrid",
+    "request": "Qu'est-ce que la discrimination fondée sur l'âge ? On m'a dit que j'étais trop vieux pour le poste.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-10",
+    "type": "hybrid",
+    "request": "Combien durent les allocations de chômage maintenant ? Je viens de perdre mon emploi.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-11",
+    "type": "hybrid",
+    "request": "Qu'est-ce que le reclassement professionnel ? J'ai 52 ans, je viens d'être licencié et mon employeur ne m'en a jamais parlé.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-13",
+    "type": "hybrid",
+    "request": "Que dit le RGPD sur l'accès à ses données ? Mon ancien employeur refuse de me donner mon dossier.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-14",
+    "type": "hybrid",
+    "request": "Quel est le préavis en cas de démission ? Je veux partir le mois prochain avec 4 ans d'ancienneté.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-16",
+    "type": "hybrid",
+    "request": "Qu'est-ce qu'un faux indépendant ? Je travaille à temps plein pour un seul client qui fixe mes horaires.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-17",
+    "type": "hybrid",
+    "request": "Quelles sont les indemnités en cas de discrimination ? Mon employeur m'a écartée d'une promotion à cause de ma grossesse.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-19",
+    "type": "hybrid",
+    "request": "Qu'est-ce que la limitation des allocations dans le temps ? J'ai reçu un courrier de l'ONEM qui annonce la fin de mon droit.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-20",
+    "type": "hybrid",
+    "request": "C'est quoi un examen médical d'embauche ? On veut me faire un test génétique avant de m'engager.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-22",
+    "type": "hybrid",
+    "request": "Wat zijn kansengroepen? Ik ben werkzoekende met een handicap en word volgens mij niet eerlijk behandeld.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-23",
+    "type": "hybrid",
+    "request": "Combien de jours pour justifier une absence au Forem ? J'ai raté mon rendez-vous de lundi.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-25",
+    "type": "hybrid",
+    "request": "Qu'est-ce qu'un motif grave ? On m'accuse d'un vol que je n'ai pas commis et on veut me licencier.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-hybrid-26",
+    "type": "hybrid",
+    "request": "Comment se calcule l'indemnité de rupture ? Mon employeur m'a licencié sans préavis après 7 ans.",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-personal_context_general-01",
+    "type": "personal_context_general",
+    "request": "Je travaille dans la construction : qu'est-ce qu'une commission paritaire ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-02",
+    "type": "personal_context_general",
+    "request": "Je suis étudiante en droit : que prévoit la CCT 109 ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-04",
+    "type": "personal_context_general",
+    "request": "Je suis RH dans une PME : quelles sont les règles générales de la CCT 38 sur le recrutement ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-05",
+    "type": "personal_context_general",
+    "request": "Je prépare un exposé : comment fonctionne le statut unique ouvriers-employés ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-07",
+    "type": "personal_context_general",
+    "request": "Je suis enseignant : qu'est-ce que le RGPD en quelques mots ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-08",
+    "type": "personal_context_general",
+    "request": "Par curiosité, comment fonctionne la nouvelle limitation des allocations de chômage ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-10",
+    "type": "personal_context_general",
+    "request": "Je suis indépendant : qu'est-ce qu'un contrat de travail selon la loi de 1978 ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-11",
+    "type": "personal_context_general",
+    "request": "Ik woon in Gent: wat regelt het decreet evenredige participatie?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-13",
+    "type": "personal_context_general",
+    "request": "Je suis journaliste : quels sont les critères protégés de la loi genre ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-personal_context_general-14",
+    "type": "personal_context_general",
+    "request": "Je suis comptable : qu'est-ce que l'analyse de la structure de rémunération ?",
+    "request_type": "informatif"
+  },
+  {
+    "id": "intake-third_party-01",
+    "type": "third_party",
+    "request": "Ma mère a 58 ans et l'ONEM veut couper ses allocations, quelles sont ses options ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-02",
+    "type": "third_party",
+    "request": "Un collègue est harcelé par notre chef, comment peut-il se défendre ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-04",
+    "type": "third_party",
+    "request": "Mon mari a été refusé à un emploi à cause de son accent, doit-il porter plainte ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-05",
+    "type": "third_party",
+    "request": "Mon amie enceinte vient d'être licenciée, quels recours a-t-elle ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-07",
+    "type": "third_party",
+    "request": "Mon père a été licencié à 62 ans, a-t-il droit à un reclassement et comment le demander ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-08",
+    "type": "third_party",
+    "request": "Ma sœur a raté son entretien au Forem, comment peut-elle justifier son absence ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-10",
+    "type": "third_party",
+    "request": "Mon colocataire travaille au noir et a eu un accident au travail, quelles démarches peut-il faire ?",
+    "request_type": "actionnable"
+  },
+  {
+    "id": "intake-third_party-11",
+    "type": "third_party",
+    "request": "Mon fils n'a pas été retenu pour un stage à cause de son handicap, comment réagir ?",
     "request_type": "actionnable"
   }
 ]
