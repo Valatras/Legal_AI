@@ -10,6 +10,12 @@ SAFETY_MODEL = SMALL
 # Intake agent
 INTAKE_MODEL = SMALL
 
+# Guardrail d'entrée de l'intake (src/ia/step1_intake/guardrails/)
+# "blocklist_judge" : le juge n'est appelé que si un mot suspect est trouvé (peu coûteux)
+# "judge_all" : blocklist stricte, puis le juge sur toutes les autres demandes
+GUARDRAIL = "blocklist_judge"
+GUARDRAIL_MODEL = TINY
+
 # Réponse directe
 DIRECT_MODEL = SMALL
 

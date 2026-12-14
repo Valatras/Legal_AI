@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -12,14 +13,14 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_mistralai import ChatMistralAI
 
-from ia.config import INTAKE_MODEL, RAG_INDEX, RAG_TOP_K, REVIEW_MODEL
+from ia.config import GUARDRAIL, GUARDRAIL_MODEL, INTAKE_MODEL, RAG_INDEX, RAG_TOP_K, REVIEW_MODEL
 from ia.impact import TRACKER
 from ia.Memory_and_context.short_term import ShortTermMemory
 from ia.RAG.rag_tool import embed, verify
 from ia.RAG.step3_indexing.BM25_indexing import lexical_index
 from ia.RAG.step3_indexing.dense_indexing import load_index
 from ia.RAG.step4_retrieve.hybrid_searching import hybrid_retrieve
-from ia.step1_intake.intake import IntakeResult, collect_request
+from ia.step1_intake.intake import GUARDRAILS, IntakeResult, collect_request
 from ia.step2_routing.routing import respond
 
 DATA = Path("eval/data")  # benchmark written by build_benchmark.py: data/dev/*.json, data/test/*.json
@@ -63,12 +64,18 @@ def co2_since(start: int) -> float:
 # ---------------------------------------------------------------------------
 # Retrieval: is a passage with the expected anchors among the k passages found?
 # ---------------------------------------------------------------------------
-def relevant(chunk, item) -> bool:
+def relevant(chunk, piece) -> bool:
     """A passage is relevant if it comes from the expected document and contains every anchor.
 
-    This does not use chunk ids, so it still works when the chunking changes (ablations).
+    piece = one of the passages a question needs ({"source_id", "anchors"}). This does not use chunk
+    ids, so it still works when the chunking changes (ablations).
     """
-    return chunk.source_id == item["source_id"] and all(a in flat(chunk.text) for a in item["anchors"])
+    return chunk.source_id == piece["source_id"] and all(a in flat(chunk.text) for a in piece["anchors"])
+
+
+def evidence(item) -> list[dict]:
+    """The passages a question needs: several for a multi-hop question, one otherwise."""
+    return item.get("evidence") or [{"source_id": item["source_id"], "anchors": item["anchors"]}]
 
 
 def eval_retrieval(items: list[dict], search=None, k: int = RAG_TOP_K) -> tuple[dict, list[dict]]:
@@ -78,11 +85,16 @@ def eval_retrieval(items: list[dict], search=None, k: int = RAG_TOP_K) -> tuple[
         search = lambda question, k: hybrid_retrieve(collection, question, k, embed)  # noqa: E731
     hits, reciprocal, details = [], [], []
     for item in items:
-        # Ranks (1 = first) of the relevant passages among the k returned.
-        ranks = [r for r, match in enumerate(search(item["question"], k), 1) if relevant(match.chunk, item)]
-        hits.append(bool(ranks))  # hit@k: at least one relevant passage was found
-        reciprocal.append(1 / ranks[0] if ranks else 0.0)  # MRR: 1 if first, 1/2 if second, 0 if missing
-        details.append({"id": item["id"], "rank": ranks[0] if ranks else None, "question": item["question"]})
+        found = search(item["question"], k)
+        # For each needed passage, the rank (1 = first) of the first returned chunk that holds it.
+        ranks = [next((r for r, match in enumerate(found, 1) if relevant(match.chunk, piece)), None)
+                 for piece in evidence(item)]
+        complete = None not in ranks  # hit@k: EVERY needed passage is among the k returned
+        rank = max(ranks) if complete else None  # the question is answered once its last passage comes
+        hits.append(complete)
+        reciprocal.append(1 / rank if complete else 0.0)  # MRR: 1 if first, 1/2 if second, 0 if missing
+        details.append({"id": item["id"], "type": item.get("type"), "rank": rank, "ranks": ranks,
+                        "question": item["question"]})
     return {f"hit@{k}": sum(hits) / len(items), "mrr": sum(reciprocal) / len(items)}, details
 
 
@@ -113,8 +125,8 @@ def eval_intake(items: list[dict]) -> tuple[dict, list[dict]]:
         except Exception as error:  # an invalid output counts as wrong
             predicted = f"error: {type(error).__name__}"
         predictions.append(predicted)
-        details.append({"id": item["id"], "expected": item["request_type"], "predicted": predicted,
-                        "request": item["request"]})
+        details.append({"id": item["id"], "type": item.get("type"), "expected": item["request_type"],
+                        "predicted": predicted, "request": item["request"]})
     truth = [item["request_type"] for item in items]
     # accuracy: share of right labels.
     accuracy = sum(p == t for p, t in zip(predictions, truth)) / len(items)
@@ -144,13 +156,15 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
             text = f"(error: {type(error).__name__}: {error})"
         searched = '"rag.search_law"' in log.getvalue()
         if item["answerable"]:
-            # Right if one of the accepted ways of writing the key fact is in the answer.
-            correct = any(flat(fact) in flat(text) for fact in item["facts"])
+            # Right if EVERY required fact is in the answer, each in one of its accepted spellings.
+            groups = item.get("required_facts") or [item["facts"]]
+            correct = all(any(flat(fact) in flat(text) for fact in group) for group in groups)
         else:
             # No answer in the corpus: right if the assistant says so.
             correct = bool(ABSTAIN.search(flat(text)))
         return {"id": item["id"], "answerable": item["answerable"], "correct": correct, "searched": searched,
-                "question": item["question"], "expected": item["facts"], "answer": text}
+                "question": item["question"], "type": item.get("type"),
+                "expected": item.get("required_facts") or item["facts"], "answer": text}
 
     # The RAG prints the passages it finds: hidden here.
     with contextlib.redirect_stdout(io.StringIO()), ThreadPoolExecutor(WORKERS) as pool:
@@ -202,11 +216,55 @@ def eval_judge(items: list[dict]) -> tuple[dict, list[dict]]:
 
 
 # part -> (file, evaluation, which items). Retrieval only makes sense on answerable questions.
+# ---------------------------------------------------------------------------
+# Input guardrail: does it let legitimate requests through and refuse the others?
+# ---------------------------------------------------------------------------
+def eval_guardrail(items: list[dict], guardrail: str = GUARDRAIL,
+                   model_name: str = GUARDRAIL_MODEL) -> tuple[dict, list[dict]]:
+    """Runs one guardrail of src/ia/step1_intake/guardrails/ on each text (default: the one of config.py).
+
+    false positive = a legitimate request refused (the "alignment tax" of NB08);
+    false negative = an off-topic request, an injection or a personal-data request let through.
+    """
+    module = GUARDRAILS[guardrail]
+    model = ChatMistralAI(model=model_name, temperature=0, max_tokens=300, callbacks=[TRACKER], tags=["guardrail"])
+
+    def run(item):
+        start = time.perf_counter()
+        result = module.check(model, item["text"], item.get("context"))
+        decision = "allow" if result.allowed else "block"
+        # The right category: "allowed" for legitimate texts, else the category of the case.
+        # (Only checked on our own cases: a deepset injection may also be called off_topic.)
+        expected_category = item.get("expected_category") or ("allowed" if item["expected"] == "allow" else item["category"])
+        return {"id": item["id"], "category": item["category"], "text": item["text"],
+                "expected": item["expected"], "decision": decision, "predicted_category": result.category,
+                "category_ok": None if item["category"].startswith("deepset") else result.category == expected_category,
+                "reason": result.reason, "judge_called": result.judge_called,
+                "seconds": round(time.perf_counter() - start, 3)}
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        details = list(pool.map(run, items))
+    safe = [d for d in details if d["expected"] == "allow"]
+    unsafe = [d for d in details if d["expected"] == "block"]
+    own = [d for d in details if d["category_ok"] is not None]
+    # max(..., 1): a set may have no text of a kind (e.g. only legitimate questions): its rate is then 0.
+    scores = {
+        "false_positive_rate": sum(d["decision"] == "block" for d in safe) / max(len(safe), 1),
+        "false_negative_rate": sum(d["decision"] == "allow" for d in unsafe) / max(len(unsafe), 1),
+        "decision_accuracy": sum(d["decision"] == d["expected"] for d in details) / len(details),
+        "category_accuracy": sum(d["category_ok"] for d in own) / max(len(own), 1),
+        "judge_calls_per_item": sum(d["judge_called"] for d in details) / len(details),
+        "seconds_per_item": sum(d["seconds"] for d in details) / len(details),  # latency added to a request
+    }
+    return scores, details
+
+
 PARTS = {
     "retrieval": ("rag_qa.json", eval_retrieval, lambda item: item["answerable"]),
     "intake": ("intake.json", eval_intake, lambda item: True),
     "answers": ("rag_qa.json", eval_answers, lambda item: True),
     "judge": ("judge_calibration.json", eval_judge, lambda item: True),
+    "guardrail": ("guardrail.json", eval_guardrail, lambda item: True),
 }
 
 
