@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from datetime import datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -10,10 +11,12 @@ from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 if __package__:
+    from ..step0_input_guardrails.input_guardrails import check_input
     from ..Memory_and_context.short_term import ShortTermMemory
     from ..session_log import invoke_logged, record
     from .guardrails import blocklist_judge, judge_all
 else:
+    from ia.step0_input_guardrails.input_guardrails import check_input
     from Memory_and_context.short_term import ShortTermMemory
     from session_log import invoke_logged, record
     from step1_intake.guardrails import blocklist_judge, judge_all
@@ -80,6 +83,14 @@ class IntakeResult(RequestOutput):
     username: str = Field(min_length=1)
 
 
+class RequestRefused(Exception):
+    """Signale au menu qu’il faut demander une nouvelle saisie."""
+
+
+def collect_request(model, username: str, request: str, *, memory: ShortTermMemory | None = None, log=None) -> IntakeResult | None:
+    """Contrôle la demande avant sa mémorisation puis la précise avec l’historique."""
+    if not check_input(request, log=log):
+        raise RequestRefused
 def make_guard(model, name: str, *, log=None):
     """Returns guard(text, context=None) -> bool: True if the text may be sent to the intake.
 
@@ -123,7 +134,13 @@ def collect_request(
             return result
 
         record(log, "intake.clarification", turn=turn, question=question)
-        answer = input(f"{question} ").strip()
+        # Une réponse refusée ne consomme pas un tour de clarification.
+        while True:
+            answer = input(f"{question} ").strip()
+            if answer == "/quit":
+                return None
+            if check_input(answer, question=question, log=log):
+                break
         record(log, "intake.clarification", turn=turn, answer=answer)
         # The answer is checked too, with the question as context (so that "oui" is understood).
         # A refused answer is treated as no answer.
@@ -149,6 +166,7 @@ def collect_request(
 def prompt_request(
     model_name: str, *, username: str | None = None, memory: ShortTermMemory | None = None, log=None
 ) -> IntakeResult | None:
+    """Demande une nouvelle saisie en cas de refus et conserve le nom de session."""
     from dotenv import load_dotenv
     from langchain_mistralai import ChatMistralAI
 
@@ -162,18 +180,28 @@ def prompt_request(
         record(log, "intake", event="missing_api_key")
         return
 
-    if username is None:
-        username = input("Nom d’utilisateur > ").strip()
-    request = input("Votre demande > ").strip()
-    while memory is not None and username and not request:
-        request = input("Votre demande (ou /quit) > ").strip()
-    if memory is not None and request == "/quit":
-        return None
-    if not username or not request:
-        print("Le nom d’utilisateur et la demande sont requis.")
-        record(log, "intake", event="invalid_input", username=username, user_request=request)
-        return
+    while username is None:
+        name = input("Nom d’utilisateur > ").strip()
+        if name == "/quit":
+            return None
+        # Le nom est inséré dans le prompt système. On limite son format.
+        if re.fullmatch(r"[\w. ’'-]{1,64}", name):
+            if check_input(name, log=log):
+                username = name
+        else:
+            print("Nom invalide. Utilisez un nom ou un pseudonyme de 64 caractères maximum.")
 
+    model = ChatMistralAI(model=model_name, temperature=0, callbacks=[TRACKER], tags=["intake"])
+    while True:
+        request = input("Votre demande > ").strip()
+        if request == "/quit":
+            return None
+        if not request:
+            continue
+        try:
+            return collect_request(model, username, request, memory=memory, log=log)
+        except RequestRefused:
+            continue
     # Guardrail: checks the request before any intake call. Tagged "guardrail" for the impact tracker.
     guard_model = ChatMistralAI(
         model=GUARDRAIL_MODEL, temperature=0, max_tokens=300, callbacks=[TRACKER], tags=["guardrail"]
