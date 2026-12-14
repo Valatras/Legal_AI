@@ -1,0 +1,9 @@
+strategy,dialogue,context,summary_in,summary_out,summaries,probe_in,probe_out,co2_g,hits,total,conflicts,answer,sizes
+full_history,correction,2135,0,0,0,419,13,0.000538,4,4,0,"Orme,Namur,2019,mardi","[15, 76, 136, 181, 232, 290, 341, 396, 468]"
+full_history,deux_dossiers,2139,0,0,0,397,10,0.000414,4,4,0,"Iris, Mons, CDD, PDF","[22, 80, 138, 193, 240, 289, 336, 389, 452]"
+sliding_window,correction,956,0,0,0,162,6,0.000248,1,4,0,"?, ?, ?, mardi","[15, 76, 136, 115, 116, 121, 122, 118, 137]"
+sliding_window,deux_dossiers,939,0,0,0,151,5,0.000207,1,4,0,"?, ?, ?, PDF","[22, 80, 138, 127, 116, 112, 105, 112, 127]"
+window_summary,correction,1849,1974,904,6,353,11,0.037848,2,4,0,"?, ?, 2019, mardi","[15, 76, 136, 255, 255, 256, 256, 290, 310]"
+window_summary,deux_dossiers,2321,2354,1385,6,447,10,0.057704,4,4,0,"Iris,Mons,CDD,PDF","[22, 80, 138, 265, 284, 388, 347, 391, 406]"
+compaction,correction,1941,1153,608,3,425,13,0.025688,4,4,0,"Orme,Namur,2019,mardi","[15, 76, 136, 181, 232, 290, 281, 325, 405]"
+compaction,deux_dossiers,1814,794,306,2,317,9,0.013030000000000002,3,4,0,"?,Mons,CDD,PDF","[22, 80, 138, 193, 240, 289, 259, 312, 281]"

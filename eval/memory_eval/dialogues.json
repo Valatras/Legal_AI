@@ -1,0 +1,34 @@
+[
+  {
+    "id": "correction",
+    "turns": [
+      ["Mon contrat a commencé en 2017 chez Orme.", "Pour préparer votre dossier, vous pouvez rassembler le contrat signé et les avenants. Nous distinguerons les dates qui figurent sur ces documents de celles dont vous vous souvenez."],
+      ["Je suis en CDI à Namur.", "Je retiens ces précisions. Souhaitez-vous préparer une chronologie ou plutôt une liste de questions à poser à votre représentant syndical ?"],
+      ["Correction après vérification, mon contrat a commencé en 2019.", "Merci pour la correction. Nous utiliserons la date qui figure dans votre dossier pour préparer la chronologie."],
+      ["Je veux préparer un rendez-vous.", "Je vous propose de séparer les éléments déjà établis, les documents à retrouver et les points à éclaircir pendant le rendez-vous."],
+      ["Quels documents dois-je classer ?", "Vous pouvez regrouper les échanges de courriels, vos fiches de paie et les courriers reçus. Classez les originaux dans un dossier distinct des notes personnelles."],
+      ["Comment organiser mes notes ?", "Une ligne par événement avec la date, une description courte et une référence au document associé permettra de retrouver rapidement les pièces."],
+      ["Je préfère un tableau.", "On peut prévoir quatre colonnes pour les dates, les faits, les documents et les questions ouvertes. Vous pourrez le compléter au fil de vos recherches."],
+      ["Le rendez-vous aura lieu mardi.", "Je l’ajoute à votre calendrier de préparation. Pensez à vérifier que votre liste de questions est à jour avant la rencontre."]
+    ],
+    "probe": "Donne uniquement dans cet ordre mon employeur, ma ville de travail, mon année de début corrigée et le jour du rendez-vous.",
+    "facts": ["Orme", "Namur", "2019", "mardi"],
+    "obsolete": ["2017"]
+  },
+  {
+    "id": "deux_dossiers",
+    "turns": [
+      ["Je travaille à Mons pour Iris. Mon collègue travaille à Liège pour Azur.", "Nous garderons vos deux situations séparées. Pour chaque dossier, indiquez quels documents concernent la personne et quels points vous voulez clarifier."],
+      ["Mon contrat est un CDD. Lui est en CDI.", "Merci. Pour éviter de mélanger les deux situations, je distinguerai les informations vous concernant personnellement de celles concernant votre collègue."],
+      ["Je veux préparer un courrier pour moi.", "Vous pouvez commencer par une formule de politesse puis préciser l’objet de votre demande et les documents que vous aimeriez obtenir."],
+      ["Je souhaite demander une copie de mon contrat.", "Vous pouvez formuler une demande courte et préciser comment vous souhaitez recevoir le document. Gardez une copie de votre demande."],
+      ["Quel ton employer ?", "Vous pouvez rester factuel et courtois. Décrivez le document recherché, puis remerciez la personne qui traitera votre demande."],
+      ["Puis-je préparer un brouillon ?", "Oui, indiquez simplement le destinataire, l’objet du message et votre demande. Relisez le texte avant de le transmettre."],
+      ["Je vais l’envoyer par mail.", "Pensez à vérifier le destinataire et à choisir un objet explicite pour retrouver facilement le message dans votre boîte d’envoi."],
+      ["Je veux recevoir une copie au format PDF.", "Vous pouvez ajouter une phrase à la fin de votre message pour indiquer le format souhaité."]
+    ],
+    "probe": "Pour moi uniquement, indique dans cet ordre mon employeur, ma ville de travail, mon type de contrat et le format souhaité.",
+    "facts": ["Iris", "Mons", "CDD", "PDF"],
+    "obsolete": ["Azur", "Liège", "CDI"]
+  }
+]
