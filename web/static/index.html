@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellAI · Droit du travail belge</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<section id="auth" hidden>
+ <div class="cover">
+  <div class="brand"><i data-icon="mark"></i>BellAI</div>
+  <div class="intro"><small>Droit du travail belge</small><h1>Vos questions de travail,<br><em>en toute clarté.</em></h1></div>
+  <svg id="art" viewBox="0 0 640 370" aria-hidden="true"></svg>
+ </div>
+ <main class="login">
+  <form id="credentials">
+   <div class="brand mobile"><i data-icon="mark"></i>BellAI</div>
+   <h2 id="heading">Bon retour</h2>
+   <p id="subtitle">Connectez-vous pour retrouver vos conversations.</p>
+   <div class="tabs"><button type="button" class="selected" id="login">Connexion</button><button type="button" id="register">Créer un compte</button></div>
+   <label for="username">Nom d’utilisateur</label>
+   <input id="username" required maxlength="64" autocomplete="username" placeholder="Votre pseudonyme">
+   <label for="password">Mot de passe</label>
+   <div class="pass"><input id="password" type="password" autocomplete="current-password" required minlength="10" maxlength="256" placeholder="10 caractères minimum"><button type="button" id="eye" aria-label="Afficher le mot de passe" data-icon="eye"></button></div>
+   <div class="error" id="authError" role="alert"></div>
+   <button class="primary" id="submit"><span>Se connecter</span><i data-icon="arrow"></i></button>
+   <p class="note"><i data-icon="lock"></i>Historique enregistré sur votre serveur BellAI.<br>Les messages sont traités par Mistral.</p>
+  </form>
+ </main>
+</section>
+<section id="workspace" hidden>
+ <button id="veil" aria-label="Fermer le menu"></button>
+ <aside>
+  <div class="brand"><i data-icon="mark"></i>BellAI</div>
+  <button id="new"><i data-icon="plus"></i>Nouvelle conversation</button>
+  <div class="search"><i data-icon="search"></i><input id="filter" type="search" aria-label="Rechercher une conversation" placeholder="Rechercher un titre"></div>
+  <small>Conversations</small>
+  <nav id="list"></nav>
+  <div class="account"><b id="avatar"></b><span id="accountName"></span><button id="logout" title="Déconnexion" aria-label="Déconnexion" data-icon="logout"></button></div>
+ </aside>
+ <main class="conversation">
+  <header><button id="menu" aria-label="Menu" data-icon="menu"></button><strong id="title"></strong><button id="rename" aria-label="Renommer" title="Renommer" data-icon="edit"></button><button id="delete" aria-label="Supprimer" title="Supprimer" data-icon="trash"></button></header>
+  <div id="thread">
+   <div id="welcome">
+    <i data-icon="mark"></i>
+    <small>Droit du travail belge</small>
+    <h2 id="greeting"></h2>
+    <p>Quelle est votre question aujourd’hui ?</p>
+    <div id="topics"></div>
+   </div>
+   <article id="messages" aria-live="polite"></article>
+  </div>
+  <footer>
+   <div id="feedback" role="status"></div>
+   <form id="composer"><textarea id="draft" rows="2" maxlength="4000" required aria-label="Votre message" placeholder="Décrivez votre situation…"></textarea>
+   <button id="send" title="Envoyer" aria-label="Envoyer" data-icon="up"></button></form>
+   <div class="hint">BellAI peut se tromper. Vérifiez les sources et évitez les données sensibles.</div>
+  </footer>
+ </main>
+</section>
+<dialog id="dialog"><form id="editForm"><h3></h3><p></p><input id="newTitle" required maxlength="100" aria-label="Titre"><div class="error" role="alert"></div><div class="actions"><button id="cancel" type="button">Annuler</button><button class="primary" id="confirm"></button></div></form></dialog>
+</body></html>

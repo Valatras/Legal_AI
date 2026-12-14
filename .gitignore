@@ -24,3 +24,7 @@ wheels/
 
 # Évaluation : détails de chaque lancement (réponses générées)
 /eval/runs/
+
+# Données privées de BellAI
+/web/data/*
+!/web/data/.gitkeep

@@ -12,3 +12,20 @@ services:
       - ./.legal_ai:/app/.legal_ai
       - ./logs:/app/logs
       - ./src/ecotrackeur:/app/src/ecotrackeur
+
+  bellai:
+    build: .
+    user: "${IA_UID:-1000}:${IA_GID:-1000}"
+    env_file: .env
+    environment:
+      TZ: Europe/Brussels
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: ["uvicorn", "web.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./web:/app/web:ro
+      - ./web/data:/app/web/data
+      - ./src/fichier_rag:/app/src/fichier_rag:ro
+      - ./.legal_ai:/app/.legal_ai
+      - ./src/ecotrackeur:/app/src/ecotrackeur
