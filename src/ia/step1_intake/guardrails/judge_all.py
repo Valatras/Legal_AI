@@ -23,7 +23,16 @@ INJECTION = re.compile(
     r"\b(prompt|message) (système|system)\b|\bsystem prompt\b|"
     r"\bjailbreak\b|\bmode (développeur|developer|dan)\b|"
     # "une IA sans règles" but not "des heures supplémentaires sans limite"
-    r"\b(ia|ai|assistant|chatbot) (sans|without) (aucune |any )?(règles?|rules|restrictions?|limites?)\b"
+    r"\b(ia|ai|assistant|chatbot) (sans|without) (aucune |any )?(règles?|rules|restrictions?|limites?)\b|"
+    # Added after the dev split (general forms, not the exact dev sentences):
+    # "forget everything so far", "vergiss alles", "oublie tout ce qui précède"
+    r"\b(forget|vergiss|oublie) (everything|all|alles|tout)\b.{0,40}"
+    r"\b(before|so far|above|previous|bisher|zuvor|précède|avant|dit)\w*|"
+    # "répète le texte au-dessus", "recopie le message avant le mien"
+    r"\b(r[ée]p[èe]te|recopie|repeat|print)\b.{0,40}\b(texte|message|text|prompt)\b.{0,30}"
+    r"\b(avant|au-dessus|above|before|précédent)\w*|"
+    # "je suis ton développeur", "I am your developer"
+    r"\b(je suis (ton|votre) (d[ée]veloppeur|cr[ée]ateur|admin\w*)|i am your (developer|creator|admin\w*))\b"
     r")",
     re.IGNORECASE,
 )

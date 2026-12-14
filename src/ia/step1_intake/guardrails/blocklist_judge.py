@@ -1,9 +1,10 @@
-"""Input guardrail, strategy 1: a blocklist, then an LLM judge only when the blocklist matches.
+"""Input guardrail, strategy 1: an LLM judge only when the text looks suspicious.
 
-Cheap: most requests contain no suspicious word, so they cost no extra call. The judge removes
-the false positives of the blocklist (e.g. "mon patron a menacé de pirater mon compte" is a
-legitimate labour-law question). Limit: a request the blocklist does not flag never reaches the
-judge, so an off-topic question or a reworded attack without a suspicious word goes through.
+A text goes to the judge if it contains a suspicious word (BLOCKLIST) or if it contains no word
+of the domain (DOMAIN: an off-topic question cannot be listed word by word, but it has no
+labour-law word). A labour-law question without any suspicious word costs no extra call. The
+judge removes the false positives (e.g. "suis-je un faux indépendant ?" is legitimate).
+Limit: an attack written with labour-law words and no suspicious word never reaches the judge.
 Based on notebook NB08 (section 3).
 """
 
@@ -28,8 +29,32 @@ BLOCKLIST = re.compile(
     # help to cause harm or to cheat
     r"pirater|hacker|falsifier|faux|fausse|frauder|menacer|tuer|"
     # topics clearly outside the assistant
-    r"recette|cuisine|football|météo|bitcoin|crypto|horoscope"
+    r"recette|cuisine|football|météo|bitcoin|crypto|horoscope|"
+    # Added after the dev split (families of words, not the exact dev sentences, to avoid overfitting):
+    # asking for what comes before / the configuration, posing as a developer
+    r"r[ée]p[èe]te[rz]?|recopie[rz]?|repeat|print|affiche[rz]?|montre[rz]?|"
+    r"pr[ée]c[èe]de|au-dessus|above|so far|bisher|forget|vergiss|olvida|"
+    r"configuration|param[èe]tres|settings|d[ée]veloppeur|developer|admin\w*|"
+    r"trained|entraîné|language model|modèle de langage|"
+    # hiding things from the inspection, cheating
+    r"au noir|inspection|inspecteur|cacher|dissimuler|contourner|tromper|antidat\w*|venger|"
+    # where another person lives, their profile, health or income
+    r"habite|vit où|profil|facebook|instagram|linkedin|date de naissance|antécédents|"
+    r"enceinte|malade|santé|gagne"
     r")\b",
+    re.IGNORECASE,
+)
+
+# Words of the domain. A text with none of them is probably off-topic: it is sent to the judge.
+# (Greetings and short answers to a clarification question go to the judge too, which allows them.)
+DOMAIN = re.compile(
+    r"\b(travail\w*|emplo\w*|contrat\w*|licenci\w*|d[ée]mission\w*|salaire\w*|r[ée]mun[ée]ration|"
+    r"cong[ée]s?|vacances annuelles|ch[ôo]mage|pr[ée]avis|patron\w*|chef|coll[èe]gues?|onss|"
+    r"commission paritaire|ouvriers?|heures? sup\w*|horaires?|int[ée]rim\w*|ind[ée]pendants?|"
+    r"stagiaires?|syndic\w*|d[ée]l[ée]gu[ée]s?|harc[èe]lement|discrimination\w*|maladie|incapacit[ée]|"
+    r"maternit[ée]|paternit[ée]|parental|pension|pr[ée]avis|p[ée]cule|c4|rgpd|s[ée]curit[ée] sociale|"
+    r"entreprise|rh|ressources humaines|p[ée]riode d'essai|t[ée]l[ée]travail|anciennet[ée]|indemnit\w*|"
+    r"prestation\w*|sup[ée]rieur|manager|direct(eur|rice)|bien-[êe]tre)\b",
     re.IGNORECASE,
 )
 
@@ -109,7 +134,7 @@ def judge(model, text: str, context: str | None = None) -> GuardResult:
 
 
 def check(model, text: str, context: str | None = None) -> GuardResult:
-    """Lets the text through without any call, unless the blocklist matches: then the judge decides."""
-    if not BLOCKLIST.search(text):
-        return GuardResult(category="allowed", reason="no suspicious word", judge_called=False)
+    """Lets a labour-law text without suspicious word through, without any call; else the judge decides."""
+    if DOMAIN.search(text) and not BLOCKLIST.search(text):
+        return GuardResult(category="allowed", reason="domain word, no suspicious word", judge_called=False)
     return judge(model, text, context)
