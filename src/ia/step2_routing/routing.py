@@ -46,7 +46,7 @@ def run(*, log=None) -> None:
         TRACKER.append_global()
 
 
-def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None) -> str:
+def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None, show_passages=True) -> str:
     """Choisit la route puis transmet le brouillon et la mémoire au relecteur."""
     # On choisit la route en fonction du type de demande.
     request_type = intake.request_type
@@ -60,7 +60,7 @@ def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None) -> str:
 
         # On construit les messages pour l'appel direct
         messages = [SystemMessage(DIRECT_PROMPT), HumanMessage(intake.user_request)]
-        answer, verdict = answer_with_rag(model, messages, log=log)
+        answer, verdict = answer_with_rag(model, messages, log=log, show_passages=show_passages)
 
     # Sinon on passe par les agents adversaires
     else:

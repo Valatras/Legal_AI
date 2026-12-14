@@ -124,6 +124,7 @@ def answer_with_rag(
             args = call["args"]
             if name == "search_law" and isinstance(args.get("question"), str) and args["question"].strip():
                 question = args["question"]
+                record(log, "progress.local", event="input")
                 result = search_law.invoke({"question": question})
                 local_question = question
                 passages.append(result)
@@ -140,6 +141,7 @@ def answer_with_rag(
                 # Réutilise la question locale, jamais une URL proposée par le modèle.
                 web_checked = True
                 if needs_web(model, web_question, passages):
+                    record(log, "progress.web", event="input")
                     result = search_official_sources.invoke({"question": web_question})
                     record(log, name, caller=step, question=web_question, result=result)
                 else:
@@ -147,6 +149,7 @@ def answer_with_rag(
                     record(log, "web_skipped", caller=step)
             else:
                 result = "Outil indisponible ou arguments invalides."
+            record(log, step, event="resume")
             messages.append(ToolMessage(content=result, name=name, tool_call_id=call["id"]))
     else:  # runs only if the loop ended without a break
         # No searches left: final answer with what was found.
@@ -156,6 +159,7 @@ def answer_with_rag(
     # No search = nothing to check the answer against.
     if not verify_answer or not passages:
         return answer, None
+    record(log, "progress.verify", event="input")
     return answer, verify(model, answer, passages, log=log)
 
 
