@@ -4,6 +4,9 @@ TINY = "ministral-3b-latest"
 SMALL = "mistral-small-latest"
 LARGE = "mistral-large-latest"
 
+# Juge de sécurité avant l’Intake
+SAFETY_MODEL = SMALL
+
 # Intake agent
 INTAKE_MODEL = SMALL
 

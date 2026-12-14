@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from datetime import datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -10,9 +11,11 @@ from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 if __package__:
+    from ..step0_input_guardrails.input_guardrails import check_input
     from ..Memory_and_context.short_term import ShortTermMemory
     from ..session_log import invoke_logged, record
 else:
+    from ia.step0_input_guardrails.input_guardrails import check_input
     from Memory_and_context.short_term import ShortTermMemory
     from session_log import invoke_logged, record
 
@@ -65,8 +68,14 @@ class IntakeResult(RequestOutput):
     username: str = Field(min_length=1)
 
 
-def collect_request(model, username: str, request: str, *, memory: ShortTermMemory | None = None, log=None) -> IntakeResult:
-    """Utilise les échanges de la session pour préciser et classer la demande actuelle."""
+class RequestRefused(Exception):
+    """Signale au menu qu’il faut demander une nouvelle saisie."""
+
+
+def collect_request(model, username: str, request: str, *, memory: ShortTermMemory | None = None, log=None) -> IntakeResult | None:
+    """Contrôle la demande avant sa mémorisation puis la précise avec l’historique."""
+    if not check_input(request, log=log):
+        raise RequestRefused
     record(log, "intake", event="input", username=username, user_request=request)
     today = datetime.now(ZoneInfo("Europe/Brussels")).date()
     system_prompt = SYSTEM_PROMPT.format(
@@ -87,7 +96,13 @@ def collect_request(model, username: str, request: str, *, memory: ShortTermMemo
             return result
 
         record(log, "intake.clarification", turn=turn, question=question)
-        answer = input(f"{question} ").strip()
+        # Une réponse refusée ne consomme pas un tour de clarification.
+        while True:
+            answer = input(f"{question} ").strip()
+            if answer == "/quit":
+                return None
+            if check_input(answer, question=question, log=log):
+                break
         record(log, "intake.clarification", turn=turn, answer=answer)
         memory.add_assistant(question)
         memory.add_user(answer or "(aucune précision)")
@@ -109,6 +124,7 @@ def collect_request(model, username: str, request: str, *, memory: ShortTermMemo
 def prompt_request(
     model_name: str, *, username: str | None = None, memory: ShortTermMemory | None = None, log=None
 ) -> IntakeResult | None:
+    """Demande une nouvelle saisie en cas de refus et conserve le nom de session."""
     from dotenv import load_dotenv
     from langchain_mistralai import ChatMistralAI
 
@@ -121,23 +137,28 @@ def prompt_request(
         record(log, "intake", event="missing_api_key")
         return
 
-    if username is None:
-        username = input("Nom d’utilisateur > ").strip()
-    request = input("Votre demande > ").strip()
-    while memory is not None and username and not request:
-        request = input("Votre demande (ou /quit) > ").strip()
-    if memory is not None and request == "/quit":
-        return None
-    if not username or not request:
-        print("Le nom d’utilisateur et la demande sont requis.")
-        record(log, "intake", event="invalid_input", username=username, user_request=request)
-        return
+    while username is None:
+        name = input("Nom d’utilisateur > ").strip()
+        if name == "/quit":
+            return None
+        # Le nom est inséré dans le prompt système. On limite son format.
+        if re.fullmatch(r"[\w. ’'-]{1,64}", name):
+            if check_input(name, log=log):
+                username = name
+        else:
+            print("Nom invalide. Utilisez un nom ou un pseudonyme de 64 caractères maximum.")
 
-    # Model à utiliser pour l'intake
     model = ChatMistralAI(model=model_name, temperature=0, callbacks=[TRACKER], tags=["intake"])
-
-    # On appelle collect_request pour traiter la demande "request" et obtenir le résultat final.
-    return collect_request(model, username, request, memory=memory, log=log)
+    while True:
+        request = input("Votre demande > ").strip()
+        if request == "/quit":
+            return None
+        if not request:
+            continue
+        try:
+            return collect_request(model, username, request, memory=memory, log=log)
+        except RequestRefused:
+            continue
 
 
 def run(model_name: str, *, log=None) -> None:
