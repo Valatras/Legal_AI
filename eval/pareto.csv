@@ -1,0 +1,6 @@
+front,name,group,co2_g_per_question,fact_in_answer,abstention,overall
+False,baseline (config.py),ablations,0.038525,0.7571,0.5,0.7307307692307692
+False,- input guardrail,ablations,0.040567,0.8,0.0,0.717948717948718
+False,- RAG,ablations,0.03012,0.3143,0.375,0.320525641025641
+False,- verification,ablations,0.029959,0.7714,0.375,0.7307435897435897
+True,- final review,ablations,0.025545,0.8,0.375,0.7564102564102564
