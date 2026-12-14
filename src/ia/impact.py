@@ -25,7 +25,7 @@ IMPACTS = {
 
 # Parts of the agent listed in the global CSV, with "oui" / "non" for each run.
 # A model without one of these tags is counted in "other" (e.g. a new agent not added here yet).
-PARTS = ["intake", "direct", "defense", "opposing", "judge", "review", "rag", "other"]
+PARTS = ["guardrail", "intake","direct", "defense", "opposing", "judge", "review", "rag", "other"]
 TOTALS = ["input_tokens", "output_tokens", *IMPACTS]
 # "run" is the number of the run (1, 2, 3...): the request itself is not stored, to keep users anonymous.
 GLOBAL_COLUMNS = ["run", "timestamp", *PARTS, "calls", *TOTALS]
