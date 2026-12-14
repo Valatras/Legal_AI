@@ -1,9 +1,3 @@
-"""Compares the two input guardrails (blocklist_judge and judge_all) on the same benchmark.
-
-Usage: uv run python eval/compare_guardrails.py --split dev
-Writes eval/guardrail_table.md and appends every score to eval/results.csv (details in eval/runs/).
-"""
-
 import argparse
 from datetime import datetime
 from pathlib import Path

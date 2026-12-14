@@ -35,6 +35,66 @@ IA_UID="$(id -u)" IA_GID="$(id -g)" docker compose run --build --rm ia
 
 Le corpus `src/fichier_rag` est monté en lecture seule. L’index et les journaux sont conservés dans `.legal_ai/` et `logs/` sur votre machine. Si l’index manque ou que le corpus change, utilisez l’option **4. Indexer les documents du RAG**. La clé Mistral est chargée au lancement depuis `.env`.
 
+## Tests et évaluation
+
+Toutes les commandes se lancent depuis la racine du projet.
+
+### Tests unitaires (sans appel à l’API)
+
+```bash
+uv run python -m unittest discover -s tests
+```
+
+### Benchmark
+
+Les questions et les réponses attendues sont dans `eval/data/dev/` et `eval/data/test/`. Le split `dev` sert à régler l’assistant, le split `test` ne sert qu’à la mesure finale. Pour reconstruire ces fichiers (télécharge les exemples deepset/prompt-injections) :
+
+```bash
+uv run python eval/build_benchmark.py
+```
+
+Les commandes suivantes appellent l’API Mistral (`MISTRAL_API_KEY` dans `.env`) et coûtent des tokens. Chaque score est ajouté à `eval/results.csv`, le détail de chaque question va dans `eval/runs/`.
+
+### Évaluer l’assistant actuel
+
+```bash
+uv run python eval/evaluate.py --split dev                      # toutes les parties
+uv run python eval/evaluate.py --split dev --part retrieval      # retrieval, intake, answers, judge ou guardrail
+uv run python eval/evaluate.py --split test --label "mon essai"  # nom de la configuration dans results.csv
+```
+
+### Table d’ablation
+
+Chaque ligne retire une technique à l’assistant. Résultat dans `eval/ablation_table.md`.
+
+```bash
+uv run python eval/ablations.py --split dev
+uv run python eval/ablations.py --split test --only answers     # retrieval, answers ou guardrail : remplace seulement cette section
+```
+
+### Comparer les deux guardrails
+
+Compare `blocklist_judge` et `judge_all`. Résultat dans `eval/guardrail_table.md`.
+
+```bash
+uv run python eval/compare_guardrails.py --split dev
+```
+
+### Front de Pareto (qualité / gCO2e)
+
+Compare les ablations et plusieurs modèles Mistral. Sans `--run`, rien n’est appelé : le script affiche le plan et une estimation des gCO2e. Les résultats sont gardés dans `eval/pareto_results.json`, un run interrompu reprend où il s’est arrêté. Résultats dans `eval/pareto.md`, `eval/pareto.csv` et `eval/pareto.png`.
+
+```bash
+uv run python eval/pareto.py                           # plan seulement, aucun appel
+uv run python eval/pareto.py --reuse-ablations         # reprend les ablations déjà mesurées, sans appel
+uv run python eval/pareto.py --run --split dev         # première passe moins chère
+uv run python eval/pareto.py --run --split test        # chiffres finaux
+uv run python eval/pareto.py --run --group sober       # un seul groupe : ablations, models, single model, sober, mixed
+uv run python eval/pareto.py --run --config "all ministral-8b"
+uv run python eval/pareto.py --guardrails --run        # ajoute le front du guardrail
+uv run python eval/pareto.py --run --force             # remesure tout (après un changement de prompt)
+```
+
 à faire pour plus tard :
 
 - Interface web
