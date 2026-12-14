@@ -1,5 +1,7 @@
 # IA
 
+**[BellAI, interface web](web/README.md)** — Après configuration de la clé et de l’index, exécutez `docker compose up -d --build bellai` et ouvrez [BellAI sur le port 8000](http://127.0.0.1:8000). Les conversations sont conservées dans SQLite par compte.
+
 Copiez `.env.schema` vers `.env` et renseignez votre clé Mistral dans `MISTRAL_API_KEY`. Puis lancez le menu avec `uv run ia` depuis la racine du projet.
 
 Choisissez **Intake Agent**, puis saisissez votre nom d’utilisateur et votre demande. L’agent pose jusqu’à deux questions si des précisions sont utiles. Il affiche ensuite un objet JSON avec les clés `user_request`, `username` et `request_type`. Le type vaut `informatif` ou `actionnable`.
