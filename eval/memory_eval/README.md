@@ -20,3 +20,17 @@ Les entrées estimées cumulent deux lectures de l’historique par tour (Intake
 ## Reproduire
 
 Depuis la racine avec MISTRAL_API_KEY dans .env, exécuter `uv run python eval/memory_eval/benchmark.py --keep 4 --threshold 300`. Les appels sont facturables. Le script remplace le CSV et ce rapport après une exécution complète.
+
+## interprétation 
+
+Full History
+Il obtient le meilleur rappel sur ces conversations courtes. C'est notre référence expérimentale.
+
+Sliding Window
+Il réduit considérablement la consommation de tokens, mais oublie 75 % des faits évalués. C'est problématique pour notre domaine juridique.
+
+Window + Summary
+C'est la surprise de cette première expérience. Les appels supplémentaires nécessaires à la génération des résumés coûtent davantage que les économies réalisées.
+
+Compaction
+Elle conserve sept faits sur huit et nécessite moins de résumés que la stratégie incrémentale. Elle apparaît comme une candidate intéressante pour les conversations plus longues.
