@@ -128,11 +128,11 @@ def collect_request(
     )
     if memory is None:
         memory = ShortTermMemory()
-    memory.add_user(request)
+    memory.start_request(request)
     decide = model.with_structured_output(IntakeDecision)
 
     for turn in range(1, MAX_CLARIFICATIONS + 1):
-        messages = [SystemMessage(system_prompt), *memory.history]
+        messages = [SystemMessage(system_prompt), *memory.messages()]
         decision = invoke_logged(decide, messages, log, f"intake.turn_{turn}")
         question = (decision.clarification or "").strip()
         if not question:
@@ -159,7 +159,7 @@ def collect_request(
     )
 
     # with_structured_output permet de définir le schéma de sortie attendu. Ici, on attend un schéma conforme à RequestOutput.
-    messages = [final_prompt, *memory.history]
+    messages = [final_prompt, *memory.messages()]
     details = invoke_logged(model.with_structured_output(RequestOutput), messages, log, "intake.final")
 
     result = IntakeResult(username=username, **details.model_dump())
