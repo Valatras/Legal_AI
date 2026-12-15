@@ -57,3 +57,32 @@ async def stream(run, data, user):
         if "progress" not in item:
             break
     await task
+
+
+class ResponseTrace:
+    """Collecte les étapes d’une seule réponse en relayant le loader en direct."""
+
+    tools = {
+        "rag.search_law": "search_law",
+        "calculate_seniority": "calculate_seniority",
+        "search_official_sources": "search_official_sources",
+    }
+
+    def __init__(self, notify=None):
+        self.notify = notify
+        self.route = None
+        self.steps = []
+
+    def __call__(self, step, event="input", route=None):
+        """Conserve les appels terminés sous leur agent, sans arguments ni résultats."""
+        if self.notify:
+            self.notify(step, event, route)
+        if step == "routing":
+            self.route = route
+        elif step in self.tools and self.steps:
+            self.steps[-1]["tools"].append(self.tools[step])
+        elif event == "input" and (
+            step in {"guardrail", "memory", "direct", "judge", "review", "progress.verify"}
+            or step.startswith(("intake.", "defense.turn_", "opposing.turn_"))
+        ):
+            self.steps.append({"name": step, "tools": []})

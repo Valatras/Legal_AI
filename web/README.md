@@ -28,3 +28,7 @@ Sur Linux, si les dossiers montés ne sont pas accessibles en écriture, défini
 ## Tests
 
 Depuis la racine, `uv run python -m unittest discover -s tests` vérifie notamment les accès entre comptes, la reprise des clarifications, le résumé et les modifications de titres avec une base temporaire et des modèles simulés.
+
+## Parcours d’une réponse
+
+Cliquer sur une réponse ou sur **Voir le parcours** pour afficher sa route, ses étapes et les appels d’outils par agent. Échap ferme le panneau. Le nombre d’appels indique les exécutions, même quand la recherche ne retourne aucun résultat. La table SQLite `response_traces` est liée à chaque réponse et supprimée avec elle. Elle ne contient ni prompts, ni arguments, ni extraits des outils. Les anciennes réponses restent consultables sans trace.

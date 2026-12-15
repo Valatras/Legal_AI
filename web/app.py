@@ -1,6 +1,7 @@
 """API locale BellAI. Chaque accès aux conversations est limité au compte connecté."""
 
 import hashlib
+import json
 import logging
 import os
 import secrets
@@ -21,7 +22,7 @@ from pydantic import BaseModel, Field
 from ia.impact import TRACKER
 from ia.step0_input_guardrails.input_guardrails import valid_username
 from ia.step1_intake.guardrails.judge_all import INJECTION
-from .progress import stream
+from .progress import ResponseTrace, stream
 from .render import render_answer
 from .pipeline import Refused, reply
 
@@ -175,8 +176,17 @@ def read(cid: int, user=Depends(current_user)):
     """Charge une discussion et l’état de la clarification."""
     with database() as db:
         chat = owned(db, user["id"], cid)
-        messages = history(db, cid)
-    for message in messages:
+        rows = db.execute("""
+            SELECT m.role, m.content, t.route, t.steps FROM messages m
+            LEFT JOIN response_traces t ON t.message_id=m.id
+            WHERE m.chat_id=? ORDER BY m.id
+        """, (cid,)).fetchall()
+    messages = []
+    for row in rows:
+        message = {"role": row["role"], "content": row["content"]}
+        messages.append(message)
+        if row["steps"] is not None:
+            message["trace"] = {"route": row["route"], "steps": json.loads(row["steps"])}
         if message["role"] == "assistant":
             message["html"] = render_answer(message["content"])
     return {"messages": messages, "pending": chat["pending"]}
@@ -223,8 +233,9 @@ def run_turn(data, user, progress=None):
             messages = history(db, cid) if chat else []
         if len(messages) != data.version:
             raise HTTPException(409, "La conversation a changé. Rouvrez-la avant de répondre.")
+        trace = ResponseTrace(progress)
         try:
-            answer, pending, state = reply(user["username"], text, chat, messages, progress)
+            answer, pending, state = reply(user["username"], text, chat, messages, trace)
         except Refused as exc:
             raise HTTPException(422, str(exc)) from exc
         except Exception as exc:
@@ -242,8 +253,14 @@ def run_turn(data, user, progress=None):
                 cid = db.execute("INSERT INTO chats(user_id,title) VALUES(?,?)", (user["id"], title)).lastrowid
             else:
                 owned(db, user["id"], cid)
-            db.executemany("INSERT INTO messages(chat_id,role,content) VALUES(?,?,?)",
-                           [(cid, "human", text), (cid, "assistant", answer)])
+            insert = "INSERT INTO messages(chat_id,role,content) VALUES(?,?,?)"
+            db.execute(insert, (cid, "human", text))
+            message_id = db.execute(insert, (cid, "assistant", answer)).lastrowid
+            # Même transaction pour la réponse, sa trace et la mémoire.
+            if trace.steps:
+                route = "clarification" if pending else trace.route or "unknown"
+                db.execute("INSERT INTO response_traces(message_id,route,steps) VALUES(?,?,?)",
+                           (message_id, route, json.dumps(trace.steps)))
             db.execute("UPDATE chats SET pending=?,summary=?,offset=?,strategy=?,updated=? WHERE id=?",
                        (pending, state.summary, state.start, state.strategy, time.time(), cid))
         return {"id": cid}

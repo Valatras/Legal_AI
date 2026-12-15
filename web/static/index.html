@@ -57,6 +57,13 @@
    <div class="hint">BellAI peut se tromper. Vérifiez les sources et évitez les données sensibles.</div>
   </footer>
  </main>
+ <section id="trace" aria-labelledby="traceTitle" hidden>
+  <div class="trace-heading"><small>BellAI · Diagnostic</small><button id="closeTrace" aria-label="Fermer le parcours">×</button></div>
+  <h3 id="traceTitle">Parcours de la réponse</h3>
+  <p id="traceRoute"></p>
+  <div id="traceSummary"></div>
+  <ol id="traceSteps"></ol>
+ </section>
 </section>
 <dialog id="dialog"><form id="editForm"><h3></h3><p></p><input id="newTitle" required maxlength="100" aria-label="Titre"><div class="error" role="alert"></div><div class="actions"><button id="cancel" type="button">Annuler</button><button class="primary" id="confirm"></button></div></form></dialog>
 </body></html>

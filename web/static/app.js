@@ -37,6 +37,7 @@ let action='login', chats=[], current=null, version=0, busy=false, loading=0;
 const auth=$('#auth'), workspace=$('#workspace'), draft=$('#draft'), feedback=$('#feedback');
 
 function signedOut(){
+ closeTrace();
  workspace.hidden=true; auth.hidden=false; chats=[]; current=null; version=0;
  $('#messages').replaceChildren(); $('#list').replaceChildren(); draft.value='';
  $('#filter').value=''; $('#password').value=''; feedback.textContent='';
@@ -100,7 +101,59 @@ async function home(){
  $('#greeting').textContent='Bonjour, '+data.username;
  workspace.hidden=false; auth.hidden=true; renderList();
 }
-function bubble(role,content,html){
+const panel=$('#trace');
+let selected=null;
+function closeTrace(restoreFocus=false){
+ if(selected){
+  selected.classList.remove('inspected');
+  const button=selected.querySelector('.inspect');
+  button.setAttribute('aria-expanded','false');
+  if(restoreFocus)button.focus({preventScroll:true});
+ }
+ selected=null;
+ panel.hidden=true;
+}
+$('#closeTrace').onclick=()=>closeTrace(true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTrace(true)});
+
+function stepTitle(name){
+ const names={guardrail:'Filtre de sécurité',memory:'Contexte de la conversation',
+  direct:'Agent direct',judge:'Juge neutre',review:'Review Agent','progress.verify':'Vérification RAG'};
+ if(name.startsWith('intake.'))return 'Intake Agent';
+ if(name.includes('.turn_'))return (name.startsWith('defense')?'Défense':'Opposition')+' · tour '+name.split('_').pop();
+ return names[name]||name;
+}
+function inspect(block,trace){
+ if(selected===block){closeTrace();return}
+ closeTrace();
+ selected=block;
+ block.classList.add('inspected');
+ block.querySelector('.inspect').setAttribute('aria-expanded','true');
+ const routes={direct:'Route directe',adversarial:'Débat contradictoire',clarification:'Clarification avant routage'};
+ $('#traceRoute').textContent=trace?(routes[trace.route]||'Route inconnue'):'Parcours indisponible';
+ const list=$('#traceSteps');
+ list.replaceChildren();
+ const steps=trace?.steps||[];
+ const count=steps.reduce((n,step)=>n+step.tools.length,0);
+ $('#traceSummary').textContent=trace?
+  steps.length+' étape'+(steps.length>1?'s':'')+' · '+(count?count+' appel'+(count>1?'s':'')+' d’outil':'Aucun outil appelé'):
+  'Aucune trace n’a été enregistrée pour cette réponse.';
+ for(const step of steps){
+  const li=document.createElement('li');
+  li.textContent=stepTitle(step.name);
+  for(const tool of step.tools){
+   const code=document.createElement('code');
+   code.textContent=tool;
+   li.append(code);
+  }
+  list.append(li);
+ }
+ panel.hidden=false;
+ panel.scrollTop=0;
+ if(matchMedia('(max-width: 1050px)').matches)$('#closeTrace').focus({preventScroll:true});
+}
+
+function bubble(role,content,html,trace){
  const block=document.createElement('section'); block.className=role;
  if(role==='assistant'){
   block.innerHTML='<b>'+icon('mark')+' BellAI</b>';
@@ -130,12 +183,23 @@ function bubble(role,content,html){
    }
    node.replaceWith(fragment);
   }
+  const button=document.createElement('button');
+  button.className='inspect';
+  button.textContent='Voir le parcours';
+  button.setAttribute('aria-controls','trace');
+  button.setAttribute('aria-expanded','false');
+  block.querySelector('b').append(button);
   block.append(body);
+  block.onclick=e=>{
+   if(e.target.closest('a')||(!e.target.closest('button')&&window.getSelection().toString()))return;
+   inspect(block,trace);
+  };
  }else block.textContent=content;
  $('#messages').append(block);
  $('#thread').scrollTop=$('#thread').scrollHeight;
 }
 async function openChat(id){
+ closeTrace();
  const seq=++loading;
  workspace.classList.remove('open');
  try{
@@ -147,7 +211,7 @@ async function openChat(id){
   $('#welcome').hidden=!!id; $('#messages').replaceChildren();
   feedback.textContent=''; draft.value='';
   draft.placeholder=data.pending?'Apportez une précision…':'Décrivez votre situation…';
-  for(const m of data.messages) bubble(m.role,m.content,m.html);
+  for(const m of data.messages) bubble(m.role,m.content,m.html,m.trace);
   renderList();
  }catch(err){feedback.textContent=err.message}
 }
@@ -196,7 +260,7 @@ async function sendTurn(body){
 $('#composer').onsubmit=async e=>{
  e.preventDefault();
  const text=draft.value.trim(); if(!text||busy)return;
- ++loading; setBusy(true); draft.value=''; $('#welcome').hidden=true;
+ closeTrace(); ++loading; setBusy(true); draft.value=''; $('#welcome').hidden=true;
  bubble('human',text); feedback.textContent='En attente de traitement…';
  try{
   const data=await sendTurn({text,chat_id:current,version});

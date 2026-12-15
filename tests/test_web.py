@@ -32,6 +32,7 @@ class BellAITest(TestCase):
         cid = self.client.post("/api/turn", json={"version": 0, "text": "Préavis ?"}).json()["id"]
         path = f"/api/chat/{cid}"
         self.assertEqual(self.client.get(path).json()["pending"], 1)
+        self.assertEqual(self.client.get(path).json()["messages"][-1]["trace"]["route"], "clarification")
         self.client.post("/api/logout")
         self.assertEqual(self.client.get(path).status_code, 401)
         self.client.post("/api/auth/login", json=self.account)
@@ -103,3 +104,42 @@ class BellAITest(TestCase):
             self.assertIn(tag, message["html"])
         self.assertNotIn("<script>", message["html"])
         self.assertNotIn('href="javascript:', message["html"])
+
+    def test_trace_per_response(self):
+        """Les outils restent associés à leur agent, sans mélange entre réponses."""
+        from ia.session_log import record
+
+        def simulate(username, question, chat, messages, notify):
+            record(notify, "intake.turn_1", event="input")
+            if not chat:
+                record(notify, "routing", route="direct")
+                record(notify, "direct", event="input")
+                record(notify, "calculate_seniority", result="privé")
+            else:
+                record(notify, "routing", route="adversarial")
+                record(notify, "defense.turn_1", event="input")
+                record(notify, "rag.search_law", chunks="privé")
+                record(notify, "defense.turn_1", event="resume")
+                record(notify, "rag.search_law")
+                record(notify, "web_skipped")
+                record(notify, "judge", event="input")
+                record(notify, "search_official_sources")
+            record(notify, "review", event="input")
+            return "OK", 0, pipeline.ShortTermMemory().context
+
+        with patch.object(app, "reply", side_effect=simulate):
+            cid = self.client.post("/api/turn", json={"version": 0, "text": "Question"}).json()["id"]
+            self.client.post("/api/turn", json={"version": 2, "text": "Suite", "chat_id": cid})
+        path = f"/api/chat/{cid}"
+        messages = self.client.get(path).json()["messages"]
+        self.assertNotIn("trace", messages[0])
+        self.assertNotIn("privé", str(messages))
+        first, second = messages[1]["trace"], messages[3]["trace"]
+        self.assertEqual(first["route"], "direct")
+        self.assertEqual(first["steps"][1]["tools"], ["calculate_seniority"])
+        self.assertEqual(second["route"], "adversarial")
+        self.assertEqual(second["steps"][1]["tools"], ["search_law", "search_law"])
+        self.assertEqual(second["steps"][2]["tools"], ["search_official_sources"])
+        self.client.delete(path)
+        with app.database() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM response_traces").fetchone()[0], 0)
