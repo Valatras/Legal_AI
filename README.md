@@ -69,6 +69,16 @@ uv run python eval/evaluate.py --split test --label "mon essai"  # nom de la con
 
 Chaque ligne retire une technique à l’assistant. Résultat dans `eval/ablation_table.md`.
 
+Tout regénérer d’un coup (vérifie la clé API, demande confirmation, garde la sortie dans `eval/runs/`) :
+
+```bash
+eval/run_ablations.sh                 # split test
+eval/run_ablations.sh dev             # split dev
+eval/run_ablations.sh test --memory   # relance aussi le benchmark mémoire
+```
+
+Ou section par section :
+
 ```bash
 uv run python eval/ablations.py --split dev
 uv run python eval/ablations.py --split test --only answers     # retrieval, answers, guardrail, memory ou other : remplace seulement cette section
@@ -85,15 +95,23 @@ uv run python eval/compare_guardrails.py --split dev
 
 ### Front de Pareto (qualité / gCO2e)
 
-Compare les ablations et plusieurs modèles Mistral. Sans `--run`, rien n’est appelé : le script affiche le plan et une estimation des gCO2e. Les résultats sont gardés dans `eval/pareto_results.json`, un run interrompu reprend où il s’est arrêté. Résultats dans `eval/pareto.md`, `eval/pareto.csv` et `eval/pareto.png`.
+Relancer le front (reprend la dernière table d’ablation, mesure ce qui manque, demande confirmation) :
+
+```bash
+eval/run_pareto.sh                    # split test
+eval/run_pareto.sh test --force       # remesure tout (après un changement de prompt)
+eval/run_pareto.sh test -- --quality overall   # après -- : options de pareto.py
+```
+
+Compare les ablations, les fichiers de `eval/config_test_pareto/` et le débat sur mistral-large (« large adversarial »). Sans `--run`, rien n’est appelé : le script affiche le plan et une estimation des gCO2e. Les résultats sont gardés dans `eval/pareto_results.json`, un run interrompu reprend où il s’est arrêté. Résultats dans `eval/pareto.md`, `eval/pareto.csv` et `eval/pareto.png`.
 
 ```bash
 uv run python eval/pareto.py                           # plan seulement, aucun appel
 uv run python eval/pareto.py --reuse-ablations         # reprend les ablations déjà mesurées, sans appel
 uv run python eval/pareto.py --run --split dev         # première passe moins chère
 uv run python eval/pareto.py --run --split test        # chiffres finaux
-uv run python eval/pareto.py --run --group sober       # un seul groupe : ablations, models, single model, sober, mixed
-uv run python eval/pareto.py --run --config "all ministral-8b"
+uv run python eval/pareto.py --run --group "config files"   # un seul groupe : ablations, config files, adversarial
+uv run python eval/pareto.py --run --config "large adversarial"
 uv run python eval/pareto.py --guardrails --run        # ajoute le front du guardrail
 uv run python eval/pareto.py --run --force             # remesure tout (après un changement de prompt)
 ```
