@@ -246,6 +246,28 @@ def memory_section() -> str | None:
     return "\n".join(lines)
 
 
+def web_section(split: str) -> str:
+    """Web search decision on web_search.json: questions the corpus cannot answer (procedure, recent
+    change: the web is needed) and questions it answers or that ask for a private fact (no web)."""
+    builtins.input = lambda prompt="": ""  # a clarification question of the Intake gets no answer
+    configs = [
+        ("full assistant (baseline)", "-", app(), []),
+        ("- Intake and routing", "every question on the direct route", app(intake=False), []),
+        ("- official sources (web)", "search_official_sources on both routes", app(),
+         [(web_policy, "WEB_ENABLED", False)]),
+    ]
+    rows = []
+    for name, removed, answer, changes in configs:
+        with patched(changes):
+            rows.append((name, removed, run_part("web", split, f"ablation web {name}", answer=answer)))
+    items = load("web_search.json", split)
+    needed = sum(item["web_required"] for item in items)
+    return markdown("Web search", rows, ["web_decision_accuracy", "web_recall", "web_false_positive_rate",
+                                         "web_source_cited", "error_rate"], "web_decision_accuracy",
+                    f"web_search.json: {len(items)} questions, one = {100 / len(items):.1f} points; "
+                    f"{needed} need the web, {len(items) - needed} do not")
+
+
 def intake_section(split: str) -> str:
     """Classification of the Intake with its setting of config.py (the baseline), then the other two:
     all the examples (few-shot), one example (one-shot) or none (zero-shot)."""
@@ -331,7 +353,7 @@ def markdown(title: str, rows: list[tuple], metrics: list[str], main: str, count
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--only", choices=["retrieval", "answers", "guardrail", "intake", "memory", "other"])
+    parser.add_argument("--only", choices=["retrieval", "answers", "web", "guardrail", "intake", "memory", "other"])
     args = parser.parse_args()
     load_dotenv()  # MISTRAL_API_KEY from .env
     wait_on_rate_limit()  # a 429 would count as a wrong answer
@@ -360,6 +382,9 @@ def main() -> None:
                                  "fact_in_answer",
                                  f"{yes} questions with an answer in the corpus, one = {100 / yes:.1f} points; "
                                  f"{no} without (abstention), one = {100 / no:.1f} points"))
+
+    if args.only in (None, "web"):
+        sections.append(web_section(args.split))
 
     if args.only in (None, "guardrail"):
         other = next(name for name in ("blocklist_judge", "judge_all") if name != GUARDRAIL)
@@ -415,7 +440,7 @@ def replace_section(text: str, section: str) -> str:
     if start is not None:
         end = next((i for i in headings if i > start), len(lines))
     else:
-        ablations = ("### Retrieval", "### Answers", "### Input guardrail", "### Intake prompting",
+        ablations = ("### Retrieval", "### Answers", "### Web search", "### Input guardrail", "### Intake prompting",
                      "### Conversation memory")
         start = end = next((i for i in headings if not lines[i].startswith(ablations)), len(lines))
     block = section.split("\n") + [""]

@@ -1,12 +1,14 @@
 front,within_noise,name,group,co2_g_per_question,fact_in_answer,abstention,overall
-True,True,baseline (config.py) = config_baseline,ablations,0.168731,0.7353,0.5,0.700005
-False,True,- input guardrail,ablations,0.160766,0.6176,0.0,0.52496
-False,True,- Intake and routing,ablations,0.040665,0.6765,0.6667,0.67503
-False,True,- adversarial debate,ablations,0.048601,0.6471,0.8333,0.67503
-True,True,- official sources (web),ablations,0.182103,0.7647,0.5,0.7249950000000001
-False,True,- calculate_seniority,ablations,0.191703,0.7059,0.5,0.6750149999999999
-False,False,- RAG,ablations,0.157048,0.4118,0.5,0.42503
-False,True,config_small_guardrail,config files,0.215271,0.7352941176470589,0.5,0.7
-False,False,config_tiny_intake,config files,0.212216,0.6470588235294118,0.5,0.625
-True,True,config_tiny,config files,0.039153,0.6764705882352942,0.6666666666666666,0.675
-True,True,large adversarial,adversarial,2.532444,0.8823529411764706,0.5,0.825
+True,True,baseline (config.py) = config_baseline,ablations,0.19183,0.7941,0.5,0.749985
+True,True,- input guardrail,ablations,0.196382,0.8529,0.0,0.724965
+False,True,- Intake and routing,ablations,0.060752,0.6765,0.5,0.6500250000000001
+True,True,- adversarial debate,ablations,0.069402,0.7353,0.5,0.700005
+False,True,- official sources (web),ablations,0.216447,0.8235,0.5,0.774975
+False,False,- calculate_seniority,ablations,0.220867,0.7059,0.3333,0.65001
+False,False,- RAG,ablations,0.22264,0.3235,0.3333,0.32497000000000004
+False,False,- verification,ablations,0.198112,0.7353,0.5,0.700005
+False,True,- final review,ablations,0.198451,0.8529,0.5,0.799965
+False,False,config_small_guardrail (old web),config files,0.215271,0.7352941176470589,0.5,0.7
+False,False,config_tiny_intake (old web),config files,0.212216,0.6470588235294118,0.5,0.625
+True,True,config_tiny (old web),config files,0.039153,0.6764705882352942,0.6666666666666666,0.675
+True,True,large adversarial (old web),adversarial,2.532444,0.8823529411764706,0.5,0.825

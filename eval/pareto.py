@@ -87,9 +87,9 @@ ABLATIONS = [
     (Config("- official sources (web)", "ablations", web=False), "ablation - official sources (web)"),
     (Config("- calculate_seniority", "ablations", seniority=False), "ablation - calculate_seniority"),
     (Config("- RAG", "ablations", rag=False), "ablation - RAG (no search_law)"),
+    (Config("- verification", "ablations", verify=False), "ablation - verification"),
+    (Config("- final review", "ablations", review=None), "ablation - final review"),
 ]
-# Not on the front: the verification and the final review serve another purpose than the facts found
-# (flag what is not supported, make the answer readable) and cost almost no gCO2e. See ablation_table.md.
 ABLATION_LABELS = {config.name: label for config, label in ABLATIONS}
 
 CONFIGS = [
@@ -490,9 +490,17 @@ def main() -> None:
 
     # Outputs, from every configuration measured on this split (whatever the filters).
     by_name = {c.name: c for c in CONFIGS}
-    points = [{"name": label(by_name[name]), "group": by_name[name].group, "co2": entry["scores"]["co2_g_per_item"],
-               **entry["scores"]}
-              for name, entry in done.items() if name in by_name and entry["signature"] == signature(by_name[name])]
+    def legacy(entry: dict, config: Config) -> bool:
+        """Measured before the web policy on both routes: same models, signature without web_policy."""
+        current = signature(config)
+        current.pop("web_policy")
+        return entry["signature"] == current
+
+    points = [{"name": label(by_name[name]) + (" (old web)" if old else ""), "group": by_name[name].group,
+               "co2": entry["scores"]["co2_g_per_item"], **entry["scores"]}
+              for name, entry in done.items() if name in by_name
+              for old in [legacy(entry, by_name[name])]
+              if old or entry["signature"] == signature(by_name[name])]
     if not points:
         print("Nothing measured yet on this split: no table written.")
         return
@@ -505,7 +513,9 @@ def main() -> None:
          f"{n_all - n_yes} without an answer in the corpus: abstention)" if args.quality == "overall" else
          f"{n_yes} answerable questions, one = {100 / n_yes:.1f} points")
         + f". Two runs of the same configuration differ by up to ±{args.noise:.2f} (noise margin). "
-        "★ = on the Pareto front; ≈ = dominated, but by less than the noise: tied with the front.",
+        "★ = on the Pareto front; ≈ = dominated, but by less than the noise: tied with the front. "
+        "(old web) = measured before the web policy on both routes (web in the debate only): "
+        "kept for comparison, not measured again.",
         noise=args.noise)]
     guard_points = [{"name": name, "co2": s["co2_g_per_item"], **s}
                     for name, s in cache.get(f"guardrail_{args.split}", {}).items()]

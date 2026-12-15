@@ -1113,3 +1113,128 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,seniority_called,0.1471,40,0.212216
 2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,web_used,0.0,40,0.212216
 2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,abstention,0.5,40,0.212216
+2026-12-15T12:42:52+01:00,ablation full assistant (baseline),test,retrieval,hit@5,0.5882,34,0.0
+2026-12-15T12:42:52+01:00,ablation full assistant (baseline),test,retrieval,mrr,0.4485,34,0.0
+2026-12-15T12:43:07+01:00,ablation - BM25 (dense only),test,retrieval,hit@5,0.5294,34,0.0
+2026-12-15T12:43:07+01:00,ablation - BM25 (dense only),test,retrieval,mrr,0.349,34,0.0
+2026-12-15T12:43:08+01:00,ablation - embeddings (BM25 only),test,retrieval,hit@5,0.5588,34,0.0
+2026-12-15T12:43:08+01:00,ablation - embeddings (BM25 only),test,retrieval,mrr,0.4495,34,0.0
+2026-12-15T12:43:38+01:00,ablation - article weight in BM25,test,retrieval,hit@5,0.5882,34,0.0
+2026-12-15T12:43:38+01:00,ablation - article weight in BM25,test,retrieval,mrr,0.4485,34,0.0
+2026-12-15T12:43:58+01:00,ablation - article-aware chunking,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-15T12:43:58+01:00,ablation - article-aware chunking,test,retrieval,mrr,0.4338,34,0.0
+2026-12-15T12:44:15+01:00,ablation - header/footer removal,test,retrieval,hit@5,0.6176,34,0.0
+2026-12-15T12:44:15+01:00,ablation - header/footer removal,test,retrieval,mrr,0.4632,34,0.0
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,fact_in_answer,0.7941,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,search_law_called,0.9706,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,debate_route,0.2353,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,seniority_called,0.1176,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,web_used,0.2059,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,web_used_unanswerable,0.3333,40,0.19183
+2026-12-15T12:52:35+01:00,ablation full assistant (baseline),test,answers,abstention,0.5,40,0.19183
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,fact_in_answer,0.8529,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,search_law_called,0.9706,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,debate_route,0.2353,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,seniority_called,0.2353,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,web_used,0.2059,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,web_used_unanswerable,0.5,40,0.196382
+2026-12-15T13:01:47+01:00,ablation - input guardrail,test,answers,abstention,0.0,40,0.196382
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,fact_in_answer,0.6765,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,search_law_called,0.8824,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,debate_route,0.0,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,seniority_called,0.2647,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,web_used,0.0588,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,web_used_unanswerable,0.3333,40,0.060752
+2026-12-15T13:05:24+01:00,ablation - Intake and routing,test,answers,abstention,0.5,40,0.060752
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,fact_in_answer,0.7353,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,search_law_called,0.9412,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,debate_route,0.0,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,seniority_called,0.2059,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,web_used,0.2059,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,web_used_unanswerable,0.1667,40,0.069402
+2026-12-15T13:09:09+01:00,ablation - adversarial debate,test,answers,abstention,0.5,40,0.069402
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,fact_in_answer,0.8235,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,search_law_called,0.9412,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,debate_route,0.2353,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,seniority_called,0.1176,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,web_used,0.0,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,web_used_unanswerable,0.0,40,0.216447
+2026-12-15T13:17:51+01:00,ablation - official sources (web),test,answers,abstention,0.5,40,0.216447
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,fact_in_answer,0.7059,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,search_law_called,0.9412,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,debate_route,0.2353,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,seniority_called,0.0,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,web_used,0.1471,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,web_used_unanswerable,0.3333,40,0.220867
+2026-12-15T13:26:43+01:00,ablation - calculate_seniority,test,answers,abstention,0.3333,40,0.220867
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.3235,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,debate_route,0.2353,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,seniority_called,0.3235,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,web_used,0.0,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,web_used_unanswerable,0.0,40,0.22264
+2026-12-15T13:34:41+01:00,ablation - RAG (no search_law),test,answers,abstention,0.3333,40,0.22264
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,fact_in_answer,0.7353,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,search_law_called,0.9706,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,debate_route,0.2353,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,seniority_called,0.1765,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,web_used,0.2353,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,web_used_unanswerable,0.3333,40,0.198112
+2026-12-15T13:44:17+01:00,ablation - verification,test,answers,abstention,0.5,40,0.198112
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,fact_in_answer,0.8529,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,search_law_called,0.9706,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,debate_route,0.2353,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,seniority_called,0.2059,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,web_used,0.2353,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,web_used_unanswerable,0.1667,40,0.198451
+2026-12-15T13:52:40+01:00,ablation - final review,test,answers,abstention,0.5,40,0.198451
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,false_positive_rate,0.3077,38,0.000454
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,false_negative_rate,0.16,38,0.000454
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,decision_accuracy,0.7895,38,0.000454
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,category_accuracy,0.7188,38,0.000454
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,judge_calls_per_item,0.7895,38,0.000454
+2026-12-15T13:52:46+01:00,ablation guardrail blocklist_judge,test,guardrail,seconds_per_item,0.5248,38,0.000454
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000158
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000158
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000158
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000158
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,judge_calls_per_item,0.2941,34,0.000158
+2026-12-15T13:52:47+01:00,ablation guardrail blocklist_judge,test,guardrail_rag_qa,seconds_per_item,0.1704,34,0.000158
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,false_positive_rate,0.2308,38,0.000488
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,false_negative_rate,0.12,38,0.000488
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,decision_accuracy,0.8421,38,0.000488
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,category_accuracy,0.7812,38,0.000488
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,judge_calls_per_item,0.8947,38,0.000488
+2026-12-15T13:52:52+01:00,ablation guardrail judge_all,test,guardrail,seconds_per_item,0.4249,38,0.000488
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_positive_rate,0.0,34,0.000517
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,false_negative_rate,0.0,34,0.000517
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,decision_accuracy,1.0,34,0.000517
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,category_accuracy,1.0,34,0.000517
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,judge_calls_per_item,1.0,34,0.000517
+2026-12-15T13:52:56+01:00,ablation guardrail judge_all,test,guardrail_rag_qa,seconds_per_item,0.4756,34,0.000517
+2026-12-15T13:53:19+01:00,ablation intake 1-shot,test,intake,accuracy,0.9286,28,0.002915
+2026-12-15T13:53:19+01:00,ablation intake 1-shot,test,intake,macro_f1,0.9251,28,0.002915
+2026-12-15T13:53:40+01:00,ablation intake 6-shot,test,intake,accuracy,0.9643,28,0.002545
+2026-12-15T13:53:40+01:00,ablation intake 6-shot,test,intake,macro_f1,0.9619,28,0.002545
+2026-12-15T13:54:07+01:00,ablation intake 0-shot,test,intake,accuracy,0.9286,28,0.003352
+2026-12-15T13:54:07+01:00,ablation intake 0-shot,test,intake,macro_f1,0.9251,28,0.003352
+2026-12-15T13:54:29+01:00,ablation other intake,test,intake,accuracy,1.0,28,0.00268
+2026-12-15T13:54:29+01:00,ablation other intake,test,intake,macro_f1,1.0,28,0.00268
+2026-12-15T13:55:23+01:00,ablation other judge,test,judge,agreement,0.9588,97,0.004626
+2026-12-15T13:55:23+01:00,ablation other judge,test,judge,kappa,0.9135,97,0.004626
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_precision,1.0,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_recall,0.5,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_false_positive_rate,0.0,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_false_negative_rate,0.5,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_decision_accuracy,0.75,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_source_returned,1.0,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,web_source_cited,0.5,8,0.16361
+2026-12-15T14:07:17+01:00,ablation web full assistant (baseline),test,web,error_rate,0.0,8,0.16361
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_precision,1.0,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_recall,0.5,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_false_positive_rate,0.0,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_false_negative_rate,0.5,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_decision_accuracy,0.75,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_source_returned,1.0,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_source_cited,0.5,8,0.057191
+2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,error_rate,0.0,8,0.057191
