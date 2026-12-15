@@ -55,19 +55,6 @@ uv run python eval/build_benchmark.py
 
 Les commandes suivantes appellent l’API Mistral (`MISTRAL_API_KEY` dans `.env`) et coûtent des tokens. Chaque score est ajouté à `eval/results.csv`, le détail de chaque question va dans `eval/runs/`.
 
-### Tout lancer automatiquement
-
-Lance les étapes dans l’ordre : tests, retrieval, answers, guardrail, memory, other, compare_guardrails. Les étapes facturables sont marquées `€` et le script demande confirmation avant de commencer. Chaque section de la table est écrite dès qu’elle est finie ; en cas d’erreur, le script indique la commande pour reprendre. La sortie complète est gardée dans `eval/runs/run_all_<date>.log`.
-
-```bash
-uv run python eval/run_all.py --dry-run                 # affiche les étapes, ne lance rien
-uv run python eval/run_all.py --split dev               # toutes les évaluations sur dev
-uv run python eval/run_all.py --split test --yes        # sur test, sans question
-uv run python eval/run_all.py --split test --from answers   # reprendre à une étape
-uv run python eval/run_all.py --steps retrieval memory  # seulement certaines étapes
-uv run python eval/run_all.py --rebuild --memory-benchmark --pareto   # + reconstruire le benchmark, benchmark mémoire, front de Pareto
-```
-
 ### Évaluer l’assistant actuel
 
 ```bash
