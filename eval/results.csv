@@ -1246,3 +1246,10 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_source_returned,0.0,8,0.260754
 2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_source_cited,0.0,8,0.260754
 2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,error_rate,0.0,8,0.260754
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,fact_in_answer,0.8235,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,search_law_called,1.0,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,debate_route,0.2353,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,seniority_called,0.2353,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,web_used,0.2059,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,web_used_unanswerable,0.3333,40,0.214786
+2026-12-15T14:58:10+01:00,new key check baseline,test,answers,abstention,0.5,40,0.214786
