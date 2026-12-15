@@ -1,0 +1,59 @@
+"""Suivi d’un tour isolé, sans transmettre les prompts ou les traces au navigateur."""
+
+import asyncio
+import json
+
+from fastapi import HTTPException
+
+
+STEPS = {
+    "guardrail": "Le filtre de sécurité vérifie votre message…",
+    "memory": "BellAI prépare le contexte…",
+    "direct": "Route directe · L’agent rédige sa réponse…",
+    "judge": "Le juge neutre synthétise le débat…",
+    "review": "Le Review Agent relit la réponse…",
+    "progress.local": "Le RAG consulte les textes locaux…",
+    "progress.web": "Recherche dans les sources officielles…",
+    "progress.verify": "Vérification de la réponse avec les sources…",
+}
+
+
+def label(step, event, route):
+    """Associe une phrase courte à l’étape réellement exécutée."""
+    if step == "routing":
+        return "Route directe sélectionnée…" if route == "direct" else "Route contradictoire sélectionnée…"
+    if event not in ("input", "resume"):
+        return None
+    if step.startswith("intake."):
+        return "L’Intake Agent précise votre demande…"
+    for prefix, agent in [("defense", "La défense"), ("opposing", "La partie adverse")]:
+        if step.startswith(prefix + ".turn_"):
+            return f"Débat · {agent} prépare ses arguments ({step[-1]}/2)…"
+    return STEPS.get(step)
+
+
+async def stream(run, data, user):
+    """Diffuse les étapes du traitement synchrone puis son résultat en JSON par ligne."""
+    loop = asyncio.get_running_loop()
+    queue = asyncio.Queue()
+
+    def notify(step, event="input", route=None):
+        if message := label(step, event, route):
+            loop.call_soon_threadsafe(queue.put_nowait, {"progress": message})
+
+    async def process():
+        try:
+            result = await asyncio.to_thread(run, data, user, notify)
+        except HTTPException as error:
+            result = {"error": error.detail}
+        except Exception:
+            result = {"error": "Le traitement a échoué. Vérifiez la conversation avant de réessayer."}
+        queue.put_nowait(result)
+
+    task = asyncio.create_task(process())
+    while True:
+        item = await queue.get()
+        yield json.dumps(item, ensure_ascii=False) + "\n"
+        if "progress" not in item:
+            break
+    await task

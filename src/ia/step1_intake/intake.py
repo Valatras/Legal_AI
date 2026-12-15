@@ -154,24 +154,14 @@ def collect_request(
     if guard is not None and not guard(request):
         raise RequestRefused
     record(log, "intake", event="input", username=username, user_request=request)
-    today = datetime.now(ZoneInfo("Europe/Brussels")).date()
-    system_prompt = SYSTEM_PROMPT.format(
-        today=today.isoformat(), username=json.dumps(username, ensure_ascii=False)
-    ) + examples_text(INTAKE_SHOTS)
     if memory is None:
         memory = ShortTermMemory()
     memory.start_request(request)
-    decide = model.with_structured_output(IntakeDecision)
-
-    for turn in range(1, MAX_CLARIFICATIONS + 1):
-        messages = [SystemMessage(system_prompt), *memory.messages()]
-        decision = invoke_logged(decide, messages, log, f"intake.turn_{turn}")
-        question = (decision.clarification or "").strip()
-        if not question:
-            result = IntakeResult(username=username, **decision.model_dump(exclude={"clarification"}))
-            record(log, "intake", event="output", output=result.model_dump())
+    for turn in range(1, MAX_CLARIFICATIONS + 2):
+        result = intake_step(model, username, memory, turn, log=log)
+        if isinstance(result, IntakeResult):
             return result
-
+        question = result
         record(log, "intake.clarification", turn=turn, question=question)
         # La réponse est contrôlée avec la question comme contexte (pour comprendre « oui »).
         # Une réponse refusée est redemandée : elle ne consomme pas un tour de clarification.
@@ -185,16 +175,23 @@ def collect_request(
         memory.add_assistant(question)
         memory.add_user(answer or "(aucune précision)")
 
-    # Le dernier appel utilise un schéma qui autorise uniquement la demande finale.
-    final_prompt = SystemMessage(
-        system_prompt + "\nProduis maintenant la demande finale avec les informations disponibles."
-    )
 
-    # with_structured_output permet de définir le schéma de sortie attendu. Ici, on attend un schéma conforme à RequestOutput.
-    messages = [final_prompt, *memory.messages()]
-    details = invoke_logged(model.with_structured_output(RequestOutput), messages, log, "intake.final")
-
-    result = IntakeResult(username=username, **details.model_dump())
+def intake_step(model, username: str, memory: ShortTermMemory, turn: int, *, log=None) -> IntakeResult | str:
+    """Produit une clarification ou une demande finale, indépendamment de l’interface."""
+    today = datetime.now(ZoneInfo("Europe/Brussels")).date()
+    system_prompt = SYSTEM_PROMPT.format(
+        today=today.isoformat(), username=json.dumps(username, ensure_ascii=False)
+    ) + examples_text(INTAKE_SHOTS)
+    if turn <= MAX_CLARIFICATIONS:
+        schema, step = IntakeDecision, f"intake.turn_{turn}"
+    else:
+        schema, step = RequestOutput, "intake.final"
+        system_prompt += "\nProduis maintenant la demande finale avec les informations disponibles."
+    messages = [SystemMessage(system_prompt), *memory.messages()]
+    details = invoke_logged(model.with_structured_output(schema), messages, log, step)
+    if isinstance(details, IntakeDecision) and (details.clarification or "").strip():
+        return details.clarification.strip()
+    result = IntakeResult(username=username, **details.model_dump(exclude={"clarification"}))
     record(log, "intake", event="output", output=result.model_dump())
     return result
 

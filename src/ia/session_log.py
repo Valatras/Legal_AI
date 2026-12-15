@@ -17,7 +17,10 @@ def open_session_log():
 
 
 def record(log, step: str, **data) -> None:
-    if log is not None:
+    """Transmet les étapes à l’interface ou écrit le journal du terminal."""
+    if callable(log):
+        log(step, data.get("event"), data.get("route"))
+    elif log is not None:
         entry = {"timestamp": datetime.now().astimezone().isoformat(), "step": step, **data}
         log.write(json.dumps(entry, ensure_ascii=False) + "\n")
         log.flush()
