@@ -1,4 +1,4 @@
-# Pareto front (test split, 2026-12-15 12:12)
+# Pareto front (test split, 2026-12-15 12:37)
 
 ### Answers: fact_in_answer vs gCO2e (11 configurations)
 
@@ -6,14 +6,14 @@
 
 | | Configuration | group | fact_in_answer | abstention | overall | search_law_called | gCO2e / question |
 |---|---|---:|---:|---:|---:|---:|---:|
-| ★ | config_tiny | config files | 0.65 | 0.50 | 0.62 | 1.00 | 0.0359 |
-| ★ | - Intake and routing | ablations | 0.76 | 0.50 | 0.72 | 0.91 | 0.0425 |
-|  | - adversarial debate | ablations | 0.68 | 0.50 | 0.65 | 0.94 | 0.0463 |
-|  | - RAG | ablations | 0.50 | 0.50 | 0.50 | 0.12 | 0.1531 |
-|  | config_small_guardrail | config files | 0.62 | 0.50 | 0.60 | 1.00 | 0.1574 |
-| ★ | - official sources (web) | ablations | 0.79 | 0.67 | 0.77 | 0.97 | 0.1640 |
-|  | - calculate_seniority | ablations | 0.68 | 0.50 | 0.65 | 0.94 | 0.1641 |
-| ≈ | baseline (config.py) = config_baseline | ablations | 0.74 | 0.50 | 0.70 | 0.94 | 0.1773 |
-| ≈ | config_tiny_intake | config files | 0.76 | 0.67 | 0.75 | 1.00 | 0.1823 |
-|  | - input guardrail | ablations | 0.71 | 0.00 | 0.60 | 0.97 | 0.1844 |
+| ★ | config_tiny | config files | 0.68 | 0.67 | 0.68 | 1.00 | 0.0392 |
+| ≈ | - Intake and routing | ablations | 0.68 | 0.67 | 0.68 | 0.88 | 0.0407 |
+| ≈ | - adversarial debate | ablations | 0.65 | 0.83 | 0.68 | 0.91 | 0.0486 |
+|  | - RAG | ablations | 0.41 | 0.50 | 0.43 | 0.00 | 0.1570 |
+| ≈ | - input guardrail | ablations | 0.62 | 0.00 | 0.52 | 0.91 | 0.1608 |
+| ★ | baseline (config.py) = config_baseline | ablations | 0.74 | 0.50 | 0.70 | 0.97 | 0.1687 |
+| ★ | - official sources (web) | ablations | 0.76 | 0.50 | 0.72 | 1.00 | 0.1821 |
+| ≈ | - calculate_seniority | ablations | 0.71 | 0.50 | 0.68 | 0.97 | 0.1917 |
+|  | config_tiny_intake | config files | 0.65 | 0.50 | 0.62 | 1.00 | 0.2122 |
+| ≈ | config_small_guardrail | config files | 0.74 | 0.50 | 0.70 | 0.97 | 0.2153 |
 | ★ | large adversarial | adversarial | 0.88 | 0.50 | 0.82 | 1.00 | 2.5324 |

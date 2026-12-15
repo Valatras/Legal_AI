@@ -17,16 +17,16 @@
       },
       "scores": {
         "fact_in_answer": 0.7353,
-        "co2_g_per_item": 0.177279,
+        "co2_g_per_item": 0.168731,
         "n": 40,
-        "search_law_called": 0.9412,
+        "search_law_called": 0.9706,
         "debate_route": 0.2059,
-        "seniority_called": 0.1765,
+        "seniority_called": 0.1176,
         "web_used": 0.0,
         "abstention": 0.5,
         "overall": 0.700005
       },
-      "source": "ablations.py 2026-12-14T15:58:22+01:00"
+      "source": "ablations.py 2026-12-15T11:11:11+01:00"
     },
     "- input guardrail": {
       "signature": {
@@ -44,17 +44,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.7059,
-        "co2_g_per_item": 0.184393,
+        "fact_in_answer": 0.6176,
+        "co2_g_per_item": 0.160766,
         "n": 40,
-        "search_law_called": 0.9706,
-        "debate_route": 0.2059,
-        "seniority_called": 0.1765,
+        "search_law_called": 0.9118,
+        "debate_route": 0.1765,
+        "seniority_called": 0.1176,
         "web_used": 0.0,
         "abstention": 0.0,
-        "overall": 0.600015
+        "overall": 0.52496
       },
-      "source": "ablations.py 2026-12-14T16:03:56+01:00"
+      "source": "ablations.py 2026-12-15T11:17:53+01:00"
     },
     "- Intake and routing": {
       "signature": {
@@ -72,17 +72,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.7647,
-        "co2_g_per_item": 0.042507,
+        "fact_in_answer": 0.6765,
+        "co2_g_per_item": 0.040665,
         "n": 40,
-        "search_law_called": 0.9118,
+        "search_law_called": 0.8824,
         "debate_route": 0.0,
         "seniority_called": 0.1765,
         "web_used": 0.0,
-        "abstention": 0.5,
-        "overall": 0.7249950000000001
+        "abstention": 0.6667,
+        "overall": 0.67503
       },
-      "source": "ablations.py 2026-12-14T16:05:37+01:00"
+      "source": "ablations.py 2026-12-15T11:20:10+01:00"
     },
     "- adversarial debate": {
       "signature": {
@@ -100,17 +100,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.6765,
-        "co2_g_per_item": 0.046329,
+        "fact_in_answer": 0.6471,
+        "co2_g_per_item": 0.048601,
         "n": 40,
-        "search_law_called": 0.9412,
+        "search_law_called": 0.9118,
         "debate_route": 0.0,
-        "seniority_called": 0.1765,
+        "seniority_called": 0.1471,
         "web_used": 0.0,
-        "abstention": 0.5,
-        "overall": 0.6500250000000001
+        "abstention": 0.8333,
+        "overall": 0.67503
       },
-      "source": "ablations.py 2026-12-14T16:07:25+01:00"
+      "source": "ablations.py 2026-12-15T11:23:05+01:00"
     },
     "- official sources (web)": {
       "signature": {
@@ -128,17 +128,17 @@
         "web": false
       },
       "scores": {
-        "fact_in_answer": 0.7941,
-        "co2_g_per_item": 0.164046,
+        "fact_in_answer": 0.7647,
+        "co2_g_per_item": 0.182103,
         "n": 40,
-        "search_law_called": 0.9706,
-        "debate_route": 0.1765,
+        "search_law_called": 1.0,
+        "debate_route": 0.2059,
         "seniority_called": 0.1471,
         "web_used": 0.0,
-        "abstention": 0.6667,
-        "overall": 0.7749900000000001
+        "abstention": 0.5,
+        "overall": 0.7249950000000001
       },
-      "source": "ablations.py 2026-12-14T16:12:36+01:00"
+      "source": "ablations.py 2026-12-15T11:29:53+01:00"
     },
     "- calculate_seniority": {
       "signature": {
@@ -156,17 +156,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.6765,
-        "co2_g_per_item": 0.164132,
+        "fact_in_answer": 0.7059,
+        "co2_g_per_item": 0.191703,
         "n": 40,
-        "search_law_called": 0.9412,
-        "debate_route": 0.1765,
-        "seniority_called": 0.0588,
+        "search_law_called": 0.9706,
+        "debate_route": 0.2059,
+        "seniority_called": 0.0,
         "web_used": 0.0,
         "abstention": 0.5,
-        "overall": 0.6500250000000001
+        "overall": 0.6750149999999999
       },
-      "source": "ablations.py 2026-12-14T16:18:14+01:00"
+      "source": "ablations.py 2026-12-15T12:08:24+01:00"
     },
     "- RAG": {
       "signature": {
@@ -184,17 +184,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.5,
-        "co2_g_per_item": 0.153068,
+        "fact_in_answer": 0.4118,
+        "co2_g_per_item": 0.157048,
         "n": 40,
-        "search_law_called": 0.1176,
-        "debate_route": 0.1765,
-        "seniority_called": 0.1765,
+        "search_law_called": 0.0,
+        "debate_route": 0.2059,
+        "seniority_called": 0.2059,
         "web_used": 0.0,
         "abstention": 0.5,
-        "overall": 0.5
+        "overall": 0.42503
       },
-      "source": "ablations.py 2026-12-14T16:23:02+01:00"
+      "source": "ablations.py 2026-12-15T12:13:47+01:00"
     },
     "- verification": {
       "signature": {
@@ -268,17 +268,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.6176470588235294,
-        "search_law_called": 1.0,
-        "debate_route": 0.17647058823529413,
+        "fact_in_answer": 0.7352941176470589,
+        "search_law_called": 0.9705882352941176,
+        "debate_route": 0.23529411764705882,
         "seniority_called": 0.14705882352941177,
         "web_used": 0.0,
         "abstention": 0.5,
-        "co2_g_per_item": 0.157421,
+        "co2_g_per_item": 0.215271,
         "n": 40,
-        "overall": 0.6
+        "overall": 0.7
       },
-      "source": "2026-12-14T17:18:11+01:00"
+      "source": "2026-12-15T12:23:28+01:00"
     },
     "config_tiny_intake": {
       "signature": {
@@ -296,17 +296,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.7647058823529411,
+        "fact_in_answer": 0.6470588235294118,
         "search_law_called": 1.0,
-        "debate_route": 0.20588235294117646,
-        "seniority_called": 0.11764705882352941,
+        "debate_route": 0.2647058823529412,
+        "seniority_called": 0.14705882352941177,
         "web_used": 0.0,
-        "abstention": 0.6666666666666666,
-        "co2_g_per_item": 0.182288,
+        "abstention": 0.5,
+        "co2_g_per_item": 0.212216,
         "n": 40,
-        "overall": 0.75
+        "overall": 0.625
       },
-      "source": "2026-12-14T20:01:07+01:00"
+      "source": "2026-12-15T12:36:28+01:00"
     },
     "config_tiny": {
       "signature": {
@@ -324,17 +324,17 @@
         "web": true
       },
       "scores": {
-        "fact_in_answer": 0.6470588235294118,
+        "fact_in_answer": 0.6764705882352942,
         "search_law_called": 1.0,
-        "debate_route": 0.20588235294117646,
+        "debate_route": 0.2647058823529412,
         "seniority_called": 0.23529411764705882,
         "web_used": 0.0,
-        "abstention": 0.5,
-        "co2_g_per_item": 0.03587,
+        "abstention": 0.6666666666666666,
+        "co2_g_per_item": 0.039153,
         "n": 40,
-        "overall": 0.625
+        "overall": 0.675
       },
-      "source": "2026-12-14T20:04:50+01:00"
+      "source": "2026-12-15T12:27:53+01:00"
     },
     "large adversarial": {
       "signature": {

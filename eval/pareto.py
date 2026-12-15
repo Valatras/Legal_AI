@@ -222,7 +222,11 @@ def reuse_ablations(cache: dict, split: str) -> None:
     questions = len(load("rag_qa.json", split))
     for config, ablation_label in ABLATIONS:
         run = latest.get(ablation_label)
-        if run and run["n"] == questions and config.name not in cache.setdefault(split, {}):
+        cached = cache.setdefault(split, {}).get(config.name)
+        # A newer ablation run replaces the one copied before (the source keeps its timestamp).
+        older = cached is None or cached.get("source", "").removeprefix("ablations.py ") < run["timestamp"] \
+            if run else False
+        if run and run["n"] == questions and older:
             scores = {key: value for key, value in run.items() if key != "timestamp"}
             cache[split][config.name] = {"signature": signature(config), "scores": {**scores,
                                          "overall": overall(scores, split)}, "source": f"ablations.py {run['timestamp']}"}
@@ -235,9 +239,12 @@ def reuse_ablations(cache: dict, split: str) -> None:
 def pareto(points: list[dict], quality: str) -> set[str]:
     """Names of the points that no other point dominates (higher quality, lower gCO2e)."""
     front = set()
+    # Scores rounded: results.csv keeps 4 decimals, a direct measure keeps them all (0.6765 vs 0.67647).
+    score = {p["name"]: round(p[quality], 3) for p in points}
     for p in points:
         dominated = any(
-            q[quality] >= p[quality] and q["co2"] <= p["co2"] and (q[quality] > p[quality] or q["co2"] < p["co2"])
+            score[q["name"]] >= score[p["name"]] and q["co2"] <= p["co2"]
+            and (score[q["name"]] > score[p["name"]] or q["co2"] < p["co2"])
             for q in points)
         if not dominated:
             front.add(p["name"])
@@ -387,7 +394,7 @@ def plot(points: list[dict], quality: str, path: Path, xlabel: str, noise: float
     axis.tick_params(colors=muted, labelsize=9)
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, frameon=False, fontsize=9,
                 handletextpad=0.6, columnspacing=1.8)
-    axis.annotate("← less CO2, better ↑", xy=(0.99, 0.98), xycoords="axes fraction", ha="right", va="top",
+    axis.annotate("← less CO2, better ↑", xy=(0.99, 0.02), xycoords="axes fraction", ha="right", va="bottom",
                   fontsize=8.5, color=muted)
 
     figure.tight_layout()

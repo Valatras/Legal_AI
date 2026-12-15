@@ -1095,3 +1095,21 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,seniority_called,0.2059,40,0.157048
 2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,web_used,0.0,40,0.157048
 2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,abstention,0.5,40,0.157048
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,fact_in_answer,0.7353,40,0.215271
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,search_law_called,0.9706,40,0.215271
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,debate_route,0.2353,40,0.215271
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,seniority_called,0.1471,40,0.215271
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,web_used,0.0,40,0.215271
+2026-12-15T12:23:28+01:00,pareto config_small_guardrail,test,answers,abstention,0.5,40,0.215271
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,fact_in_answer,0.6765,40,0.039153
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,search_law_called,1.0,40,0.039153
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,debate_route,0.2647,40,0.039153
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,seniority_called,0.2353,40,0.039153
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,web_used,0.0,40,0.039153
+2026-12-15T12:27:53+01:00,pareto config_tiny,test,answers,abstention,0.6667,40,0.039153
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,fact_in_answer,0.6471,40,0.212216
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,search_law_called,1.0,40,0.212216
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,debate_route,0.2647,40,0.212216
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,seniority_called,0.1471,40,0.212216
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,web_used,0.0,40,0.212216
+2026-12-15T12:36:28+01:00,pareto config_tiny_intake,test,answers,abstention,0.5,40,0.212216
