@@ -22,10 +22,12 @@ Each row is the full assistant minus one technique, on the same questions. Groun
 | - Intake and routing | reformulation + type; every question on the direct route | 0.68 | 0.67 | 0.88 | 0.00 | 0.18 | 0.00 | -5.9 pts | 0.0407 |
 | - adversarial debate | actionnable requests also on the direct route | 0.65 | 0.83 | 0.91 | 0.00 | 0.15 | 0.00 | -8.8 pts | 0.0486 |
 | - official sources (web) | search_official_sources in the debate | 0.76 | 0.50 | 1.00 | 0.21 | 0.15 | 0.00 | +2.9 pts | 0.1821 |
-| - calculate_seniority | date tool | 0.74 | 0.50 | 1.00 | 0.18 | 0.03 | 0.00 | +0.0 pts | 0.1605 |
-| - RAG (no search_law) | retrieval-augmented generation | 0.38 | 0.33 | 0.15 | 0.21 | 0.15 | 0.00 | -35.3 pts | 0.1655 |
+| - calculate_seniority | date tool | 0.71 | 0.50 | 0.97 | 0.21 | 0.00 | 0.00 | -2.9 pts | 0.1917 |
+| - RAG (no search_law) | retrieval-augmented generation | 0.41 | 0.50 | 0.00 | 0.21 | 0.21 | 0.00 | -32.4 pts | 0.1570 |
 | - verification | answer checked against passages | 0.71 | 0.50 | 0.94 | 0.18 | 0.15 | 0.00 | -2.9 pts | 0.1539 |
 | - final review | review agent | 0.82 | 0.50 | 0.94 | 0.21 | 0.15 | 0.00 | +8.8 pts | 0.1785 |
+
+- calculate_seniority and RAG: measured again after a fix in rag_tool.py (a tool removed from the agents still ran when the model asked for it by name).
 
 ### Input guardrail (guardrail.json: 38 requests, one = 2.6 points; real_questions_refused: 34 answerable questions of rag_qa.json)
 

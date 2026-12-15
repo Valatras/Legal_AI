@@ -1089,3 +1089,9 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-15T12:08:24+01:00,ablation - calculate_seniority,test,answers,seniority_called,0.0,40,0.191703
 2026-12-15T12:08:24+01:00,ablation - calculate_seniority,test,answers,web_used,0.0,40,0.191703
 2026-12-15T12:08:24+01:00,ablation - calculate_seniority,test,answers,abstention,0.5,40,0.191703
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,fact_in_answer,0.4118,40,0.157048
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,search_law_called,0.0,40,0.157048
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,debate_route,0.2059,40,0.157048
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,seniority_called,0.2059,40,0.157048
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,web_used,0.0,40,0.157048
+2026-12-15T12:13:47+01:00,ablation - RAG (no search_law),test,answers,abstention,0.5,40,0.157048
