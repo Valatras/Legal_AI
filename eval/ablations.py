@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
-from evaluate import co2_since, eval_guardrail, load, run_part, save_run
+from evaluate import co2_since, eval_guardrail, load, run_part, save_run, wait_on_rate_limit
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_mistralai import ChatMistralAI
 
@@ -332,6 +332,7 @@ def main() -> None:
     parser.add_argument("--only", choices=["retrieval", "answers", "guardrail", "intake", "memory", "other"])
     args = parser.parse_args()
     load_dotenv()  # MISTRAL_API_KEY from .env
+    wait_on_rate_limit()  # a 429 would count as a wrong answer
     sections = []  # one Markdown table per part
 
     if args.only in (None, "retrieval"):

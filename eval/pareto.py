@@ -16,7 +16,7 @@ from pathlib import Path
 
 import ablations
 from ablations import app, forcing, patched
-from evaluate import RESULTS, co2_since, eval_guardrail, load, run_part
+from evaluate import RESULTS, co2_since, eval_guardrail, load, run_part, wait_on_rate_limit
 
 from ia.config import (
     DEFENSE_MODEL, DIRECT_MODEL, GUARDRAIL, GUARDRAIL_MODEL, INTAKE_MODEL, INTAKE_SHOTS, JUDGE_MODEL,
@@ -194,31 +194,6 @@ def overall(scores: dict, split: str) -> float:
     items = load("rag_qa.json", split)
     yes = sum(item["answerable"] for item in items)
     return (scores["fact_in_answer"] * yes + scores.get("abstention", 0.0) * (len(items) - yes)) / len(items)
-
-
-def wait_on_rate_limit() -> None:
-    """Mistral answers 429 when the subscription allows fewer requests per second than the app sends;
-    langchain_mistralai does not retry those. Retry the same call after a pause: a refused call
-    produces no tokens, so the gCO2e count stays right."""
-    import time
-
-    from langchain_mistralai import chat_models
-
-    original = chat_models.ChatMistralAI.completion_with_retry
-    if getattr(original, "waits_on_rate_limit", False):
-        return
-
-    def completion(self, *args, **kwargs):
-        for attempt in range(8):
-            try:
-                return original(self, *args, **kwargs)
-            except chat_models.MistralAIRateLimitError:
-                if attempt == 7:
-                    raise
-                time.sleep(min(60, 2 * 2 ** attempt))
-
-    completion.waits_on_rate_limit = True
-    chat_models.ChatMistralAI.completion_with_retry = completion
 
 
 def measure(config: Config, split: str) -> dict | None:

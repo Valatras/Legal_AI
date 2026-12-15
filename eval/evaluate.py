@@ -142,6 +142,31 @@ def full_assistant(question: str, log) -> str:
     return respond(intake, ShortTermMemory(), log=log)
 
 
+def wait_on_rate_limit() -> None:
+    """Mistral answers 429 when the subscription allows fewer requests per second than the app sends;
+    langchain_mistralai does not retry those. Retry the same call after a pause: a refused call
+    produces no tokens, so the gCO2e count stays right."""
+    import time
+
+    from langchain_mistralai import chat_models
+
+    original = chat_models.ChatMistralAI.completion_with_retry
+    if getattr(original, "waits_on_rate_limit", False):
+        return
+
+    def completion(self, *args, **kwargs):
+        for attempt in range(8):
+            try:
+                return original(self, *args, **kwargs)
+            except chat_models.MistralAIRateLimitError:
+                if attempt == 7:
+                    raise
+                time.sleep(min(60, 2 * 2 ** attempt))
+
+    completion.waits_on_rate_limit = True
+    chat_models.ChatMistralAI.completion_with_retry = completion
+
+
 def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[dict]]:
     """answer(question, log) -> str. search_law calls are read from the log of each question."""
     lexical_index(load_index(Path(RAG_INDEX)))  # builds the BM25 cache once, before the threads
