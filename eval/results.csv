@@ -1238,3 +1238,11 @@ timestamp,label,split,part,metric,value,n,co2_g_per_item
 2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_source_returned,1.0,8,0.057191
 2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,web_source_cited,0.5,8,0.057191
 2026-12-15T14:08:42+01:00,ablation web - Intake and routing,test,web,error_rate,0.0,8,0.057191
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_precision,0.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_recall,0.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_false_positive_rate,0.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_false_negative_rate,1.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_decision_accuracy,0.5,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_source_returned,0.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,web_source_cited,0.0,8,0.260754
+2026-12-15T14:14:11+01:00,ablation web - official sources (web),test,web,error_rate,0.0,8,0.260754

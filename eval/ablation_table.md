@@ -52,6 +52,14 @@ Each row is the full assistant minus one technique, on the same questions. Groun
 | sliding_window | summary of the old messages | 0.25 | 0 | 3790 | -62.5 pts | -60% | 0.0002 |
 | full_history | context management (whole history) | 1.00 | 0 | 8548 | +12.5 pts | -10% | 0.0005 |
 
+### Web search (web_search.json: 8 questions, one = 12.5 points; 4 need the web, 4 do not)
+
+| Configuration | Technique removed | web_decision_accuracy | web_recall | web_false_positive_rate | web_source_cited | error_rate | Δ web_decision_accuracy | gCO2e / question |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| full assistant (baseline) | - | 0.75 | 0.50 | 0.00 | 0.50 | 0.00 |  | 0.1636 |
+| - Intake and routing | every question on the direct route | 0.75 | 0.50 | 0.00 | 0.50 | 0.00 | +0.0 pts | 0.0572 |
+| - official sources (web) | search_official_sources on both routes | 0.50 | 0.00 | 0.00 | 0.00 | 0.00 | -25.0 pts | 0.2608 |
+
 ### Other metrics on the test split (full assistant)
 
 | Part | Metric | Score | n | gCO2e / item |
