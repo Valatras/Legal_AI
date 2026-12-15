@@ -8,7 +8,7 @@ LARGE = "mistral-large-latest"
 INTAKE_MODEL = SMALL
 # Exemples montrés à l'Intake pour le classement (step1_intake/intake.py, EXAMPLES) :
 # 0 = zero-shot, 1 = one-shot, 6 = few-shot (tous les exemples)
-INTAKE_SHOTS = 6
+INTAKE_SHOTS = 1  # one-shot: le meilleur sur dev et test (eval/ablation_table.md)
 
 # Guardrail d'entrée de l'intake (src/ia/step1_intake/guardrails/)
 # "blocklist_judge" : le juge n'est appelé que si un mot suspect est trouvé (peu coûteux)

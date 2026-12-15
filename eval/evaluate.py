@@ -338,6 +338,7 @@ def main() -> None:
     if args.split == "test":
         print("Split test: use it once, for the numbers you report. Tune on dev.")
     load_dotenv()  # MISTRAL_API_KEY from .env
+    wait_on_rate_limit()  # a 429 would count as a wrong answer
     for part in PARTS if args.part == "all" else [args.part]:
         run_part(part, args.split, args.label)
 

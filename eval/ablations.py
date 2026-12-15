@@ -248,16 +248,19 @@ def memory_section() -> str | None:
 
 
 def intake_section(split: str) -> str:
-    """Classification of the Intake with all its examples (few-shot), one example, or none."""
-    shots = intake_module.INTAKE_SHOTS  # the setting of config.py: the baseline
-    configs = [(shots, f"full assistant ({shots}-shot)", "-"), (1, "one-shot", "examples 2 to 6"),
-               (0, "zero-shot", "every example")]
+    """Classification of the Intake with its setting of config.py (the baseline), then the other two:
+    all the examples (few-shot), one example (one-shot) or none (zero-shot)."""
+    shots = intake_module.INTAKE_SHOTS
+    every = len(intake_module.EXAMPLES)
+    settings = {every: ("few-shot", f"examples 1 to {every}"), 1: ("one-shot", "example 1 only"),
+                0: ("zero-shot", "no example")}
+    name, examples = settings.get(shots, (f"{shots}-shot", f"examples 1 to {shots}"))
+    configs = [(shots, f"full assistant ({name})", examples)]
+    configs += [(n, other, shown) for n, (other, shown) in settings.items() if n != shots]
     rows = []
-    for n_shots, name, removed in configs:
-        if name != configs[0][1] and n_shots == shots:
-            continue  # same as the baseline
+    for n_shots, label, shown in configs:
         with patched([(intake_module, "INTAKE_SHOTS", n_shots)]):
-            rows.append((name, removed, run_part("intake", split, f"ablation intake {n_shots}-shot")))
+            rows.append((label, shown, run_part("intake", split, f"ablation intake {n_shots}-shot")))
     n = rows[0][2]["n"]
     return markdown("Intake prompting", rows, ["accuracy", "macro_f1"], "accuracy",
                     f"intake.json: {n} requests, one = {100 / n:.1f} points")

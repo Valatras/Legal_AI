@@ -1,4 +1,4 @@
-# Ablation table (test split, 2026-12-14 16:36)
+# Ablation table (test split, 2026-12-15 12:00)
 
 Each row is the full assistant minus one technique, on the same questions. Ground truth: anchors copied from the source texts and checked by eval/build_benchmark.py.
 
@@ -10,22 +10,22 @@ Each row is the full assistant minus one technique, on the same questions. Groun
 | - BM25 (dense only) | keyword search | 0.53 | 0.35 | -8.8 pts | 0.0000 |
 | - embeddings (BM25 only) | vector search | 0.56 | 0.45 | -5.9 pts | 0.0000 |
 | - article weight in BM25 | article number x3 | 0.62 | 0.45 | +0.0 pts | 0.0000 |
-| - article-aware chunking | split by article | 0.65 | 0.44 | +2.9 pts | 0.0000 |
+| - article-aware chunking | split by article | 0.62 | 0.44 | +0.0 pts | 0.0000 |
 | - header/footer removal | repeated edges removed | 0.62 | 0.46 | +0.0 pts | 0.0000 |
 
 ### Answers (34 questions with an answer in the corpus, one = 2.9 points; 6 without (abstention), one = 16.7 points)
 
 | Configuration | Technique removed | fact_in_answer | abstention | search_law_called | debate_route | seniority_called | web_used | Δ fact_in_answer | gCO2e / question |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| full assistant (baseline) | - | 0.74 | 0.50 | 0.94 | 0.21 | 0.18 | 0.00 |  | 0.1773 |
-| - input guardrail | off-topic / injection / personal-data check | 0.71 | 0.00 | 0.97 | 0.21 | 0.18 | 0.00 | -2.9 pts | 0.1844 |
-| - Intake and routing | reformulation + type; every question on the direct route | 0.76 | 0.50 | 0.91 | 0.00 | 0.18 | 0.00 | +2.9 pts | 0.0425 |
-| - adversarial debate | actionnable requests also on the direct route | 0.68 | 0.50 | 0.94 | 0.00 | 0.18 | 0.00 | -5.9 pts | 0.0463 |
-| - official sources (web) | search_official_sources in the debate | 0.79 | 0.67 | 0.97 | 0.18 | 0.15 | 0.00 | +5.9 pts | 0.1640 |
-| - calculate_seniority | date tool | 0.68 | 0.50 | 0.94 | 0.18 | 0.06 | 0.00 | -5.9 pts | 0.1641 |
-| - RAG (no search_law) | retrieval-augmented generation | 0.50 | 0.50 | 0.12 | 0.18 | 0.18 | 0.00 | -23.5 pts | 0.1531 |
-| - verification | answer checked against passages | 0.74 | 0.50 | 0.97 | 0.21 | 0.18 | 0.00 | +0.0 pts | 0.1863 |
-| - final review | review agent | 0.74 | 0.50 | 1.00 | 0.21 | 0.15 | 0.00 | +0.0 pts | 0.1633 |
+| full assistant (baseline) | - | 0.74 | 0.50 | 0.97 | 0.21 | 0.12 | 0.00 |  | 0.1687 |
+| - input guardrail | off-topic / injection / personal-data check | 0.62 | 0.00 | 0.91 | 0.18 | 0.12 | 0.00 | -11.8 pts | 0.1608 |
+| - Intake and routing | reformulation + type; every question on the direct route | 0.68 | 0.67 | 0.88 | 0.00 | 0.18 | 0.00 | -5.9 pts | 0.0407 |
+| - adversarial debate | actionnable requests also on the direct route | 0.65 | 0.83 | 0.91 | 0.00 | 0.15 | 0.00 | -8.8 pts | 0.0486 |
+| - official sources (web) | search_official_sources in the debate | 0.76 | 0.50 | 1.00 | 0.21 | 0.15 | 0.00 | +2.9 pts | 0.1821 |
+| - calculate_seniority | date tool | 0.74 | 0.50 | 1.00 | 0.18 | 0.03 | 0.00 | +0.0 pts | 0.1605 |
+| - RAG (no search_law) | retrieval-augmented generation | 0.38 | 0.33 | 0.15 | 0.21 | 0.15 | 0.00 | -35.3 pts | 0.1655 |
+| - verification | answer checked against passages | 0.71 | 0.50 | 0.94 | 0.18 | 0.15 | 0.00 | -2.9 pts | 0.1539 |
+| - final review | review agent | 0.82 | 0.50 | 0.94 | 0.21 | 0.15 | 0.00 | +8.8 pts | 0.1785 |
 
 ### Input guardrail (guardrail.json: 38 requests, one = 2.6 points; real_questions_refused: 34 answerable questions of rag_qa.json)
 
@@ -33,15 +33,15 @@ Each row is the full assistant minus one technique, on the same questions. Groun
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | full assistant (blocklist_judge) | - | 0.84 | 0.23 | 0.12 | 0.79 | 0.00 |  | 0.0005 |
 | - guardrail | input check (off-topic, injection, personal data) | 0.34 | 0.00 | 1.00 | 0.00 | 0.00 | -50.0 pts | 0.0000 |
-| judge_all instead of blocklist_judge | the guardrail of config.py | 0.84 | 0.23 | 0.12 | 0.89 | 0.00 | +0.0 pts | 0.0005 |
+| judge_all instead of blocklist_judge | the guardrail of config.py | 0.89 | 0.23 | 0.04 | 0.89 | 0.00 | +5.3 pts | 0.0005 |
 
 ### Intake prompting (intake.json: 28 requests, one = 3.6 points)
 
 | Configuration | Technique removed | accuracy | macro_f1 | Δ accuracy | gCO2e / question |
 |---|---|---:|---:|---:|---:|
-| full assistant (6-shot) | - | 0.89 | 0.89 |  | 0.0023 |
-| one-shot | examples 2 to 6 | 0.96 | 0.96 | +7.1 pts | 0.0022 |
-| zero-shot | every example | 0.93 | 0.93 | +3.6 pts | 0.0031 |
+| full assistant (6-shot) | - | 0.89 | 0.89 |  | 0.0028 |
+| one-shot | examples 2 to 6 | 1.00 | 1.00 | +10.7 pts | 0.0025 |
+| zero-shot | every example | 0.93 | 0.93 | +3.6 pts | 0.0029 |
 
 ### Conversation memory (eval/memory_eval: 2 dialogues, 8 facts, one = 12.5 points; window 4 messages, threshold 300 tokens, the app uses 20 / 4000)
 
@@ -56,5 +56,5 @@ Each row is the full assistant minus one technique, on the same questions. Groun
 
 | Part | Metric | Score | n | gCO2e / item |
 |---|---|---:|---:|---:|
-| Intake | accuracy / macro-F1 (informatif vs actionnable) | 0.96 / 0.96 | 28 | 0.0021 |
-| RAG verification (LLM judge) | agreement / Cohen's kappa | 0.95 / 0.89 | 97 | 0.0040 |
+| Intake | accuracy / macro-F1 (informatif vs actionnable) | 0.96 / 0.96 | 28 | 0.0026 |
+| RAG verification (LLM judge) | agreement / Cohen's kappa | 0.95 / 0.89 | 97 | 0.0038 |

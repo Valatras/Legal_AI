@@ -252,7 +252,7 @@
       },
       "source": "ablations.py 2026-12-14T16:34:12+01:00"
     },
-    "config_model3": {
+    "config_small_guardrail": {
       "signature": {
         "guardrail": "blocklist_judge",
         "guard_model": "mistral-small-latest",
@@ -280,35 +280,7 @@
       },
       "source": "2026-12-14T17:18:11+01:00"
     },
-    "config_model2": {
-      "signature": {
-        "guardrail": "blocklist_judge",
-        "guard_model": "ministral-3b-latest",
-        "intake": "mistral-small-latest",
-        "direct": "mistral-small-latest",
-        "defense": "mistral-large-latest",
-        "opposing": "mistral-large-latest",
-        "judge": "mistral-large-latest",
-        "review": "mistral-small-latest",
-        "rag": true,
-        "verify": true,
-        "seniority": true,
-        "web": true
-      },
-      "scores": {
-        "fact_in_answer": 0.8823529411764706,
-        "search_law_called": 1.0,
-        "debate_route": 0.20588235294117646,
-        "seniority_called": 0.23529411764705882,
-        "web_used": 0.0,
-        "abstention": 0.5,
-        "co2_g_per_item": 2.532444,
-        "n": 40,
-        "overall": 0.825
-      },
-      "source": "2026-12-14T18:25:46+01:00"
-    },
-    "config_model5": {
+    "config_tiny_intake": {
       "signature": {
         "guardrail": "blocklist_judge",
         "guard_model": "ministral-3b-latest",
@@ -336,7 +308,7 @@
       },
       "source": "2026-12-14T20:01:07+01:00"
     },
-    "config_model6": {
+    "config_tiny": {
       "signature": {
         "guardrail": "blocklist_judge",
         "guard_model": "ministral-3b-latest",
@@ -363,6 +335,34 @@
         "overall": 0.625
       },
       "source": "2026-12-14T20:04:50+01:00"
+    },
+    "large adversarial": {
+      "signature": {
+        "guardrail": "blocklist_judge",
+        "guard_model": "ministral-3b-latest",
+        "intake": "mistral-small-latest",
+        "direct": "mistral-small-latest",
+        "defense": "mistral-large-latest",
+        "opposing": "mistral-large-latest",
+        "judge": "mistral-large-latest",
+        "review": "mistral-small-latest",
+        "rag": true,
+        "verify": true,
+        "seniority": true,
+        "web": true
+      },
+      "scores": {
+        "fact_in_answer": 0.8823529411764706,
+        "search_law_called": 1.0,
+        "debate_route": 0.20588235294117646,
+        "seniority_called": 0.23529411764705882,
+        "web_used": 0.0,
+        "abstention": 0.5,
+        "co2_g_per_item": 2.532444,
+        "n": 40,
+        "overall": 0.825
+      },
+      "source": "2026-12-14T18:25:46+01:00"
     }
   }
 }
