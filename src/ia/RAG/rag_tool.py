@@ -122,7 +122,10 @@ def answer_with_rag(
         for call in reply.tool_calls:
             name = call["name"]
             args = call["args"]
-            if name == "search_law" and isinstance(args.get("question"), str) and args["question"].strip():
+            # Only a tool that was offered runs: the model may ask for one by name from the prompt.
+            offered = {tool.name for tool in tools}
+            if (name == "search_law" and name in offered
+                    and isinstance(args.get("question"), str) and args["question"].strip()):
                 question = args["question"]
                 record(log, "progress.local", event="input")
                 result = search_law.invoke({"question": question})
@@ -131,7 +134,7 @@ def answer_with_rag(
                 if show_passages:
                     print(f"\n--- Passages trouvés pour : {question} ---\n{result}\n")
                 record(log, "rag.search_law", caller=step, question=question, chunks=result)
-            elif (name == "calculate_seniority" and isinstance(args.get("start_date"), str)
+            elif (name == "calculate_seniority" and name in offered and isinstance(args.get("start_date"), str)
                   and isinstance(args.get("end_date") or "", str)):
                 result = calculate_seniority.invoke({
                     "start_date": args["start_date"], "end_date": args.get("end_date") or ""
