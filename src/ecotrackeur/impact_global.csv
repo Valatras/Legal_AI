@@ -1,9 +1,9 @@
-run,timestamp,guardrail,intake,direct,defense,opposing,judge,review,rag,other,calls,input_tokens,output_tokens,energy_wh,co2_g,water_ml,sb_mg,search_official_sources
-1,2026-12-12T08:57:17+01:00,,oui,oui,non,non,non,non,oui,non,5,4432,1076,0.370923,0.044508,2.265997,0.00179,non
-2,2026-12-14T19:49:58+01:00,non,oui,oui,non,non,non,oui,oui,non,6,7443,2104,0.725298,0.087029,4.430907,0.003499,non
-3,2026-12-14T23:49:51+01:00,non,oui,non,oui,oui,oui,oui,oui,non,15,68160,27263,9.398192,1.127711,57.414365,0.045334,non
-4,2026-12-15T00:05:12+01:00,non,oui,non,non,non,non,non,non,non,1,2636,133,0.045848,0.005501,0.280091,0.000221,non
-5,2026-12-15T00:05:56+01:00,oui,oui,non,oui,oui,oui,oui,oui,non,12,72695,27520,9.473586,1.136756,57.874944,0.045698,non
-6,2026-12-15T10:37:23+01:00,non,oui,non,oui,oui,oui,oui,oui,non,15,61760,21487,7.40707,0.888793,45.25043,0.03573,non
-7,2026-12-15T10:41:07+01:00,non,oui,non,non,non,non,non,non,non,1,2500,60,0.020683,0.002482,0.126357,0.0001,non
-8,2026-12-15T10:44:26+01:00,oui,oui,oui,non,non,non,oui,oui,non,7,11976,2079,0.702422,0.084282,4.291157,0.003389,non
+run, timestamp                , guardrail, intake, direct, defense, opposing, judge, review, rag, other, calls, input_tokens, output_tokens, energy_wh, co2_g   , water_ml , sb_mg   , search_official_sources
+  1, 2026-12-12T08:57:17+01:00,          , oui   , oui   , non    , non     , non  , non   , oui, non  ,     5,         4432,          1076,  0.370923, 0.044508,  2.265997, 0.00179 , non
+  2, 2026-12-14T19:49:58+01:00, non      , oui   , oui   , non    , non     , non  , oui   , oui, non  ,     6,         7443,          2104,  0.725298, 0.087029,  4.430907, 0.003499, non
+  3, 2026-12-14T23:49:51+01:00, non      , oui   , non   , oui    , oui     , oui  , oui   , oui, non  ,    15,        68160,         27263,  9.398192, 1.127711, 57.414365, 0.045334, non
+  4, 2026-12-15T00:05:12+01:00, non      , oui   , non   , non    , non     , non  , non   , non, non  ,     1,         2636,           133,  0.045848, 0.005501,  0.280091, 0.000221, non
+  5, 2026-12-15T00:05:56+01:00, oui      , oui   , non   , oui    , oui     , oui  , oui   , oui, non  ,    12,        72695,         27520,  9.473586, 1.136756, 57.874944, 0.045698, non
+  6, 2026-12-15T10:37:23+01:00, non      , oui   , non   , oui    , oui     , oui  , oui   , oui, non  ,    15,        61760,         21487,  7.40707 , 0.888793, 45.25043 , 0.03573 , non
+  7, 2026-12-15T10:41:07+01:00, non      , oui   , non   , non    , non     , non  , non   , non, non  ,     1,         2500,            60,  0.020683, 0.002482,  0.126357, 0.0001  , non
+  8, 2026-12-15T10:44:26+01:00, oui      , oui   , oui   , non    , non     , non  , oui   , oui, non  ,     7,        11976,          2079,  0.702422, 0.084282,  4.291157, 0.003389, non
