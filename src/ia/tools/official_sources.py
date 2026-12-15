@@ -68,50 +68,94 @@ class Page(HTMLParser):
             self.tag = None
 
 
+def tokens(text: str) -> set[str]:
+    """Conserve les sigles courts et rapproche les pluriels simples."""
+    text = unicodedata.normalize("NFKD", unquote(text)).encode("ascii", "ignore").decode()
+    return {w.removesuffix("s") if len(w) > 4 else w
+            for w in re.findall(r"[a-z0-9]{3,}", text.lower())}
+
+
 def keywords(text: str) -> set[str]:
     """Normalise les accents et retire les termes trop généraux."""
-    text = unicodedata.normalize("NFKD", unquote(text)).encode("ascii", "ignore").decode()
-    return set(re.findall(r"[a-z]{4,}", text.lower())) - {
-        "dans", "pour", "avec", "quel", "quels", "quelle", "quelles", "comment",
-        "belgique", "belge", "https", "themes", "sont", "plus", "emploi", "travail",
-    }
+    return tokens("""
+        dans pour avec quel quels quelle quelles comment
+        belgique belge https themes sont plus emploi travail
+        une les des que mon est sur par mes aux qui ces son
+    """)
+
+
+def select_hosts(question: str) -> list[str]:
+    """Réserve une place institutionnelle et limite la recherche à trois domaines."""
+    words = tokens(question)
+    scores = {host: len(words & tokens(" ".join(info["topics"])))
+              for host, info in OFFICIAL_SOURCES.items()}
+    ranked = sorted(scores, key=lambda h: (-scores[h], OFFICIAL_SOURCES[h]["priority"]))
+    primary = [h for h in ranked if OFFICIAL_SOURCES[h]["priority"] == 1]
+    selected = [primary[0]]
+    # Un seul partenaire social, uniquement si son thème est demandé.
+    for level in (2, 3):
+        matches = [h for h in ranked if scores[h] and OFFICIAL_SOURCES[h]["priority"] == level]
+        selected.extend(matches[:1])
+    selected.extend(h for h in primary[1:] if scores[h])
+    if len(selected) == 1:
+        selected.append(primary[1])
+    return selected[:3]
 
 
 @tool
 def search_official_sources(question: str) -> str:
-    """Cherche un complément officiel pour une question insuffisamment couverte par le RAG local."""
+    """Complète le RAG avec des sources autorisées, classées par niveau."""
     words = keywords(question)
-    candidates = set()
     if not words:
         return "Aucun mot-clé exploitable."
-    # Aucun texte de la demande n’est envoyé aux sites.
     TRACKER.web_used = True
-    for host, path in OFFICIAL_SOURCES.items():
-        base = f"https://{host}{path}"
+    candidates = set()
+    pages = {}
+    # Les mots de la demande restent locaux. On ne suit que les liens du même hôte.
+    for host in select_hosts(question):
+        base = f"https://{host}{OFFICIAL_SOURCES[host]['path']}"
         page = Page()
         try:
             page.feed(download(base))
         except requests.RequestException:
             continue
+        if page.blocks:
+            pages[base] = page
         for link in page.links:
             url = urljoin(base, link).split("#")[0]
-            if allowed(url) and words & keywords(urlsplit(url).path):
+            if (allowed(url) and urlsplit(url).netloc == host and url != base
+                    and words & keywords(urlsplit(url).path)):
                 candidates.add(url)
 
-    sources = []
-    ranked = sorted(candidates, key=lambda u: (-len(words & keywords(urlsplit(u).path)), len(u), u))
-    for url in ranked[:3]:
+    def rank(url):
+        """Privilégie les liens dont le chemin reprend la question."""
+        return (-len(words & keywords(urlsplit(url).path)), len(url), url)
+
+    # Une page par domaine avant de compléter le budget de trois pages.
+    ranked = sorted(candidates, key=rank)
+    first = {}
+    for url in ranked:
+        first.setdefault(urlsplit(url).netloc, url)
+    for url in list(dict.fromkeys([*first.values(), *ranked]))[:3]:
         page = Page()
         try:
             page.feed(download(url))
         except requests.RequestException:
             continue
-        if not page.blocks:
-            continue
-        # Garde un extrait autour du bloc qui contient le plus de mots recherchés.
+        if page.blocks:
+            pages[url] = page
+
+    # Les pages d’entrée thématiques peuvent déjà contenir la réponse.
+    results = []
+    for url, page in pages.items():
         scores = [len(words & keywords(block)) for block in page.blocks]
-        if max(scores):
-            i = scores.index(max(scores))
-            excerpt = " ".join(page.blocks[i:i + 8])[:1600]
-            sources.append(f"{url}\n{excerpt}")
-    return "\n\n".join(sources) or "Aucun complément officiel exploitable. Signale la limite."
+        if not max(scores):
+            continue
+        i = scores.index(max(scores))
+        info = OFFICIAL_SOURCES[urlsplit(url).netloc]
+        excerpt = " ".join(page.blocks[i:i + 8])[:1600]
+        label = f"Niveau {info['priority']} · {info['category']}"
+        results.append((info["priority"], -max(scores), f"{url}\n[{label}] {excerpt}"))
+    return "\n\n".join(row[2] for row in sorted(results)[:3]) or (
+        "Aucun complément exploitable. Signale la limite."
+    )

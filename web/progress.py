@@ -13,7 +13,8 @@ STEPS = {
     "judge": "Le juge neutre synthétise le débat…",
     "review": "Le Review Agent relit la réponse…",
     "progress.local": "Le RAG consulte les textes locaux…",
-    "progress.web": "Recherche dans les sources officielles…",
+    "progress.assess": "Évaluation de la pertinence et de la date des sources…",
+    "progress.web": "Recherche dans les sources autorisées…",
     "progress.verify": "Vérification de la réponse avec les sources…",
 }
 
@@ -79,6 +80,8 @@ class ResponseTrace:
             self.notify(step, event, route)
         if step == "routing":
             self.route = route
+        elif step == "web_decision" and self.steps:
+            self.steps[-1].setdefault("decisions", []).append({"reason": event, "status": route})
         elif step in self.tools and self.steps:
             self.steps[-1]["tools"].append(self.tools[step])
         elif event == "input" and (

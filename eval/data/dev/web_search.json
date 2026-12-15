@@ -1,0 +1,6 @@
+[
+  {"id":"dev-procedure","category":"missing","web_required":true,"question":"Comment accéder depuis un téléphone à la carte de contrôle électronique eC3.2 du chômage temporaire ? Je cherche la procédure en ligne de l’ONEM pour un travailleur."},
+  {"id":"dev-recent","category":"freshness","web_required":true,"question":"Quelles sont les dernières modifications des démarches de demande de congé parental auprès de l’ONEM ? Vérifie la procédure actuellement en vigueur."},
+  {"id":"dev-contract","category":"local","web_required":false,"question":"Quelle différence générale y a-t-il entre un contrat de travail à durée déterminée et un CDI en Belgique ?"},
+  {"id":"dev-private","category":"private","web_required":false,"question":"Combien de jours de télétravail ma note interne d’entreprise m’autorise-t-elle ? Je n’ai pas communiqué cette note."}
+]

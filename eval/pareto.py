@@ -23,10 +23,9 @@ from ia.config import (
     OPPOSING_MODEL, REVIEW_MODEL,
 )
 from ia.impact import TRACKER
-from ia.RAG import rag_tool
+from ia.RAG import rag_tool, web_policy
 from ia.step1_intake import intake as intake_module
 from ia.step2_routing import routing
-from ia.step3_adversarial import adversarial
 
 CACHE = Path("eval/pareto_results.json")
 TABLE = Path("eval/pareto.md")
@@ -105,7 +104,7 @@ def signature(config: Config) -> dict:
 
     shots is left out when it is the setting of config.py, so results measured before it existed stay valid.
     """
-    return {key: value for key, value in asdict(config).items()
+    return {"web_policy": "v1"} | {key: value for key, value in asdict(config).items()
             if key not in ("name", "group") and not (key == "shots" and value == INTAKE_SHOTS)}
 
 
@@ -168,7 +167,7 @@ def changes(config: Config) -> list:
     if config.review is None:
         result.append((routing, "review_answer", lambda model, intake, draft, **kwargs: draft))
     if not config.web:
-        result.append((adversarial, "invoke_with_rag", forcing(rag_tool.invoke_with_rag, allow_web=False)))
+        result.append((web_policy, "WEB_ENABLED", False))
     return result
 
 
@@ -222,7 +221,10 @@ def reuse_ablations(cache: dict, split: str) -> None:
     questions = len(load("rag_qa.json", split))
     for config, ablation_label in ABLATIONS:
         run = latest.get(ablation_label)
-        if run and run["n"] == questions and config.name not in cache.setdefault(split, {}):
+        # Les anciens résultats n’évaluaient le web que dans le débat.
+        previous = cache.setdefault(split, {}).get(config.name, {})
+        if (run and "web_used_unanswerable" in run and run["n"] == questions
+                and previous.get("signature") != signature(config)):
             scores = {key: value for key, value in run.items() if key != "timestamp"}
             cache[split][config.name] = {"signature": signature(config), "scores": {**scores,
                                          "overall": overall(scores, split)}, "source": f"ablations.py {run['timestamp']}"}

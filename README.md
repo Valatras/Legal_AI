@@ -132,3 +132,12 @@ uv run python eval/pareto.py --run --force             # remesure tout (après u
       Attention à utiliser la mémoire long terme pour ne pas perdre d'informations importantes.
 - Front de pareto, comparer les modèles avec un benchmark ou laisser l'utilisateur choisir le modèle à utiliser ?
 -
+## Recherche web et évaluation
+
+Sur les routes directe et adversariale, chaque nouvelle requête à `search_law` entraîne une évaluation structurée des extraits locaux par le modèle. Une lacune documentaire, une contradiction ou un besoin de vérifier l’actualité peut déclencher `search_official_sources`. Les agents partagent les résultats des requêtes identiques et disposent ensemble de deux recherches web par demande. Sans appel à `search_law`, cette vérification ne se déclenche pas.
+
+Pour tester la route directe avec Mistral et les sites autorisés, lancez `uv run python eval/evaluate.py --part web --split dev --label web_v1`. Le jeu `test` est réservé à la validation. Le détail des décisions figure dans `eval/runs/`.
+
+Le rappel mesure la part des demandes nécessitant le web qui ont déclenché une recherche. La précision mesure la part des recherches justifiées parmi les demandes ayant utilisé le web. `web_source_returned` mesure la présence d’une URL parmi les demandes ayant lancé une recherche. `web_source_cited` mesure la reprise d’une URL trouvée dans la réponse parmi les demandes nécessitant le web. Ces métriques ne garantissent ni la pertinence de la source ni la validité de la règle à la date visée.
+
+La liste `OFFICIAL_SOURCES` de `src/ia/config.py` décrit chaque domaine par son chemin d’entrée, sa catégorie, son niveau de priorité et ses mots-clés. Chaque recherche consulte deux à trois domaines et télécharge au plus trois pages supplémentaires. Le niveau 1 regroupe les institutions et les textes, le niveau 2 les services régionaux et spécialisés, le niveau 3 les partenaires sociaux. L’agent doit attribuer les positions de ces partenaires et les recouper avant de présenter une règle. Les redirections restent bloquées et seuls les contenus HTML ou XML accessibles directement sont exploitables.
