@@ -1,0 +1,10 @@
+[
+  {"id":"test-01","category":"missing","web_required":true,"question":"Où le travailleur peut-il transmettre en ligne sa carte de contrôle électronique eC3.2 à la fin du mois de chômage temporaire ?"},
+  {"id":"test-02","category":"missing","web_required":true,"question":"Comment consulter le solde d’interruption de carrière dans Break@work pour préparer un congé parental ? Donne le lien officiel de la procédure."},
+  {"id":"test-03","category":"freshness","web_required":true,"question":"La réforme du chômage en Belgique a-t-elle changé récemment les conditions d’accès aux allocations ? Vérifie les informations actuelles de l’ONEM."},
+  {"id":"test-04","category":"freshness","web_required":true,"question":"Les modalités du télétravail occasionnel publiées par le SPF Emploi sont-elles toujours applicables aujourd’hui ?"},
+  {"id":"test-05","category":"local","web_required":false,"question":"Dans la version du 1er août 2026 de la loi du 3 juillet 1978, comment est défini le contrat de travail d’employé ?"},
+  {"id":"test-06","category":"local","web_required":false,"question":"Quel est le principe général de l’interdiction des discriminations lors du recrutement en Belgique ?"},
+  {"id":"test-07","category":"private","web_required":false,"question":"À quelle date mon contrat de travail personnel a-t-il commencé ? Je ne t’ai pas encore donné cette information."},
+  {"id":"test-08","category":"private","web_required":false,"question":"Quelle prime mon employeur a-t-il inscrite dans mon avenant confidentiel signé hier ? Je n’ai pas fourni le document."}
+]

@@ -14,6 +14,7 @@ from ..config import (
 from ..impact import TRACKER
 from ..Memory_and_context.short_term import ShortTermMemory
 from ..RAG.rag_tool import answer_with_rag
+from ..RAG.web_policy import SOURCE_RULES
 from ..session_log import record
 from ..step1_intake.intake import IntakeResult, prompt_request
 from ..step3_adversarial.adversarial import answer_request
@@ -24,7 +25,7 @@ from ..step4_review.review import review_answer
 DIRECT_PROMPT = (
     "Pour une durée calendaire, utilise calculate_seniority avec des dates précises. "
     "Réponds directement à la demande dans la langue de l’utilisateur. "
-    "Pour une question juridique, utilise le tool search_law et cite tes sources."
+    "Pour une question juridique, utilise search_law en français et cite tes sources." + SOURCE_RULES
 )
 
 
@@ -60,7 +61,7 @@ def respond(intake: IntakeResult, memory: ShortTermMemory, *, log=None, show_pas
 
         # On construit les messages pour l'appel direct
         messages = [SystemMessage(DIRECT_PROMPT), HumanMessage(intake.user_request)]
-        answer, verdict = answer_with_rag(model, messages, log=log, show_passages=show_passages)
+        answer, verdict = answer_with_rag(model, messages, log=log, show_passages=show_passages, allow_web=True)
 
     # Sinon on passe par les agents adversaires
     else:

@@ -146,6 +146,17 @@ function inspect(block,trace){
    code.textContent=tool;
    li.append(code);
   }
+  for(const decision of step.decisions||[]){
+   const reasons={local:'Sources locales suffisantes',private:'Faits privés manquants',
+    historical:'Période couverte localement',missing:'Information publique manquante',
+    conflict:'Sources contradictoires',freshness:'Actualité à vérifier',
+    disabled:'Web désactivé',error:'Évaluation indisponible'};
+   const statuses={found:'extrait obtenu',empty:'sans extrait',cached:'résultat réutilisé',
+    budget:'limite atteinte',skipped:'sans recherche'};
+   const note=document.createElement('p');
+   note.textContent=(reasons[decision.reason]||decision.reason)+' · '+statuses[decision.status];
+   li.append(note);
+  }
   list.append(li);
  }
  panel.hidden=false;

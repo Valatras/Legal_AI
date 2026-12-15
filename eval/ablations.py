@@ -17,7 +17,7 @@ from ia.config import (
 from ia.impact import TRACKER
 from ia.Memory_and_context.context_manager import KEEP_MESSAGES, STRATEGY, TOKEN_THRESHOLD
 from ia.Memory_and_context.short_term import ShortTermMemory
-from ia.RAG import rag_tool
+from ia.RAG import rag_tool, web_policy
 from ia.RAG.step2_chuncking import chuncking
 from ia.RAG.step3_indexing import BM25_indexing
 from ia.RAG.step3_indexing.BM25_indexing import retrieve_bm25
@@ -27,7 +27,6 @@ from ia.step1_intake import intake as intake_module
 from ia.step1_intake.intake import GUARDRAILS, IntakeResult, collect_request
 from ia.step2_routing import routing
 from ia.step2_routing.routing import DIRECT_PROMPT
-from ia.step3_adversarial import adversarial
 
 # Chroma indexes built without one chunking technique (built once, reused; ignored by git).
 ABLATION_INDEX = Path(".legal_ai/ablations")
@@ -181,8 +180,8 @@ ANSWER_CONFIGS = [
     ("- input guardrail", "off-topic / injection / personal-data check", app(guardrail=False), []),
     ("- Intake and routing", "reformulation + type; every question on the direct route", app(intake=False), []),
     ("- adversarial debate", "actionnable requests also on the direct route", app(debate=False), []),
-    ("- official sources (web)", "search_official_sources in the debate", app(),
-     [(adversarial, "invoke_with_rag", forcing(rag_tool.invoke_with_rag, allow_web=False))]),
+    ("- official sources (web)", "search_official_sources on both routes", app(),
+     [(web_policy, "WEB_ENABLED", False)]),
     ("- calculate_seniority", "date tool", app(), [(rag_tool, "TOOLS", [rag_tool.search_law])]),
     # Without search_law the web search is never offered either: it needs a local search first.
     ("- RAG (no search_law)", "retrieval-augmented generation", app(),

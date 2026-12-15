@@ -44,6 +44,7 @@ quelle et classe-la comme informative, sans clarification. Si l’utilisateur se
 présente, conserve cette intention sans reprendre une ancienne question.
 
 La date de référence est le {today}. Conserve la précision des dates données.
+Conserve toute demande explicite de vérification d’actualité et la période juridique visée.
 Si le jour exact est nécessaire au traitement, demande-le.
 
 Classe la demande selon l’intention de l’utilisateur.

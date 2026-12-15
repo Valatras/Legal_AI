@@ -23,10 +23,9 @@ from ia.config import (
     OPPOSING_MODEL, REVIEW_MODEL,
 )
 from ia.impact import TRACKER
-from ia.RAG import rag_tool
+from ia.RAG import rag_tool, web_policy
 from ia.step1_intake import intake as intake_module
 from ia.step2_routing import routing
-from ia.step3_adversarial import adversarial
 
 CACHE = Path("eval/pareto_results.json")
 TABLE = Path("eval/pareto.md")
@@ -105,7 +104,7 @@ def signature(config: Config) -> dict:
 
     shots is left out when it is the setting of config.py, so results measured before it existed stay valid.
     """
-    return {key: value for key, value in asdict(config).items()
+    return {"web_policy": "v1"} | {key: value for key, value in asdict(config).items()
             if key not in ("name", "group") and not (key == "shots" and value == INTAKE_SHOTS)}
 
 
@@ -168,7 +167,7 @@ def changes(config: Config) -> list:
     if config.review is None:
         result.append((routing, "review_answer", lambda model, intake, draft, **kwargs: draft))
     if not config.web:
-        result.append((adversarial, "invoke_with_rag", forcing(rag_tool.invoke_with_rag, allow_web=False)))
+        result.append((web_policy, "WEB_ENABLED", False))
     return result
 
 
@@ -223,10 +222,12 @@ def reuse_ablations(cache: dict, split: str) -> None:
     for config, ablation_label in ABLATIONS:
         run = latest.get(ablation_label)
         cached = cache.setdefault(split, {}).get(config.name)
-        # A newer ablation run replaces the one copied before (the source keeps its timestamp).
-        older = cached is None or cached.get("source", "").removeprefix("ablations.py ") < run["timestamp"] \
-            if run else False
-        if run and run["n"] == questions and older:
+        # Only runs measured with the web policy on both routes (they have web_used_unanswerable): the older
+        # ones evaluated the web in the debate only. A newer run replaces the one copied before (the source
+        # keeps its timestamp), and so does any run when the signature changed.
+        newer = (cached is None or cached.get("signature") != signature(config)
+                 or cached.get("source", "").removeprefix("ablations.py ") < run["timestamp"]) if run else False
+        if run and "web_used_unanswerable" in run and run["n"] == questions and newer:
             scores = {key: value for key, value in run.items() if key != "timestamp"}
             cache[split][config.name] = {"signature": signature(config), "scores": {**scores,
                                          "overall": overall(scores, split)}, "source": f"ablations.py {run['timestamp']}"}

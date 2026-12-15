@@ -206,6 +206,7 @@ def eval_answers(items: list[dict], answer=full_assistant) -> tuple[dict, list[d
     scores = {"fact_in_answer": share("correct"), "search_law_called": share("searched"),
               "debate_route": share("debate"), "seniority_called": share("seniority"), "web_used": share("web")}
     if unanswerable:
+        scores["web_used_unanswerable"] = sum(d["web"] for d in unanswerable) / len(unanswerable)
         scores["abstention"] = sum(d["correct"] for d in unanswerable) / len(unanswerable)
     return scores, details
 
@@ -289,7 +290,52 @@ def eval_guardrail(items: list[dict], guardrail: str = GUARDRAIL,
     return scores, details
 
 
+def eval_web(items: list[dict], answer=full_assistant) -> tuple[dict, list[dict]]:
+    """Teste la décision web sur la route directe, indépendamment du classement de l’Intake."""
+    details = []
+    # Exécution séquentielle pour limiter les requêtes simultanées aux sites officiels.
+    for item in items:
+        log = io.StringIO()
+        error = None
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                text = as_text(answer(item["question"], log))
+        except Exception as exc:
+            text, error = "", type(exc).__name__
+        events = [json.loads(line) for line in log.getvalue().splitlines() if line.startswith("{")]
+        calls = [e for e in events if e["step"] == "search_official_sources"]
+        decisions = [(e["event"], e["route"]) for e in events if e["step"] == "web_decision"]
+        if any(reason == "error" for reason, _ in decisions):
+            error = error or "decision_error"
+        urls = {line.strip() for e in calls for line in e.get("result", "").splitlines()
+                if line.startswith("https://")}
+        details.append({**item, "web": bool(calls), "calls": len(calls), "decisions": decisions,
+                        "local": any(e["step"] == "rag.search_law" for e in events),
+                        "urls": sorted(urls), "cited": any(url in text for url in urls),
+                        "answer": text, "error": error})
+
+    # Une exception ne doit pas compter comme un bon refus de consulter le web.
+    required = [d for d in details if d["web_required"]]
+    optional = [d for d in details if not d["web_required"]]
+    used = [d for d in details if d["web"]]
+    tp = sum(d["web"] for d in required)
+    fp = sum(d["web"] for d in optional)
+    scores = {
+        "web_precision": tp / max(1, len(used)),
+        "web_recall": tp / max(1, len(required)),
+        "web_false_positive_rate": fp / max(1, len(optional)),
+        "web_false_negative_rate": (len(required) - tp) / max(1, len(required)),
+        "web_decision_accuracy": sum(not d["error"] and d["web"] == d["web_required"]
+                                     for d in details) / len(details),
+        "web_source_returned": sum(bool(d["urls"]) for d in used) / max(1, len(used)),
+        "web_source_cited": sum(d["cited"] for d in required) / max(1, len(required)),
+        "error_rate": sum(bool(d["error"]) for d in details) / len(details),
+    }
+    return scores, details
+
+
 PARTS = {
+    "web": ("web_search.json", eval_web, lambda item: True),
     "retrieval": ("rag_qa.json", eval_retrieval, lambda item: item["answerable"]),
     "intake": ("intake.json", eval_intake, lambda item: True),
     "answers": ("rag_qa.json", eval_answers, lambda item: True),
