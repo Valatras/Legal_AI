@@ -496,11 +496,12 @@ def main() -> None:
         current.pop("web_policy")
         return entry["signature"] == current
 
-    points = [{"name": label(by_name[name]) + (" (old web)" if old else ""), "group": by_name[name].group,
+    # The ablations (current code) and the older config files, measured before the web policy.
+    points = [{"name": label(by_name[name]), "group": by_name[name].group,
                "co2": entry["scores"]["co2_g_per_item"], **entry["scores"]}
-              for name, entry in done.items() if name in by_name
-              for old in [legacy(entry, by_name[name])]
-              if old or entry["signature"] == signature(by_name[name])]
+              for name, entry in done.items()
+              if name in by_name and (entry["signature"] == signature(by_name[name])
+                                      or legacy(entry, by_name[name]))]
     if not points:
         print("Nothing measured yet on this split: no table written.")
         return
@@ -514,8 +515,8 @@ def main() -> None:
          f"{n_yes} answerable questions, one = {100 / n_yes:.1f} points")
         + f". Two runs of the same configuration differ by up to ±{args.noise:.2f} (noise margin). "
         "★ = on the Pareto front; ≈ = dominated, but by less than the noise: tied with the front. "
-        "(old web) = measured before the web policy on both routes (web in the debate only): "
-        "kept for comparison, not measured again.",
+        "config_* and large adversarial were measured before the web policy on both routes "
+        "(web in the debate only).",
         noise=args.noise)]
     guard_points = [{"name": name, "co2": s["co2_g_per_item"], **s}
                     for name, s in cache.get(f"guardrail_{args.split}", {}).items()]
